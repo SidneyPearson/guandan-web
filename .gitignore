@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+dist/
+test/*-evidence/
+test/browser-evidence/
+test/improve-1-evidence/
+test/improve-1-patch-evidence/
+*.log
+.env
+.env.*
