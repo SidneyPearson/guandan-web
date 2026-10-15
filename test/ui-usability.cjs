@@ -9,7 +9,7 @@ const vm = require("node:vm");
 const assert = require("node:assert/strict");
 const { parseHTML } = require(process.env.GUANDAN_DOM_MODULE || "linkedom");
 const ROOT = path.resolve(__dirname, "..");
-const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const html = fs.readFileSync(path.join(ROOT, process.env.GUANDAN_UI_ENTRY || "index.html"), "utf8");
 let passed = 0;
 function check(name, fn) { fn(); passed++; console.log("✓ " + name); }
 

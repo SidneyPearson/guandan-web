@@ -1,4 +1,4 @@
-name: Deploy mobile offline game
+name: Deploy desktop and mobile game
 
 # 在仓库 Settings → Pages 中选择 GitHub Actions 后，手动运行此工作流发布。
 on: workflow_dispatch

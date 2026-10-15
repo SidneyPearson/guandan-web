@@ -2,8 +2,8 @@
 /* ============================================================
  * 本地发布打包脚本
  * 产物：
- *   dist/单机掼蛋/          干净的发布目录（仅运行所需文件）
- *   dist/guandan-v<ver>.zip 可直接拷给 Windows 用户的压缩包
+ *   dist/单机掼蛋/          电脑版 + mobile/ 手机离线版的完整发布目录
+ *   dist/guandan-v<ver>.zip 同时包含两版的完整压缩包
  * 用户解压后双击「启动.bat」即可用默认浏览器离线游玩。
  * 用法：node tools/build-dist.js [版本号，默认取 js/version.js 的 GD.VERSION]
  * ============================================================ */
@@ -39,10 +39,8 @@ fs.mkdirSync(APP, { recursive: true });
 fs.copyFileSync(path.join(ROOT, "index.html"), path.join(APP, "index.html"));
 fs.cpSync(path.join(ROOT, "css"), path.join(APP, "css"), { recursive: true });
 fs.cpSync(path.join(ROOT, "js"), path.join(APP, "js"), { recursive: true });
-fs.cpSync(path.join(ROOT, "icons"), path.join(APP, "icons"), { recursive: true });
-for (const file of ["sw.js", "manifest.webmanifest"]) {
-  fs.copyFileSync(path.join(ROOT, file), path.join(APP, file));
-}
+fs.cpSync(path.join(ROOT, "mobile"), path.join(APP, "mobile"), { recursive: true });
+fs.copyFileSync(path.join(ROOT, "sw.js"), path.join(APP, "sw.js"));
 fs.copyFileSync(path.join(ROOT, "README.md"), path.join(APP, "README.md"));
 
 /* ---------- Windows：启动.bat ----------
@@ -71,7 +69,7 @@ fs.chmodSync(path.join(APP, "启动.command"), 0o755);
 
 /* ---------- 快速开始.txt（UTF-8 BOM，记事本可正确识别） ---------- */
 const txt = [
-  "单机掼蛋 · 快速开始",
+  "单机掼蛋 · 电脑版 + 手机离线版 · 快速开始",
   "",
   "1. 双击「启动.bat」，系统会用默认浏览器打开游戏（无需联网、无需安装）。",
   "2. 如果浏览器询问，选择 Chrome / Edge 等现代浏览器。",
@@ -81,8 +79,9 @@ const txt = [
   "- 所有数据只保存在本机浏览器中，刷新页面可继续上局。",
   "- 游戏规则见 README.md 或游戏内「规则」按钮。",
   "- 适用 Windows 10/11；macOS 可双击「启动.command」。",
-  "- 手机：用 Safari / Chrome 打开部署后的 HTTPS 地址，等待「离线已就绪」，再添加到主屏幕。",
+  "- 手机：将整个发布目录部署为 HTTPS 站点，用 Safari / Chrome 打开 mobile/，等待「离线已就绪」，再添加到主屏幕。",
   "- 手机横屏游玩，安装步骤见游戏首页「安装到手机 / 离线说明」。",
+  "- index.html 是电脑版；mobile/index.html 是独立手机入口，两版均在此完整压缩包中。",
   "",
 ].join("\r\n");
 fs.writeFileSync(path.join(APP, "快速开始.txt"), "﻿" + txt, "utf8");
@@ -119,7 +118,7 @@ function relFiles(dir, base) {
   }
   return out;
 }
-const SOURCE_ROOTS = ["index.html", "README.md", "css", "js", "icons", "sw.js", "manifest.webmanifest"];
+const SOURCE_ROOTS = ["index.html", "README.md", "css", "js", "mobile", "sw.js"];
 function sourceHashes() {
   const map = {};
   for (const root of SOURCE_ROOTS) {

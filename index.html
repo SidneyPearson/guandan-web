@@ -2,20 +2,10 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#155d4c" />
-<meta name="description" content="四人单机掼蛋，手机横屏游玩，添加到桌面后可离线游玩。" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="单机掼蛋" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>单机掼蛋</title>
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
-<link rel="manifest" href="manifest.webmanifest" />
-<link rel="stylesheet" href="css/style.css?v=1.10.0" />
-<link rel="stylesheet" href="css/table-theme.css?v=1.10.0" />
-<link rel="stylesheet" href="css/mobile.css?v=1.10.0" />
+<link rel="stylesheet" href="css/style.css?v=1.10.1" />
+<link rel="stylesheet" href="css/table-theme.css?v=1.10.1" />
 </head>
 <body>
 <div id="app">
@@ -105,7 +95,6 @@
           <div class="hand-cards" id="handCards" tabindex="0" role="listbox"
           aria-label="你的手牌，可用左右方向键移动焦点、空格选中、回车出牌"></div>
       </div>
-      <p class="mobile-hand-tip">左右滑动查看手牌 · 点按选牌</p>
       <div class="controls-row">
         <div class="self-status" id="selfStatus">
           <div class="avatar self-avatar">你</div>
@@ -136,7 +125,7 @@
   <div class="overlay hidden" id="homeOverlay">
     <div class="panel home-panel">
       <h1 class="game-title">掼&nbsp;蛋</h1>
-      <p class="subtitle">手机横屏版 · 四人对局 · 离线畅玩</p>
+      <p class="subtitle">单机网页版 · 四人对局 · 无需联网</p>
       <div class="diff-row">
         <span>电脑难度：</span>
         <label><input type="radio" name="homeDiff" value="easy" /> 简单</label>
@@ -153,19 +142,7 @@
         <button class="btn btn-ghost" id="btnHomeRules">规则</button>
       </div>
       <p class="foot-tip">规则、AI、存档均在本地浏览器运行</p>
-      <div class="offline-tools">
-        <p class="offline-status" data-offline-status role="status">正在准备离线资源…</p>
-        <button class="btn hidden" id="btnInstall">添加到手机桌面</button>
-        <details class="install-guide">
-          <summary>安装到手机 / 离线说明</summary>
-          <p>首次联网打开，等上方显示「离线已就绪」，之后断网也能启动和继续对局。</p>
-          <p>请将手机横过来游玩；建议添加到桌面，获得更完整的横屏空间。</p>
-          <p>iPhone：用 Safari 打开，点「分享 → 添加到主屏幕」，开启「作为 Web App 打开」（若显示）。</p>
-          <p>安卓：用 Chrome 打开，点「添加到手机桌面」或浏览器菜单中的「安装应用 / 添加到主屏幕」。</p>
-          <p>存档保存在当前设备和浏览器中；清除网站数据会删除进度。建议在添加到桌面后开始正式对局。</p>
-        </details>
-      </div>
-      <p class="foot-tip version-tip">版本 v<span id="homeVersion"></span></p>
+      <p class="foot-tip version-tip">版本 v<span id="homeVersion"></span> · <a href="mobile/index.html" style="color:#e5cb8a">手机离线版</a></p>
     </div>
   </div>
 
@@ -254,8 +231,6 @@
     <div class="panel small-panel menu-panel">
       <h2 id="menuTitle">游戏菜单</h2>
       <p class="menu-note" id="menuNote">对局已暂停</p>
-      <p class="offline-status menu-offline-status" data-offline-status role="status">正在准备离线资源…</p>
-      <button class="btn big mobile-fullscreen hidden" id="btnFullscreen">横屏全屏</button>
       <button class="btn btn-primary big" id="btnResume">继续游戏</button>
       <div class="menu-grid">
         <button class="btn" id="btnRules">规则</button>
@@ -279,13 +254,6 @@
     </div>
   </div>
 
-  <div class="rotate-overlay" id="rotateOverlay" role="dialog" aria-modal="true" aria-labelledby="rotateTitle">
-    <div class="rotate-phone" aria-hidden="true">↻</div>
-    <h2 id="rotateTitle">把手机横过来，一起掼蛋</h2>
-    <p>横屏可看清牌桌与手牌</p>
-    <p class="rotate-note">若画面没有旋转，请先关闭手机的竖排方向锁定。</p>
-  </div>
-
   <!-- 存档失败持续提示（非自动消失，带重试） -->
   <div class="save-warn hidden" id="saveWarn" role="alert">
     <span id="saveWarnText"></span>
@@ -295,22 +263,22 @@
   <div class="toast" id="toast"></div>
 </div>
 
-<script src="js/version.js?v=1.10.0"></script>
-<script src="js/util.js?v=1.10.0"></script>
-<script src="js/cards.js?v=1.10.0"></script>
-<script src="js/rules.js?v=1.10.0"></script>
-<script src="js/flow.js?v=1.10.0"></script>
-<script src="js/ai.js?v=1.10.0"></script>
-<script src="js/fx.js?v=1.10.0"></script>
-<script src="js/sound.js?v=1.10.0"></script>
-<script src="js/stats.js?v=1.10.0"></script>
-<script src="js/game.js?v=1.10.0"></script>
-<script src="js/table-tools.js?v=1.10.0"></script>
-<script src="js/table-view.js?v=1.10.0"></script>
-<script src="js/active-play.js?v=1.10.0"></script>
-<script src="js/seat-play.js?v=1.10.0"></script>
-<script src="js/play-history.js?v=1.10.0"></script>
-<script src="js/ui.js?v=1.10.0"></script>
-<script src="js/offline.js?v=1.10.0"></script>
+<script src="js/version.js?v=1.10.1"></script>
+<script src="js/util.js?v=1.10.1"></script>
+<script src="js/cards.js?v=1.10.1"></script>
+<script src="js/rules.js?v=1.10.1"></script>
+<script src="js/flow.js?v=1.10.1"></script>
+<script src="js/ai.js?v=1.10.1"></script>
+<script src="js/fx.js?v=1.10.1"></script>
+<script src="js/sound.js?v=1.10.1"></script>
+<script src="js/stats.js?v=1.10.1"></script>
+<script src="js/game.js?v=1.10.1"></script>
+<script src="js/table-tools.js?v=1.10.1"></script>
+<script src="js/table-view.js?v=1.10.1"></script>
+<script src="js/active-play.js?v=1.10.1"></script>
+<script src="js/seat-play.js?v=1.10.1"></script>
+<script src="js/play-history.js?v=1.10.1"></script>
+<script src="js/ui.js?v=1.10.1"></script>
+<script src="js/desktop.js?v=1.10.1"></script>
 </body>
 </html>

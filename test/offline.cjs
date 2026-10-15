@@ -4,10 +4,11 @@ const path = require("node:path");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
 const ROOT = path.resolve(__dirname, "..");
+const MOBILE = path.join(ROOT, "mobile");
 let passed = 0;
 async function check(name, fn) { await fn(); passed++; console.log("✓ " + name); }
 
-function worker(scope = "https://example.test/guandan/") {
+function worker(scope = "https://example.test/guandan/mobile/") {
   const events = {}, stores = new Map(), messages = [];
   let online = true, failInstall = false, fetches = 0;
   function cache(name) {
@@ -32,9 +33,9 @@ function worker(scope = "https://example.test/guandan/") {
       if (!online) throw new Error("offline");
       return new Response(request.url);
     },
-    importScripts(file) { vm.runInContext(fs.readFileSync(path.join(ROOT, file), "utf8"), context); },
+    importScripts(file) { vm.runInContext(fs.readFileSync(path.join(MOBILE, file), "utf8"), context); },
   });
-  vm.runInContext(fs.readFileSync(path.join(ROOT, "sw.js"), "utf8"), context);
+  vm.runInContext(fs.readFileSync(path.join(MOBILE, "sw.js"), "utf8"), context);
   const files = Array.from(vm.runInContext("FILES", context));
   const name = vm.runInContext("CACHE", context);
   const dispatch = async (event, extra = {}) => {
@@ -54,27 +55,46 @@ function worker(scope = "https://example.test/guandan/") {
 }
 
 (async () => {
-  const w = worker(), html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const w = worker(), html = fs.readFileSync(path.join(MOBILE, "index.html"), "utf8");
+  await check("电脑版和手机版有各自入口，电脑版保留原首页及牌桌", () => {
+    const desktop = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    assert(desktop.includes("单机网页版 · 四人对局 · 无需联网"));
+    assert(desktop.includes('href="mobile/index.html"'));
+    assert(!desktop.includes("rotateOverlay"));
+    assert(!desktop.includes("css/mobile.css"));
+    assert(!desktop.includes('rel="manifest"'));
+    assert(!desktop.includes("js/offline.js"));
+    assert(html.includes('href="../index.html"'));
+    assert(html.includes("rotateOverlay"));
+  });
+  await check("两版共用原规则和 AI，手机专用功能放在 mobile 内", () => {
+    for (const file of ["rules", "ai", "game", "ui", "cards", "version"])
+      assert(html.includes(`src="../js/${file}.js?v=`), file);
+    assert(!fs.existsSync(path.join(MOBILE, "js/rules.js")));
+    assert(fs.existsSync(path.join(MOBILE, "js/offline.js")));
+    assert(fs.existsSync(path.join(MOBILE, "css/mobile.css")));
+  });
   await check("离线资源覆盖 HTML 中的全部脚本、样式、图标和应用清单", () => {
     const resources = [...html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"/g)].map(m => m[1]);
     for (const file of resources) assert(w.files.includes(new URL(file, w.scope).href), file);
     for (const url of w.files) {
-      const rel = decodeURIComponent(new URL(url).pathname.slice(new URL(w.scope).pathname.length));
+      const rel = decodeURIComponent(new URL(url).pathname.slice("/guandan/".length));
       assert(fs.existsSync(path.join(ROOT, rel || "index.html")), rel);
     }
   });
   await check("所有带版本号资源与产品版本一致", () => {
     const version = fs.readFileSync(path.join(ROOT, "js/version.js"), "utf8").match(/GD.VERSION = "([^"]+)"/)[1];
-    for (const match of html.matchAll(/\?v=([^"']+)/g)) assert.equal(match[1], version);
+    for (const content of [html, fs.readFileSync(path.join(ROOT, "index.html"), "utf8")])
+      for (const match of content.matchAll(/\?v=([^"']+)/g)) assert.equal(match[1], version);
   });
   await check("应用清单使用相对路径，支持 GitHub Pages 仓库子目录", () => {
-    const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.webmanifest")));
+    const manifest = JSON.parse(fs.readFileSync(path.join(MOBILE, "manifest.webmanifest")));
     assert.equal(manifest.scope, "./");
     assert.equal(manifest.display, "standalone");
-    assert.equal(new URL(manifest.start_url, w.scope).pathname, "/guandan/");
+    assert.equal(new URL(manifest.start_url, w.scope).pathname, "/guandan/mobile/");
     assert.equal(manifest.orientation, "landscape");
     for (const icon of manifest.icons) {
-      const data = fs.readFileSync(path.join(ROOT, icon.src));
+      const data = fs.readFileSync(path.join(MOBILE, icon.src));
       assert.equal(data.subarray(1, 4).toString(), "PNG");
       const size = Number(icon.sizes.split("x")[0]);
       assert.equal(data.readUInt32BE(16), size);
@@ -100,10 +120,11 @@ function worker(scope = "https://example.test/guandan/") {
     }
     assert.equal(w.fetches, 0);
   });
-  await check("不拦截外部资源、其他项目、POST 和未知路径", async () => {
+  await check("手机版不拦截电脑版入口、外部资源、其他项目、POST 和未知路径", async () => {
     for (const [url, mode, method] of [
       ["https://elsewhere.test/app.js"], ["https://example.test/another/index.html", "navigate"],
       ["./another/index.html", "navigate"],
+      ["../index.html", "navigate"], ["../", "navigate"],
       ["./index.html", "cors", "POST"], ["./missing.png"],
     ]) assert.equal(await w.request(url, mode, method), undefined);
   });
@@ -134,6 +155,29 @@ function worker(scope = "https://example.test/guandan/") {
     await assert.rejects(w.dispatch("install"), /missing resource/);
     await w.status();
     assert.equal(w.messages.at(-1).ready, true);
+  });
+  await check("旧根目录离线缓存退役时，保留手机缓存和其他项目缓存", async () => {
+    const events = {}, rootScope = "https://example.test/guandan/";
+    const old = "guandan-offline:" + rootScope + ":1.10.0";
+    const keys = new Set([old, w.name, "another-app"]);
+    let unregistered = false, skipped = false;
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT, "sw.js"), "utf8"), {
+      self: {
+        registration: { scope: rootScope, async unregister() { unregistered = true; } },
+        async skipWaiting() { skipped = true; },
+        addEventListener(name, callback) { events[name] = callback; },
+      },
+      caches: { keys: async () => [...keys], delete: async name => keys.delete(name) },
+    });
+    for (const name of ["install", "activate"]) {
+      let pending;
+      events[name]({ waitUntil(promise) { pending = promise; } });
+      await pending;
+    }
+    assert(skipped && unregistered);
+    assert(!events.fetch);
+    assert(!keys.has(old));
+    assert(keys.has(w.name) && keys.has("another-app"));
   });
   console.log(`\n手机离线检查：${passed} 项通过。`);
 })().catch(error => { console.error(error); process.exitCode = 1; });

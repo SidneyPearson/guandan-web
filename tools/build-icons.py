@@ -2,7 +2,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parent.parent / "icons"
+ROOT = Path(__file__).resolve().parent.parent / "mobile" / "icons"
 SCALE = 3
 image = Image.new("RGB", (512 * SCALE, 512 * SCALE), "#155d4c")
 draw = ImageDraw.Draw(image)
