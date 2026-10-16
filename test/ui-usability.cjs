@@ -235,7 +235,8 @@ function app() {
       a.click("btnPause"); const gen = a.saved().gen;
       await a.advance(1500);
       check("pending AI cannot advance while menu is open", () => assert.equal(a.saved().gen, gen));
-      a.click("btnResume"); await a.advance(3000);
+      // Allow all three computer turns at the slower standard pace.
+      a.click("btnResume"); await a.advance(5000);
       check("resuming progresses AI and removes target on trick close", () => {
         assert(a.saved().gen > gen); assert.equal(a.document.querySelectorAll(".is-target").length, 0);
         assert.match(a.$("turnIndicator").textContent, /领出/);
@@ -449,7 +450,7 @@ function app() {
       assert(a.$("tableCenter").contains(a.$("turnIndicator")));
       assert.equal(a.$("selfStatus").dataset.state, "played");
     });
-    await a.advance(1000);
+    await a.advance(1500);
     check("recorder updates on a real opponent play while remaining open", () => {
       assert.equal(a.$("recorderTotal").textContent, "5");
       assert.equal(a.$("recorderGrid").querySelector('[data-rank="8"] .recorder-count').textContent, "0");
