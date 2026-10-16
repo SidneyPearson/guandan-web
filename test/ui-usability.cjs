@@ -55,7 +55,7 @@ function app() {
     addEventListener: dom.addEventListener.bind(dom),
   });
   context.window = context;
-  for (const file of ["version", "util", "cards", "rules", "flow", "ai", "sound", "stats", "game", "table-tools", "table-view", "active-play", "seat-play", "play-history", "ui"]) {
+  for (const file of ["version", "util", "cards", "rules", "flow", "ai", "sound", "stats", "game", "table-tools", "table-view", "turn-clock", "active-play", "seat-play", "play-history", "ui"]) {
     vm.runInContext(fs.readFileSync(path.join(ROOT, "js", file + ".js"), "utf8"), context, { filename: file + ".js" });
   }
   document.dispatchEvent(new dom.Event("DOMContentLoaded"));
@@ -252,7 +252,7 @@ function app() {
         assert.equal(a.$("selfStatus").dataset.state, "turn");
         assert.equal(a.$("selfStatus").getAttribute("aria-current"), "true");
         assert.equal(a.$("seat-2").dataset.state, "played");
-        assert.equal(a.$("seat-2").querySelector(".seat-state").textContent, "");
+        assert.equal(a.$("seat-2").querySelector(".seat-state").textContent, "已出牌");
         assert.match(a.$("centerHint").textContent, /当前有效：对家/);
         assert(a.$("tableCenter").contains(a.$("activePlay")));
         assert(!a.$("tableCenter").contains(a.$("play-2")));
@@ -337,6 +337,11 @@ function app() {
         const last = a.saved().log.at(-1);
         assert.equal(Number(preview.querySelector(".mini-card").dataset.cardId), last.ids[0]);
         assert.equal(Number(a.$("activePlay").firstElementChild.dataset.cardId), last.ids[0]);
+        assert.equal(a.$("turn-clock-" + ((seat + 1) % 4)).querySelector(".clock-value").textContent, "30");
+        for (let previous = 0; previous <= seat; previous++) {
+          if (previous === (seat + 1) % 4) continue;
+          assert.equal(a.$(previous ? "seat-" + previous : "selfStatus").querySelector(".seat-state").textContent, "已出牌");
+        }
       });
     }
     await a.advance(300);
@@ -474,6 +479,75 @@ function app() {
       assert(a.GD.game.validateState(a.saved()));
     });
     assert.deepEqual(a.errors, []);
+  }
+  {
+    const a = app();
+    a.GD.wait = () => new Promise(() => {}); // 保持电脑回合，单独验证展示时钟。
+    const state = a.fixture([[3, 4, 5], [6, 7], [8, 9], [10, 11]]);
+    a.resume(state);
+    const clock = a.$("turn-clock-0"), seconds = () => clock.querySelector(".clock-value").textContent;
+    const visibleClocks = () => [...a.document.querySelectorAll(".turn-clock:not(.hidden)")];
+    check("only the current player starts with a 30-second clock", () => {
+      assert.deepEqual(visibleClocks().map(el => el.id), ["turn-clock-0"]);
+      assert.equal(seconds(), "30");
+      assert.equal(clock.getAttribute("aria-live"), "off");
+    });
+    await a.advance(5400);
+    a.click("btnOrganize"); a.click("btnHint"); a.click("btnClear");
+    check("selection, hints and arranging cards do not restart the countdown", () => assert.equal(seconds(), "25"));
+    a.click("btnPause");
+    await a.advance(10000);
+    check("menu pause freezes the countdown without progressing the game", () => {
+      assert.equal(seconds(), "25"); assert(clock.classList.contains("is-paused"));
+      assert.equal(a.saved().gen, state.gen);
+    });
+    a.click("btnResume"); await a.advance(600);
+    check("resume preserves the partial second instead of giving a fresh 30 seconds", () => {
+      assert.equal(seconds(), "24"); assert(!clock.classList.contains("is-paused"));
+    });
+    await a.advance(19000);
+    check("last five seconds use the urgent appearance", () => {
+      assert.equal(seconds(), "5"); assert(clock.classList.contains("is-urgent"));
+    });
+    await a.advance(8000);
+    check("zero remains visible and never plays, passes or enables autopilot", () => {
+      assert.equal(seconds(), "0"); assert.equal(a.saved().gen, state.gen);
+      assert.equal(a.saved().autoPilot, false); assert.equal(a.saved().awaiting.seat, 0);
+    });
+    a.$("handCards").firstElementChild.click(); a.click("btnPlay");
+    check("playing after zero is allowed and transfers a fresh clock to the east seat", () => {
+      assert.deepEqual(visibleClocks().map(el => el.id), ["turn-clock-1"]);
+      assert.equal(a.$("turn-clock-1").querySelector(".clock-value").textContent, "30");
+      assert.equal(a.$("selfStatus").querySelector(".seat-state").textContent, "已出牌");
+    });
+    await a.advance(1100); a.click("btnAuto");
+    check("autopilot redraw does not restart the current computer's countdown", () => {
+      assert.equal(a.$("turn-clock-1").querySelector(".clock-value").textContent, "29");
+    });
+    assert.deepEqual(a.errors, []);
+  }
+  for (const seat of [1, 2, 3]) {
+    const a = app(); a.GD.wait = () => new Promise(() => {});
+    a.resume(a.fixture([[3, 4], [6, 7], [8, 9], [10, 11]], seat));
+    await a.advance(1000);
+    check("seat " + seat + ": thinking computer owns the only running countdown", () => {
+      const visible = [...a.document.querySelectorAll(".turn-clock:not(.hidden)")];
+      assert.equal(visible.length, 1); assert.equal(visible[0].id, "turn-clock-" + seat);
+      assert.equal(visible[0].querySelector(".clock-value").textContent, "29");
+      assert.equal(a.$("seat-" + seat).getAttribute("aria-current"), "true");
+    });
+  }
+  {
+    const a = app(); a.GD.wait = () => Promise.resolve(); a.GD.ai.decide = () => ({ cards: null });
+    a.resume(a.fixture([[3, 4, 5], [6, 7], [8, 9], [10, 11]]));
+    await a.advance(12000);
+    a.$("handCards").firstElementChild.click(); a.click("btnPlay");
+    for (let i = 0; i < 4; i++) await a.advance(0);
+    check("three passes start a new trick with a fresh clock and clear old action labels", () => {
+      assert.equal(a.saved().awaiting.kind, "lead"); assert.equal(a.saved().awaiting.seat, 0);
+      assert.equal(a.$("turn-clock-0").querySelector(".clock-value").textContent, "30");
+      assert.deepEqual([...a.document.querySelectorAll(".seat-state")].map(el => el.textContent), ["", "", "", ""]);
+    });
   }
   console.log(`\n${passed} DOM integration checks passed; layout and real browser input not assessed.`);
 })().catch((error) => { console.error(error); process.exitCode = 1; });
