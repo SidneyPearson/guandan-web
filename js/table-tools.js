@@ -64,19 +64,31 @@
   // 同点数/同一炸弹竖向叠放，列高由牌桌可用高度决定；分组与散牌保持独立。
   function stackLayout(items, options) {
     const { cardWidth: cw, cardHeight: ch, availableWidth, stepY,
-      minStepX, maxStepX = cw + 6, maxRows = 4, paddingTop = 32, paddingX = 10, gap = 12 } = options;
+      minStepX, maxStepX = cw + 6, maxRows = 4, keepFiveTogether = false,
+      paddingTop = 32, paddingX = 10, gap = 12 } = options;
     if (!items.length) return { positions: [], width: 0, height: 0, columns: 0 };
     const columns = [];
+    const limits = new Array(items.length).fill(maxRows);
+    if (keepFiveTogether) {
+      let start = 0;
+      for (let end = 1; end <= items.length; end++) {
+        const next = items[end], current = items[start];
+        if (next && !next.break && (next.stack || String(next.rank)) === (current.stack || String(current.rank))) continue;
+        if (end - start === 5) limits.fill(Math.max(5, maxRows), start, end);
+        start = end;
+      }
+    }
     items.forEach((item, index) => {
       let col = columns[columns.length - 1];
       const key = item.stack || String(item.rank);
-      if (!col || col.key !== key || col.items.length === maxRows || item.break) {
+      if (!col || col.key !== key || col.items.length === limits[index] || item.break) {
         col = { key, items: [], gap: columns.length && item.break ? gap : 0 };
         columns.push(col);
       }
       col.items.push(index);
     });
     const rows = Math.max(...columns.map((c) => c.items.length));
+    const layerStride = Math.max(maxRows, rows) + 1;
     const gaps = columns.reduce((sum, c) => sum + c.gap, 0);
     const avail = Math.max(cw, availableWidth - paddingX * 2);
     const stepX = columns.length === 1 ? cw : Math.max(minStepX,
@@ -88,7 +100,7 @@
       left += col.gap;
       col.items.forEach((index, row) => {
         positions[index] = { left, top: paddingTop + (rows - col.items.length + row) * stepY,
-          layer: columnIndex * (maxRows + 1) + row + 1 };
+          layer: columnIndex * layerStride + row + 1 };
       });
       left += stepX;
     });

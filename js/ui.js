@@ -374,10 +374,12 @@
     document.addEventListener("pointerup", onPointerUp);
     document.addEventListener("pointercancel", cancelGesture);
     box.addEventListener("scroll", updateScrollHints, { passive: true });
-    window.addEventListener("resize", () => {
+    const resizeHand = () => {
       if (!state) return;
       requestAnimationFrame(() => { layoutHand(); updateScrollHints(); });
-    });
+    };
+    window.addEventListener("resize", resizeHand);
+    if (window.ResizeObserver) new window.ResizeObserver(resizeHand).observe($("app"));
   }
 
   /* ================= 设置 ================= */
@@ -1431,17 +1433,37 @@
     const box = $("handCards");
     const els = box.children;
     const n = els.length;
-    if (!n) { box.style.height = ""; box.style.setProperty("--hand-width", "0px"); return; }
-    const short = window.innerHeight <= 420, compact = window.innerHeight <= 560;
+    if (!n) {
+      box.style.height = ""; box.style.setProperty("--hand-width", "0px");
+      box.classList.remove("dense-stacks"); delete $("table").dataset.handRows;
+      return;
+    }
+    const viewportHeight = Math.min(window.innerHeight, $("app").clientHeight || window.innerHeight);
+    const short = viewportHeight <= 420, compact = viewportHeight <= 560;
     const cw = els[0].offsetWidth, ch = els[0].offsetHeight;
-    const stepY = short ? 18 : compact ? 28 : 42, paddingTop = short ? 8 : 12;
-    // 限制手牌占用高度，为上半场的玩家信息和出牌留出稳定空间。
-    const handBudget = window.innerHeight * (short ? .37 : compact ? .39 : .35);
+    const normalStep = short ? 18 : compact ? 28 : 42, paddingTop = short ? 8 : 12;
+    const handBudget = viewportHeight * (short ? .37 : compact ? .39 : .35);
     const maxRows = Math.max(short ? 3 : 4, Math.min(short ? 3 : 8, Math.floor(
-      (handBudget - paddingTop - ch - 8) / stepY) + 1));
-    const layout = GD.tableTools.stackLayout(Array.from(els, (e) => ({
+      (handBudget - paddingTop - ch - 8) / normalStep) + 1));
+    const items = Array.from(els, (e) => ({
       rank: e.dataset.rank, stack: e.dataset.stack, break: e.dataset.break === "1",
-    })), { cardWidth: cw, cardHeight: ch, availableWidth: box.clientWidth, stepY, maxRows,
+    }));
+    let rows = 0, run = 0, lastKey;
+    const finishRun = () => { rows = Math.max(rows, run === 5 ? 5 : Math.min(maxRows, run)); };
+    for (const item of items) {
+      const key = item.stack || item.rank;
+      if (key !== lastKey || item.break) { finishRun(); run = 0; }
+      run++; lastKey = key;
+    }
+    finishRun();
+    const stepY = rows >= 5 ? Math.max(short ? 12 : 20, Math.min(normalStep,
+      Math.floor((handBudget - paddingTop - ch - 8) / (rows - 1)))) : normalStep;
+    box.classList.toggle("dense-stacks", stepY < normalStep);
+    box.style.setProperty("--stack-pitch", stepY + "px");
+    box.style.setProperty("--stack-corner-size", Math.max(8, Math.floor((stepY - (short ? 4 : 6)) / 1.05)) + "px");
+    $("table").dataset.handRows = rows;
+    const layout = GD.tableTools.stackLayout(items, {
+      cardWidth: cw, cardHeight: ch, availableWidth: box.clientWidth, stepY, maxRows, keepFiveTogether: true,
       minStepX: cw - (short ? 4 : compact ? 14 : 24),
       maxStepX: cw - (short ? 4 : compact ? 12 : 22),
       gap: short ? 8 : 16, paddingTop, paddingX: 16 });

@@ -145,6 +145,21 @@ check('five-card bombs stay in one column when the available height permits', ()
   assert(layout.positions.every(p=>p.left===layout.positions[0].left));
   for(let i=1;i<5;i++) assert.equal(layout.positions[i].top-layout.positions[i-1].top,32);
 });
+check('five cards remain one stack even with a three or four row viewport limit', () => {
+  for (const maxRows of [3,4]) {
+    const items=Array.from({length:5},()=>({rank:8,stack:'bomb-8'})).concat({rank:7});
+    const layout=tools.stackLayout(items,{...options,maxRows,keepFiveTogether:true});
+    assert.equal(layout.columns,2);
+    assert(layout.positions.slice(0,5).every(p=>p.left===layout.positions[0].left));
+    assert(layout.positions[5].layer>layout.positions[4].layer);
+  }
+});
+check('keeping five together preserves other stack limits and explicit group breaks', () => {
+  const eight=Array.from({length:8},()=>({rank:8,stack:'eight'}));
+  assert.equal(tools.stackLayout(eight,{...options,maxRows:3,keepFiveTogether:true}).columns,3);
+  const separate=Array.from({length:5},(_,i)=>({rank:8,break:i===3}));
+  assert.equal(tools.stackLayout(separate,{...options,maxRows:3,keepFiveTogether:true}).columns,2);
+});
 check('eight-row columns preserve layer order before the next column', () => {
   const items=Array.from({length:8},()=>({rank:8})).concat({rank:3});
   const layout=tools.stackLayout(items,{...options,maxRows:8});
