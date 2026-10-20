@@ -11,11 +11,12 @@
 
   const DEFAULT_SETTINGS = {
     difficulty: "normal",   // 电脑对手难度：easy/normal/hard
-    autoStrategy: "hard",   // 托管策略：hard=稳健（默认）/ "follow"=跟随电脑难度
     sound: true,
+    voice: true,            // 中文报牌（随声音总开关静音）
+    voiceStyle: "roles",   // roles / bright / calm
     volume: 0.6,
-    speed: "std",           // slow / std / fast
-    fx: "full",             // 对战特效：full / simple / off
+    speed: "std",           // 出牌节奏固定为标准。
+    fx: "full",             // 对战特效固定为完整。
     reduceMotion: false,
   };
 
@@ -74,7 +75,11 @@
     loadSettings() {
       try {
         const saved = JSON.parse(localStorage.getItem(SET_KEY)) || {};
-        return Object.assign({}, DEFAULT_SETTINGS, saved);
+        const settings = Object.assign({}, DEFAULT_SETTINGS, saved);
+        delete settings.autoStrategy; // 旧版托管偏好退役，托管统一跟随当前对局难度。
+        settings.speed = DEFAULT_SETTINGS.speed; // 忽略旧版保存的慢速/快速偏好。
+        settings.fx = DEFAULT_SETTINGS.fx; // 忽略旧版保存的简洁/关闭特效偏好。
+        return settings;
       } catch (e) { return Object.assign({}, DEFAULT_SETTINGS); }
     },
     saveSettings(s) { writeKey(SET_KEY, JSON.stringify(s || {})); },
@@ -730,6 +735,12 @@
       if (aw.kind !== "follow") return { ok: false, reason: "首家出牌不能不要" };
     }
 
+    // 动作完成后目标牌可能已被替换或清空，保留公开的上手摘要供语音判断跟牌语境。
+    // 不写入存档，也不在规则引擎中计算策略或生成语音。
+    const followed = aw.kind === "follow" && state.trick.target ? {
+      seat: state.trick.targetSeat,
+      play: { type: state.trick.target.type, value: state.trick.target.value, size: state.trick.target.size },
+    } : null;
     if (!Array.isArray(state.log)) state.log = []; // 兼容无日志的旧档/fixture
     let event = null;
     if (play) {
@@ -762,7 +773,7 @@
     const saved = store.save(state);
     // 动作摘要与提交同源：界面音效/评测日志直接读这里，不重新猜动作类型
     return {
-      ok: true, saved, event,
+      ok: true, saved, event, followed,
       kind: play ? "play" : "pass",
       play: play ? { type: play.type, value: play.value, size: play.size } : null,
       seat,

@@ -125,7 +125,7 @@ async function launch(url, opts = {}) {
     "--no-first-run",
     "--no-default-browser-check",
     "--disable-extensions",
-    "--autoplay-policy=no-user-gesture-required",
+    ...(opts.autoplay === false ? [] : ["--autoplay-policy=no-user-gesture-required"]),
     `--remote-debugging-port=${port}`,
     `--user-data-dir=${userDataDir}`,
     `--window-size=${opts.width || 1366},${opts.height || 768}`,
@@ -138,13 +138,11 @@ async function launch(url, opts = {}) {
   }, 15000, 100);
 
   // 新建标签到目标 URL，再取其调试地址
-  await httpJson(base + "/json/new?" + encodeURIComponent(url), "PUT");
-  const targets = await waitFor(async () => {
+  const created = await httpJson(base + "/json/new?" + encodeURIComponent(url), "PUT");
+  const target = await waitFor(async () => {
     const list = await httpJson(base + "/json/list");
-    const pages = list.filter((t) => t.type === "page" && t.webSocketDebuggerUrl);
-    return pages.length ? pages : null;
+    return list.find(t => t.id === created.id && t.type === "page" && t.webSocketDebuggerUrl) || null;
   });
-  const target = targets.find((t) => t.url === url) || targets[targets.length - 1];
 
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((res, rej) => {
@@ -156,7 +154,7 @@ async function launch(url, opts = {}) {
   await cdp.send("Runtime.enable");
   await cdp.send("Log.enable");
   if (opts.width) await cdp.setMetrics(opts.width, opts.height);
-  await waitFor(() => cdp.eval("document.readyState").then((s) => s === "complete"));
+  await waitFor(() => cdp.eval("document.readyState === 'complete' && (" + JSON.stringify(url === "about:blank") + " || location.href !== 'about:blank')"), 30000);
   await new Promise((r) => setTimeout(r, 200));
   cdp.chrome = chrome;
   cdp.userDataDir = userDataDir;

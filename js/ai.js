@@ -7,7 +7,7 @@
  *   GD.ai.chooseGive / chooseReturn   —— 进贡/还贡的保结构选择（合法性仍由 game 判定）。
  *
  * 三档：
- *   easy   结构打分但不做局势判断，顶层候选注入随机；
+ *   easy   结构打分 + 基本残局拦截，非紧急局面的顶层候选注入随机；
  *   normal 完整结构代价 + 队友/威胁解析（确定性，平分稳定排序）；
  *   hard   在 normal 基础上增加残局精确路线搜索（仅自己手牌+官方枚举：
  *          出牌后剩 ≤10 张时，记忆化集合覆盖求“最少出牌动作数”校准候选）；
@@ -435,11 +435,93 @@
     return plays;
   }
 
+  // 炸弹的控牌价值独立于最少手数：不能因“5 张炸弹拆成三张后仍是一组”
+  // 就把拆弹当作免费减牌。6 张起能压同花顺，张数越大越应珍惜。
+  const BOMB_RESERVE = [0, 0, 0, 0, 4.5, 6, 8.5, 11, 13.5, 16, 18.5];
+  function bombReserve(hand, level) {
+    const counts = new Array(18).fill(0);
+    let wilds = 0;
+    for (const c of hand) {
+      if (GD.isWild(c, level)) wilds++;
+      else counts[c.rank]++;
+    }
+    // 配牌最多两张；动态分配，不能把同一张配牌同时算进两颗炸弹。
+    let dp = new Array(wilds + 1).fill(-Infinity); dp[0] = 0;
+    for (let rank = 2; rank <= 14; rank++) {
+      if (counts[rank] + wilds < 4) continue;
+      const next = new Array(wilds + 1).fill(-Infinity);
+      for (let used = 0; used <= wilds; used++) {
+        if (!Number.isFinite(dp[used])) continue;
+        for (let add = 0; add <= wilds - used; add++) {
+          const n = counts[rank] + add;
+          if (add && n < 4) continue;
+          const value = n >= 4 ? BOMB_RESERVE[n] + (GD.cardWeight({ rank }, level) - 2) * .04 : 0;
+          next[used + add] = Math.max(next[used + add], dp[used] + value);
+        }
+      }
+      dp = next;
+    }
+    return Math.max(...dp) + (counts[16] === 2 && counts[17] === 2 ? 20 : 0);
+  }
+
+  function bombLoss(obs, play, reserve, after) {
+    // 整炸已经有使用代价；一手出完优先。这里仅计算普通牌削弱炸弹的损失。
+    if (isBomb(play) || play.cards.length === obs.hand.length || !reserve) return 0;
+    const used = new Set(play.cards.map(c => c.id));
+    const rest = obs.hand.filter(c => !used.has(c.id));
+    const loss = Math.max(0, reserve - bombReserve(rest, obs.level));
+    // 剩牌确实已成一手时，兼顾收尾效率，给合理的拆牌收官留出空间。
+    return loss * (after.steps === 1 ? .3 : 1);
+  }
+
+  // 只判断公开信息下“报单/报双的对手是否可能一手接走”。未知牌池并不
+  // 代表某家的实际手牌；这里只排除张数不符、绝对大牌等明确安全的情况。
+  function mayFinishOver(obs, play, seat) {
+    const n = obs.counts[seat];
+    if ((n !== 1 && n !== 2) || play.size !== n ||
+        play.type !== (n === 1 ? "single" : "pair")) return false;
+    const own = new Set(obs.hand.map(c => c.id));
+    const unknown = obs.unknownIds || Array.from(CARD_BY_ID.keys()).filter(id => !own.has(id));
+    const counts = new Array(18).fill(0);
+    let wilds = 0;
+    for (const id of unknown) {
+      const c = CARD_BY_ID.get(id);
+      if (!c) continue;
+      if (n === 1 && GD.cardWeight(c, obs.level) > play.value) return true;
+      if (GD.isWild(c, obs.level)) wilds++;
+      else counts[c.rank]++;
+    }
+    if (n === 1) return false;
+    for (let rank = 2; rank <= 17; rank++) {
+      if (rank === 15 || GD.cardWeight({ rank }, obs.level) <= play.value) continue;
+      if (counts[rank] + (rank <= 14 ? wilds : 0) >= 2) return true;
+    }
+    return false;
+  }
+
+  function controlPressure(obs) {
+    // 出完者的末手尚未被压时，下一墩可能由其对家接风，不能只看出牌者的 0 张。
+    const controller = obs.counts[obs.targetSeat] > 0 ? obs.targetSeat : obs.floorSeat;
+    const enemyN = obs.opponents.indexOf(controller) >= 0 ? obs.counts[controller] : 0;
+    let dangerN = enemyN > 0 && enemyN <= 2 ? enemyN : 0;
+    const pending = obs.pending || [];
+    const upcoming = pending.slice(pending.indexOf(obs.seat) + 1);
+    for (const seat of upcoming) {
+      if (obs.opponents.indexOf(seat) >= 0 && mayFinishOver(obs, obs.target, seat)) {
+        dangerN = dangerN ? Math.min(dangerN, obs.counts[seat]) : obs.counts[seat];
+      }
+    }
+    const weight = dangerN ? 1 : enemyN === 3 ? .9 : enemyN === 4 ? .8 : enemyN === 5 ? .65 : 0;
+    return { weight, dangerN, critical: dangerN > 0 };
+  }
+
   function leadCandidates(obs, D, tier, rng, metrics, budget) {
     const level = obs.level;
+    const reserve = bombReserve(obs.hand, level);
     const cands = structuredPlays(obs, D).map((p) => {
       const after = playAftermath(D, p, level);
-      let s = after.cost + wildUsed(p, level) * 0.8;
+      const loss = bombLoss(obs, p, reserve, after);
+      let s = after.cost + loss + wildUsed(p, level) * 0.8;
       if (p.type === "jokers") s += 22;
       else if (p.type === "sflush") s += 10;
       else if (p.type === "bomb") s += 6;
@@ -458,7 +540,7 @@
       const tag = ["straight", "dpairs", "steel", "fullhouse", "bomb", "sflush", "jokers"]
         .indexOf(p.type) >= 0 ? "lead-group" : "dump";
       return { action: "play", play: p, score: s, tag, after,
-        facts: Object.assign(playFacts(D, p), { restSteps: after.steps, exactG: null }) };
+        facts: Object.assign(playFacts(D, p), { bombLoss: loss, restSteps: after.steps, exactG: null }) };
     });
     cands.filter((c) => emptiesHand(obs.hand, c.play)).forEach((c) => {
       c.score = -1e9; c.tag = "goout";
@@ -480,6 +562,29 @@
         }
       }
     }
+    // “炸弹 + 最后一手”不能只按最少手数排序：先送出小单/小对，可能让
+    // 报单/报双的对手直接走掉。真正剩下一手且存在此风险时，先争牌权。
+    if (!cands.some(c => c.tag === "goout")) {
+      const finishes = [];
+      for (const c of cands) {
+        if (!isBomb(c.play) || c.after.steps !== 1) continue;
+        const used = new Set(c.play.cards.map(card => card.id));
+        const rest = obs.hand.filter(card => !used.has(card.id));
+        if (rest.length > 2) continue;
+        const tail = rules.identify(rest, level);
+        const danger = tail ? obs.opponents.find(seat => mayFinishOver(obs, tail, seat)) : undefined;
+        if (danger !== undefined) {
+          c.tag = "control-finish";
+          c.facts.criticalControl = true;
+          c.facts.dangerN = obs.counts[danger];
+          finishes.push(c);
+        }
+      }
+      if (finishes.length) {
+        const best = finishes.reduce((a, b) => a.score <= b.score ? a : b);
+        best.score = Math.min(best.score, Math.min(...cands.map(c => c.score)) - 1);
+      }
+    }
     return cands;
   }
 
@@ -494,30 +599,38 @@
 
   function followCandidates(obs, D, tier, rng, metrics, budget) {
     const level = obs.level;
+    const reserve = bombReserve(obs.hand, level);
     const target = obs.target;
     const T = tier === "easy" ? 0 : threatLevel(obs);
     const partnerLeading = obs.targetSeat === obs.partner;
     const partnerN = obs.counts[obs.partner];
     const P = !partnerLeading ? 0 : partnerN <= 2 ? 1.6 : partnerN <= 5 ? 0.6 : 0;
     const minOppN = minOpponentCount(obs);
+    const pressure = controlPressure(obs);
 
     const cands = [];
     for (const p of structuredPlays(obs, D)) {
       if (emptiesHand(obs.hand, p)) {
         cands.push({ action: "play", play: p, score: -1e9, tag: "goout",
-          after: { cost: 0, steps: 0 }, facts: { restSteps: 0, exactG: null } });
+          after: { cost: 0, steps: 0 }, facts: { restSteps: 0, exactG: null, bombLoss: 0, structureCost: 0 } });
         continue;
       }
       const after = playAftermath(D, p, level);
       const facts = playFacts(D, p);
-      let s = after.cost + wildUsed(p, level) * 0.8;
+      facts.bombLoss = bombLoss(obs, p, reserve, after);
+      const structureCost = after.cost + facts.bombLoss + wildUsed(p, level) * 0.8;
+      let s = structureCost;
       if (isBomb(p)) {
-        s += p.type === "jokers" ? 10 : p.type === "sflush" ? 6 : 4.5;
-        if (after.steps <= 2) s -= 1.5;        // 炸后自己还能收
-        else if (after.steps >= 7) s += 2.6;
-        else if (after.steps >= 5) s += 1.6;
+        const useCost = p.type === "jokers" ? 10 : p.type === "sflush" ? 6 : 4.5;
+        // 炸后只剩一手时，控牌正好用于收尾；不能因惜炸一直等、反而拆弹。
+        // 对手已进入收尾时，炸弹的价值在于现在拦截，而不是留到自己最后。
+        const spend = useCost * (after.steps === 1 ? .25 : after.steps === 2 ? .6 : 1);
+        const fragmented = after.steps >= 7 ? 2.6 : after.steps >= 5 ? 1.6 : 0;
+        s += spend + fragmented;
+        facts.bombUrgencyBonus = (spend * .9 + fragmented) * pressure.weight;
         s -= T * 0.9;
-        if (partnerLeading) s += 3;            // 不炸队友
+        if (!partnerLeading && T >= 4) s -= 1.5;
+        if (partnerLeading) s += 3 * (1 - pressure.weight);
       } else {
         s += (p.value - target.value) * 0.12;
         s -= T * 0.9;
@@ -536,7 +649,7 @@
         tag: shedSingle ? "shed-single" : bomb ? "bomb-block" : T >= 2.6 ? "block"
           : partnerLeading ? "cover-partner" : "beat",
         facts: Object.assign(facts, {
-          restSteps: after.steps, exactG: null, minOppN, partnerN,
+          restSteps: after.steps, exactG: null, minOppN, partnerN, structureCost,
           canCollect: bomb && after.steps <= 2, // "炸后还能收"必须确有此事实
         }),
       });
@@ -545,14 +658,24 @@
     // 非炸弹压法中整手代价最低者，才有资格说"代价最小"
     let cheapestAfter = Infinity;
     for (const c of cands) {
-      if (!isBomb(c.play) && c.after.cost < cheapestAfter) cheapestAfter = c.after.cost;
+      if (!isBomb(c.play) && c.facts.structureCost < cheapestAfter) cheapestAfter = c.facts.structureCost;
     }
     for (const c of cands) {
-      if (!isBomb(c.play)) c.facts.cheapest = c.after.cost <= cheapestAfter + 1e-9;
+      if (!isBomb(c.play)) c.facts.cheapest = c.facts.structureCost <= cheapestAfter + 1e-9;
     }
     // 主动不要（跟牌的合法候选；领出不存在不要）
     const pass = { action: "pass", play: null, tag: "pass", score: 0, after: null,
       facts: { noLegal: legalBeats === 0, legalBeats, minOppN, partnerN } };
+    const ordinaryBeats = cands.filter(c => !isBomb(c.play));
+    // 有不拆组、不耗配牌的普通压法时仍优先正常控牌；不能把“及时出炸”
+    // 变成“明明一张 A 能拦住也要炸”。只有缺少这种压法才减轻惜炸代价。
+    const plainCover = ordinaryBeats.some(c => !c.facts.splits && !c.facts.bombLoss &&
+      !wildUsed(c.play, level));
+    if (!plainCover) {
+      for (const c of cands) if (isBomb(c.play)) c.score -= c.facts.bombUrgencyBonus || 0;
+    }
+    pass.facts.protectBomb = !partnerLeading && ordinaryBeats.length > 0 &&
+      ordinaryBeats.every(c => c.facts.bombLoss > 0);
     if (partnerLeading) {
       pass.score = D.cost - 1.8 + T * 0.5 - P;
       pass.tag = P > 0 ? "partner-near" : "partner";
@@ -560,6 +683,7 @@
       pass.score = D.cost + T;
       pass.tag = T >= 2.6 ? "danger-pass" : "pass";
     }
+    pass.score += pressure.weight * 2;
     cands.push(pass);
 
     // hard 专属残局判断
@@ -607,6 +731,21 @@
         }
       }
     }
+    if (pressure.critical && legalBeats) {
+      // 报单/报双者掌墩，或仍待跟牌且可能直接走完时，合法拦截优先于
+      // 固定的惜炸/让队友分数。仍按结构代价选择压法，不强制用最大的炸。
+      const plays = cands.filter(c => c.action === "play");
+      pass.score = Math.max(pass.score, Math.min(...plays.map(c => c.score)) + 1);
+      pass.facts.controlRisk = true;
+      pass.facts.protectBomb = false;
+      pass.facts.dangerN = pressure.dangerN;
+      for (const c of plays) {
+        c.facts.criticalControl = true;
+        c.facts.dangerN = pressure.dangerN;
+        if (c.tag === "goout" || c.tag === "cut-feed") continue;
+        c.tag = partnerLeading ? "guard-partner" : isBomb(c.play) ? "bomb-block" : "block";
+      }
+    }
     return cands;
   }
 
@@ -647,6 +786,8 @@
       if (f.noLegal) {
         return `没有能压过${playBrief(obs.target, obs.level)}的合法牌，只能不要`;
       }
+      if (f.controlRisk) return `对手仅剩 ${f.dangerN} 张，此时让过有失去拦截机会的风险`;
+      if (f.protectBomb) return "普通压法都会削弱炸弹，当前跟牌代价更高，先保留炸弹";
       switch (c.tag) {
         case "partner": return "队友领牌，让路保持其牌权";
         case "partner-near": return `队友仅剩 ${f.partnerN} 张，让路助其先走`;
@@ -657,9 +798,11 @@
         default: return "跟牌代价过大，主动不要";
       }
     }
-    const brief = playBrief(c.play, obs.level);
+    const brief = playBrief(c.play, obs.level) + (f.bombLoss > 0 ? "（会削弱炸弹）" : "");
     switch (c.tag) {
       case "goout": return `本手可以全部出完：${brief}`;
+      case "control-finish":
+        return `对手${f.dangerN === 1 ? "报单" : "报双"}，先用${brief}争取牌权，再处理最后一手${exactSuffix(c)}`;
       case "lead-group":
         return `先出${brief}，减少手数${f.restSteps > 0 ? `，剩牌约 ${f.restSteps} 组` : ""}${exactSuffix(c)}`;
       case "dump": {
@@ -674,6 +817,8 @@
           (f.restSteps < D.steps ? `，出牌后手牌更整（约 ${f.restSteps} 组）` : "") + exactSuffix(c);
       case "shed-single":
         return `顺着队友的单牌跟${brief}，走掉散张${f.keepsComplex ? "，保留成型组合" : ""}${exactSuffix(c)}`;
+      case "guard-partner":
+        return `对手${f.dangerN === 1 ? "报单" : "报双"}且还可跟牌，用${brief}防止其接走队友的牌${exactSuffix(c)}`;
       case "block":
         return `对手最少只剩 ${f.minOppN} 张，用${brief}拦截${exactSuffix(c)}`;
       case "cut-feed":
@@ -747,12 +892,12 @@
     let pick = cands[0];
 
     // easy：只在顶层少量候选里注入随机，绝不超出合法候选集合
-    if (tier === "easy") {
+    if (tier === "easy" && pick.tag !== "goout" && !pick.facts.criticalControl) {
       if (!obs.target) {
-        const top = cands.filter((c) => c.action === "play" && c.score > -1e8).slice(0, 4);
+        const top = cands.filter((c) => c.action === "play" && !c.facts.bombLoss && c.score > -1e8).slice(0, 4);
         if (top.length > 1 && rng() < 0.4) pick = top[Math.floor(rng() * top.length)];
       } else {
-        const plays = cands.filter((c) => c.action === "play");
+        const plays = cands.filter((c) => c.action === "play" && !c.facts.bombLoss);
         const passC = cands.find((c) => c.action === "pass");
         if (plays.length && rng() < 0.35) {
           const top = plays.slice(0, Math.min(3, plays.length));

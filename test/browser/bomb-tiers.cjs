@@ -12,7 +12,9 @@ let serial=0;
 const fixture = `(size) => {
   GD.wait=()=>new Promise(()=>{});GD.sound.play=()=>{};GD.fx.__setRng(GD.mulberry32(971));
   const pool=GD.buildDeck(),bomb=[];
-  if(size==='jokers')for(let i=0;i<4;i++)bomb.push(pool.splice(pool.findIndex(c=>c.rank>=16),1)[0]);
+  const combinations={straight:[6,7,8,9,10],dpairs:[6,6,7,7,8,8],steel:[6,6,6,7,7,7]};
+  if(combinations[size])for(const [i,rank] of combinations[size].entries())bomb.push(pool.splice(pool.findIndex(c=>c.rank===rank&&(size!=='straight'||c.suit===GD.SUITS[i%4])),1)[0]);
+  else if(size==='jokers')for(let i=0;i<4;i++)bomb.push(pool.splice(pool.findIndex(c=>c.rank>=16),1)[0]);
   else for(let i=0;i<size;i++)bomb.push(pool.splice(pool.findIndex(c=>c.rank===9),1)[0]);
   const rest=GD.shuffle(pool,GD.mulberry32(182)),s=GD.game.newMatch('easy',{leader:0});
   s.hands=[bomb.concat(rest.splice(0,27-bomb.length)),rest.splice(0,27),rest.splice(0,27),rest];s.organize=true;

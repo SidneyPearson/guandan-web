@@ -39,6 +39,11 @@ function app() {
       this.toggleAttribute("checked", !!value);
     },
   });
+  Object.defineProperty(dom.HTMLSelectElement.prototype, "value", {
+    configurable: true,
+    get() { return (this.querySelector("option[selected]") || this.querySelector("option"))?.value || ""; },
+    set(value) { this.querySelectorAll("option").forEach(option => option.toggleAttribute("selected", option.value === value)); },
+  });
   const schedule = (fn, ms = 0) => {
     const id = ++serial;
     timers.set(id, { fn, at: now + Number(ms) });
@@ -55,7 +60,7 @@ function app() {
     addEventListener: dom.addEventListener.bind(dom),
   });
   context.window = context;
-  for (const file of ["version", "util", "cards", "rules", "flow", "ai", "sound", "stats", "game", "table-tools", "table-view", "turn-clock", "active-play", "seat-play", "play-history", "ui"]) {
+  for (const file of ["version", "util", "cards", "rules", "flow", "ai", "voice-lines", "sound", "stats", "game", "table-tools", "table-view", "turn-clock", "active-play", "seat-play", "play-history", "ui"]) {
     vm.runInContext(fs.readFileSync(path.join(ROOT, "js", file + ".js"), "utf8"), context, { filename: file + ".js" });
   }
   document.dispatchEvent(new dom.Event("DOMContentLoaded"));
@@ -111,8 +116,34 @@ function app() {
       assert.match(a.$("btnPractice").textContent, /^快速一局/);
       assert.match(a.$("btnPracticeContinue").textContent, /^继续快速一局/);
       assert(!a.document.body.textContent.includes("练习"));
+      assert(!a.document.querySelector('input[name="setAuto"]'));
       const ids = [...a.document.querySelectorAll("[id]")].map((el) => el.id);
       assert.equal(new Set(ids).size, ids.length);
+    });
+  }
+  for (const difficulty of ["easy", "normal", "hard"]) {
+    const a = app(), requested = [], releases = [];
+    a.GD.store.saveSettings({ ...a.GD.store.loadSettings(), difficulty: "hard", autoStrategy: "hard" });
+    const state = a.fixture([[3, 9], [4, 10], [5, 11], [6, 12]], 0, "practice", difficulty);
+    a.GD.wait = () => new Promise(resolve => releases.push(resolve));
+    const original = a.GD.ai.decide;
+    a.GD.ai.decide = (s, seat, options) => {
+      const result = original(s, seat, options);
+      requested.push({ seat, tier: result.metrics.tier, override: options?.tier });
+      return result;
+    };
+    a.resume(state); a.click("btnAuto");
+    releases.shift()(); await a.advance(0);
+    check(difficulty + ": autopilot ignores legacy strategy and uses the current match difficulty", () => {
+      assert.equal(requested[0].seat, 0); assert.equal(requested[0].tier, difficulty);
+      assert.equal(requested[0].override, undefined);
+      assert(!("autoStrategy" in a.GD.store.loadSettings()));
+      assert.equal(a.$("autoTag").textContent, "托管 · " + ({ easy: "简单", normal: "普通", hard: "困难" }[difficulty]));
+    });
+    releases.shift()(); await a.advance(0);
+    check(difficulty + ": the next computer uses the identical difficulty entry", () => {
+      assert.equal(requested[1].seat, 1); assert.equal(requested[1].tier, requested[0].tier);
+      assert.equal(requested[1].override, undefined);
     });
   }
   for (const mode of ["practice", "match"]) {
@@ -548,6 +579,65 @@ function app() {
       assert.equal(a.saved().awaiting.kind, "lead"); assert.equal(a.saved().awaiting.seat, 0);
       assert.equal(a.$("turn-clock-0").querySelector(".clock-value").textContent, "30");
       assert.deepEqual([...a.document.querySelectorAll(".seat-state")].map(el => el.textContent), ["", "", "", ""]);
+    });
+  }
+  {
+    const a = app(); a.click("btnHomeSettings");
+    check("voice controls default to enabled role voices with preview available", () => {
+      assert(a.$("setVoice").checked); assert.equal(a.$("setVoiceStyle").value, "roles"); assert(!a.$("btnVoicePreview").disabled);
+      assert.equal(a.$("btnVoicePreview").textContent, "试听四家");
+      assert(!a.$("voiceRoleHint").classList.contains("hidden"));
+      assert.equal(a.GD.VOICE_SEATS.length, 4); assert.equal(new Set(a.GD.VOICE_SEATS).size, 4);
+    });
+    check("sound master disables voice controls and persists mute", () => {
+      a.$("setSound").checked = false; a.$("setSound").onchange();
+      assert(!a.GD.store.loadSettings().sound); assert(a.$("setVoice").disabled); assert(a.$("btnVoicePreview").disabled);
+    });
+    check("speech can be disabled independently while effects remain audible", () => {
+      a.$("setSound").checked = true; a.$("setSound").onchange();
+      a.$("setVoice").checked = false; a.$("setVoice").onchange();
+      const s = a.GD.store.loadSettings(); assert(s.sound); assert(!s.voice); assert(a.$("setVoiceStyle").disabled);
+    });
+    check("selected voice style persists through the actual settings handler", () => {
+      a.$("setVoice").checked = true; a.$("setVoice").onchange();
+      for (const option of a.$("setVoiceStyle").querySelectorAll("option")) option.selected = option.value === "calm";
+      a.$("setVoiceStyle").onchange(); assert.equal(a.GD.store.loadSettings().voiceStyle, "calm");
+      assert.equal(a.$("btnVoicePreview").textContent, "试听"); assert(a.$("voiceRoleHint").classList.contains("hidden"));
+      a.click("btnSettingsClose"); assert(!a.GD.sound.getVoiceState().active);
+    });
+  }
+  for (const scene of [
+    { name: "unbeatable opponent after the trick closes", own: [3, 4], leader: 1, canBeat: false, checks: 1 },
+    { name: "strategic pass with an available response", own: [8, 4], leader: 1, canBeat: true, checks: 1 },
+    { name: "strategic pass preserving a playable bomb", own: [3, 3, 3, 3, 4], leader: 1, canBeat: true, checks: 1 },
+    { name: "passing on a partner's play", own: [3, 4], leader: 2, checks: 0 },
+    { name: "confirmed partner handoff", own: [3, 4], leader: 1, finished: true, checks: 0 },
+  ]) {
+    const a = app(); a.GD.wait = () => new Promise(() => {});
+    const hands = [scene.own, [5, 6], [5, 6], [5, 6]];
+    hands[scene.leader] = scene.finished ? [7] : [7, 9];
+    const state = a.fixture(hands, scene.leader);
+    const led = a.GD.game.act(state, scene.leader, [state.hands[scene.leader].find(c => c.rank === 7)]);
+    assert(led.ok); assert.equal(led.followed, null);
+    while (state.awaiting.seat !== 0) assert(a.GD.game.act(state, state.awaiting.seat, null).ok);
+    let received = null, beatChecks = 0;
+    const findBeats = a.GD.rules.findBeats;
+    a.GD.rules.findBeats = (hand, target, level) => {
+      beatChecks++;
+      assert.deepEqual(Array.from(hand, c => c.id), Array.from(state.hands[0], c => c.id));
+      assert.equal(target.type, "single"); assert.equal(target.value, 7);
+      return findBeats(hand, target, level);
+    };
+    a.GD.sound.announce = (result, options) => { received = { result, options }; return true; };
+    a.resume(state); a.click("btnPass");
+    check("actual pass audio context handles " + scene.name, () => {
+      assert(received); assert.equal(received.result.followed.seat, scene.leader);
+      assert.equal(received.result.followed.play.value, 7);
+      assert.equal(received.options.canBeat, scene.canBeat); assert.equal(beatChecks, scene.checks);
+      if (scene.leader === 1) assert.equal(a.saved().trick.target, null);
+      if (scene.finished) assert.equal(received.result.event.type, "jiefeng");
+      assert(!Object.hasOwn(a.saved(), "followed"));
+      assert(a.GD.game.validateState(a.saved())); assert.deepEqual(a.errors, []);
     });
   }
   console.log(`\n${passed} DOM integration checks passed; layout and real browser input not assessed.`);

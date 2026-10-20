@@ -39,6 +39,7 @@ fs.mkdirSync(APP, { recursive: true });
 fs.copyFileSync(path.join(ROOT, "index.html"), path.join(APP, "index.html"));
 fs.cpSync(path.join(ROOT, "css"), path.join(APP, "css"), { recursive: true });
 fs.cpSync(path.join(ROOT, "js"), path.join(APP, "js"), { recursive: true });
+fs.cpSync(path.join(ROOT, "audio"), path.join(APP, "audio"), { recursive: true });
 fs.cpSync(path.join(ROOT, "mobile"), path.join(APP, "mobile"), { recursive: true });
 fs.copyFileSync(path.join(ROOT, "sw.js"), path.join(APP, "sw.js"));
 fs.copyFileSync(path.join(ROOT, "README.md"), path.join(APP, "README.md"));
@@ -118,7 +119,7 @@ function relFiles(dir, base) {
   }
   return out;
 }
-const SOURCE_ROOTS = ["index.html", "README.md", "css", "js", "mobile", "sw.js"];
+const SOURCE_ROOTS = ["index.html", "README.md", "css", "js", "audio", "mobile", "sw.js"];
 function sourceHashes() {
   const map = {};
   for (const root of SOURCE_ROOTS) {

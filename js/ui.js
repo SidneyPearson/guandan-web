@@ -118,6 +118,7 @@
     turnClock.clear();
     historyView.close();
     if (GD.fx) GD.fx.cancel(); // 新开/恢复：清掉一切在途特效
+    GD.sound.cancel();
     hideAllOverlays();
     renderAll();
     kick();
@@ -137,7 +138,8 @@
     document.addEventListener("pointerdown", unlock);
     document.addEventListener("keydown", unlock);
     // 导航/刷新/关页：停止所有异步推进，避免旧执行上下文排空时操作已销毁的 DOM
-    window.addEventListener("pagehide", () => { unloading = true; seatPlayView.clear(); turnClock.suspend(); });
+    window.addEventListener("pagehide", () => { unloading = true; seatPlayView.clear(); turnClock.suspend(); GD.sound.cancel(); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) GD.sound.cancel(); });
     // iOS Safari 回退可能从 bfcache 恢复同一上下文：恢复推进
     window.addEventListener("pageshow", (e) => {
       if (e.persisted) { unloading = false; if (state) renderSeats(); }
@@ -252,6 +254,7 @@
       noteSaveResult(GD.store.save(state));
       thinkingSeat = -1;
       if (GD.fx) GD.fx.cancel(); // 暂停：立即清理在途特效/rAF/定时器
+      GD.sound.cancel();
       renderAll();
       show("pauseOverlay");
       $("btnResume").focus();
@@ -270,6 +273,7 @@
       state.paused = true; // 回首页期间暂停一切
       noteSaveResult(GD.store.save(state));
       if (GD.fx) GD.fx.cancel();
+      GD.sound.cancel();
       show("homeOverlay");
       refreshContinueEntry();
     };
@@ -308,6 +312,7 @@
       state.paused = true;
       noteSaveResult(GD.store.save(state));
       if (GD.fx) GD.fx.cancel();
+      GD.sound.cancel();
       show("homeOverlay");
       refreshContinueEntry();
     };
@@ -393,52 +398,53 @@
     settings = GD.store.loadSettings();
     GD.sound.setMuted(!settings.sound);
     GD.sound.setVolume(settings.volume);
+    GD.sound.setVoice(settings.voice, settings.voiceStyle);
     document.body.classList.toggle("reduce-motion", !!settings.reduceMotion);
     if (state) renderAutoTag();
-  }
-
-  function radioGet(name, def) {
-    const el = document.querySelector(`input[name="${name}"]:checked`);
-    return el ? el.value : def;
-  }
-  function radioSet(name, value) {
-    document.querySelectorAll(`input[name="${name}"]`).forEach(
-      (r) => (r.checked = r.value === value));
   }
 
   function bindSettingsInputs() {
     const handler = () => {
       const cur = GD.store.loadSettings();
-      cur.autoStrategy = radioGet("setAuto", "hard");
-      cur.fx = radioGet("setFx", "full");
-      cur.speed = radioGet("setSpeed", "std");
       cur.sound = $("setSound").checked;
+      cur.voice = $("setVoice").checked;
+      cur.voiceStyle = $("setVoiceStyle").value;
       cur.volume = Number($("setVolume").value);
       cur.reduceMotion = $("setMotion").checked;
       GD.store.saveSettings(cur);
       settings = cur;
       GD.sound.setMuted(!cur.sound);
       GD.sound.setVolume(cur.volume);
+      GD.sound.setVoice(cur.voice, cur.voiceStyle);
+      updateVoiceControls(cur);
       if (cur.sound) GD.sound.play("click");
       document.body.classList.toggle("reduce-motion", cur.reduceMotion);
       if (state) renderAutoTag();
     };
-    ["setAuto", "setSpeed", "setFx"].forEach((name) => {
-      document.querySelectorAll(`input[name="${name}"]`).forEach((r) => r.onchange = handler);
-    });
     $("setSound").onchange = handler;
+    $("setVoice").onchange = handler;
+    $("setVoiceStyle").onchange = handler;
+    $("btnVoicePreview").onclick = () => GD.sound.preview($("setVoiceStyle").value);
     $("setMotion").onchange = handler;
     $("setVolume").oninput = handler;
   }
 
   function fillSettings() {
     const s = GD.store.loadSettings();
-    radioSet("setAuto", s.autoStrategy);
-    radioSet("setFx", s.fx || "full");
-    radioSet("setSpeed", s.speed);
     $("setSound").checked = !!s.sound;
+    $("setVoice").checked = s.voice !== false;
+    $("setVoiceStyle").value = s.voiceStyle || "roles";
     $("setVolume").value = s.volume;
     $("setMotion").checked = !!s.reduceMotion;
+    updateVoiceControls(s);
+  }
+
+  function updateVoiceControls(s) {
+    $("setVoice").disabled = !s.sound;
+    $("setVoiceStyle").disabled = !s.sound || s.voice === false;
+    $("btnVoicePreview").disabled = !s.sound || s.voice === false || !s.volume;
+    $("btnVoicePreview").textContent = s.voiceStyle === "roles" ? "试听四家" : "试听";
+    $("voiceRoleHint").classList.toggle("hidden", s.voiceStyle !== "roles");
   }
 
   function openPanel(which) {
@@ -467,6 +473,7 @@
   }
 
   function closeSettings() {
+    GD.sound.cancel();
     hide("settingsOverlay");
     const from = settingsFrom;
     settingsFrom = null;
@@ -544,6 +551,7 @@
     seatPlayView.clear();
     historyView.close();
     if (GD.fx) GD.fx.cancel(); // 暂停/开弹窗：立即清理在途特效与定时器
+    GD.sound.cancel();
   }
   function modalResume() {
     if (modalPause && state) {
@@ -657,6 +665,15 @@
   // 音效与动作同源：类型直接取 act 返回的 play 摘要，不靠界面猜测
   function playActionSound(r) {
     if (!settings.sound) return;
+    let canBeat;
+    if (settings.voice && r.kind === "pass" && r.followed &&
+        r.followed.seat % 2 !== r.seat % 2 && !(r.event && r.event.type === "jiefeng")) {
+      // 区分真的“要不起”和主动过牌；仅用当前说话者自己的手牌判断。
+      try { canBeat = GD.rules.findBeats(state.hands[r.seat], r.followed.play, state.currentLevel).length > 0; }
+      catch (_) { /* 未能确认时使用普通过牌台词 */ }
+    }
+    GD.sound.announce(r, { key: state.matchId + ":" + state.gen, sequence: state.gen,
+      level: state.currentLevel, remaining: state.hands[r.seat].length, speed: settings.speed, canBeat });
     // 确认接风事件落在真正关墩的那次动作上（通常是最后一次“不要”，kind=pass）。
     // 必须在 pass 提前返回之前处理，并直接发声——不能用延迟回调，否则快速档
     // 局面推进或过期回调守卫会把这声接风铃吞掉。
@@ -669,6 +686,7 @@
     if (t === "jokers") GD.sound.play("jokers");
     else if (t === "sflush") GD.sound.play("sflush");
     else if (t && GD.rules.isBombType(r.play)) GD.sound.play("bomb");
+    else if (t === "straight" || t === "dpairs" || t === "steel") GD.sound.play(t);
     else if (t) GD.sound.play("play", { pitch: r.seat === 0 ? 0 : 2 });
   }
 
@@ -689,8 +707,8 @@
     }
     // 确认接风：事件来自真正关墩（最后一次不要），from=出完者、to=实际接风队友
     const jie = r.event && r.event.type === "jiefeng"
-      ? { from: r.event.outSeat, to: r.event.seat } : null;
-    if (!kind && !jie) return;
+      ? { from: r.event.outSeat, to: r.event.seat, fromName: NAMES[r.event.outSeat], toName: NAMES[r.event.seat] } : null;
+    if (!kind && !jie) { if (GD.fx.clearCombo) GD.fx.clearCombo(); return; }
     const onTable = state.table[r.seat];
     const fullPlay = onTable && onTable.play ? onTable.play : null;
     const COMBO_SHORT = { straight: "顺子", dpairs: "三连对", steel: "钢板" };
@@ -704,6 +722,8 @@
       key: state.matchId + ":" + state.gen,
       kind: kind || "none",
       size: r.play && r.play.size,
+      comboType: kind === "combo" ? t : null,
+      ranks: kind === "combo" ? GD.rules.seqWindow(t, r.play.value).ranks : null,
       seat: r.seat,
       title: (kind === "jokers" ? "四大天王" : kind === "combo" ? COMBO_SHORT[t] : GD.TYPE_LABEL[t]) || "",
       detail: kind === "jokers" ? "四王炸 · 四张王牌" : detail,
@@ -864,15 +884,8 @@
     if (unloading || !valid(caps)) return;
 
     let decision;
-    const opts = {};
-    if (seat === 0) {
-      // 托管是独立设置：默认 hard 稳健，也可跟随电脑难度
-      const s = GD.store.loadSettings();
-      opts.tier = s.autoStrategy === "follow"
-        ? (state.difficulty === "hard" ? "hard" : state.difficulty === "easy" ? "easy" : "normal")
-        : "hard";
-    }
-    try { decision = GD.ai.decide(state, seat, opts); }
+    // 四家调用同一入口，托管与电脑都直接使用当前对局的 difficulty。
+    try { decision = GD.ai.decide(state, seat); }
     catch (e) { console.error("AI decide 异常:", e); decision = null; }
     if (!valid(caps)) return;
 
@@ -1035,7 +1048,7 @@
     const el = $("autoTag");
     if (!el || !state) return;
     el.textContent = state.autoPilot
-      ? (settings.autoStrategy === "follow" ? "托管 · 跟随电脑" : "托管 · 稳健")
+      ? "托管 · " + ({ easy: "简单", normal: "普通", hard: "困难" }[state.difficulty] || "普通")
       : "";
   }
 
@@ -1761,9 +1774,9 @@
       </ul>
       <h3>操作说明</h3>
       <ul>
-        <li>点牌选中、再点取消；「出牌」「不要」出手；「提示」始终使用稳健策略，依次显示首选推荐和备选方案（可能推荐不要并说明理由，但<b>不会替你出手</b>）；「理牌」把同花顺/炸弹/四王炸自动分组；「托管」电脑代打（含进贡还贡），托管策略可在设置中选择。</li>
+        <li>点牌选中、再点取消；「出牌」「不要」出手；「提示」始终使用稳健策略，依次显示首选推荐和备选方案（可能推荐不要并说明理由，但<b>不会替你出手</b>）；「理牌」把同花顺/炸弹/四王炸自动分组；「托管」电脑代打（含进贡还贡），难度与当前对局的电脑一致。</li>
         <li>「快速一局」只打一副、不升级不进贡，有独立存档与战绩，不影响完整对局进度。</li>
-        <li>「菜单」打开时暂停对局，可查看规则、设置、战绩或按当前模式重开；按「继续游戏」返回牌桌。出牌节奏、音效、音量、减少动效均可在设置中调整；进度自动保存，刷新页面可继续。</li>
+        <li>「菜单」打开时暂停对局，可查看规则、设置、战绩或按当前模式重开；按「继续游戏」返回牌桌。出牌节奏固定为标准；音效、音量、减少动效可在设置中调整。进度自动保存，刷新页面可继续。</li>
       </ul>`;
   }
 

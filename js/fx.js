@@ -1,12 +1,12 @@
-/* ====== fx.js：对战出牌特效（v1.12.1 五档炸弹与四大天王） ======
+/* ====== fx.js：对战出牌特效（v1.14 顺子、连对与钢板） ======
  *
  * 纯展示模块，零依赖、零外链。所有"播什么"由调用方（ui.afterAct）从
  * GD.game.act 的真实返回组装后传入；本模块不读手牌、不判牌型、不发声，
  * 也不消耗洗牌/AI 随机流（自带独立 RNG，仅用于火花方向等视觉抖动）。
  *
  * 触发：一次成功 act 只对应一次 fx.act()，去重键 matchId+":"+gen。
- * 并发：同时至多一组主爆发（炸弹/同花顺/四王炸）；新组到来时旧组立即收尾。
- *       接风流光与牌型描边是独立轻量效果，可与一组主爆发并存。
+ * 并发：主爆发与顺子/连对/钢板动画互相抢占；连续动作不排队。
+ *       接风流光是独立轻量效果，可与一组主爆发并存。
  * 输入穿透：#fxLayer 永远 pointer-events:none，不拦截鼠标/触摸/滚动/键盘。
  * 节奏：标准时长见 DUR 与 BOMB_PROFILES；快速(speedMul)整体缩短、粒子与烟尘减量。
  * 设置：mode = full（默认，完整）/ simple（环+扫光+短标签，少粒子）/ off（无特效）；
@@ -29,7 +29,7 @@
 
   /* ---------- 标准时长（ms）与阶段比例 ---------- */
   const DUR = {
-    bomb: 620, "bomb-lg": 760, sflush: 700, jokers: 920, combo: 520, flow: 640, glow: 1000,
+    bomb: 620, "bomb-lg": 760, sflush: 700, jokers: 920, combo: 520, flow: 880, glow: 900,
   };
   const CHARGE = 0.26; // 进入（蓄力/聚拢）占比
 
@@ -56,6 +56,8 @@
   /* ---------- 运行状态 ---------- */
   let layer = null;
   let burst = null;        // 当前主爆发 {root, particles, raf}
+  let combo = null;
+  let flow = null;
   let timers = [];
   let lastKey = "";
   let pendingBadge = null; // 大牌直接打完一副时，留给结算面板的短标签
@@ -96,7 +98,9 @@
       perf.cancelled++;
     }
     if (layer) layer.innerHTML = "";
-    document.querySelectorAll(".fx-outline,.fx-seat-glow").forEach((e) => e.remove());
+    combo = null;
+    clearFlow();
+    document.querySelectorAll(".fx-outline,.fx-seat-glow,.fx-seat-send").forEach((e) => e.classList.remove("fx-outline", "fx-seat-glow", "fx-seat-send"));
     lastKey = "";
   }
 
@@ -134,13 +138,16 @@
     if (!req.key || req.key === lastKey) return; // 同一动作绝不重播
     lastKey = req.key;
     perf.plays++;
+    clearCombo();
     const mode = req.mode === "simple" || req.mode === "off" ? req.mode : "full";
     if (mode === "off" || req.reduceMotion) {
       // 减少动效：只短显静态标签（无飞行/粒子/rAF），off 完全不加视觉
-      if (mode !== "off" && MAJOR.has(req.kind)) {
+      if (mode !== "off" && (MAJOR.has(req.kind) || req.kind === "combo")) {
         staticLabel(req);
-        if (req.ending) pendingBadge = badgeOf(req);
+        if (req.ending && MAJOR.has(req.kind)) pendingBadge = badgeOf(req);
       }
+      if (mode !== "off" && req.jiefeng) staticLabel({ ...req, title: "默契接风",
+        detail: (req.jiefeng.fromName || "队友") + " → " + (req.jiefeng.toName || "对家") });
       return;
     }
     ensureLayer();
@@ -148,7 +155,7 @@
       startBurst(req, mode);
       if (req.ending) pendingBadge = badgeOf(req);
     } else if (req.kind === "combo") {
-      comboOutline(req);
+      startCombo(req, mode);
     }
     if (req.jiefeng) startFlow(req);
   }
@@ -467,64 +474,126 @@
     onTimeout(() => el.remove(), 460);
   }
 
-  /* ---------- 普通成型牌型：牌面描边 + 短标题滑入 ---------- */
-  function comboOutline(req) {
-    const targetEl = document.getElementById("activePlay");
+  /* ---------- 顺子连飞、连对连锁、钢板合击 ---------- */
+  function clearCombo() {
+    if (combo) combo.remove();
+    combo = null;
+  }
+  function startCombo(req, mode) {
+    const type = req.comboType;
+    if (!["straight", "dpairs", "steel"].includes(type) || !Array.isArray(req.ranks)) return;
+    if (burst) finishBurst(true);
     const L = ensureLayer();
-    if (targetEl) {
-      targetEl.classList.add("fx-outline");
-      targetEl.dataset.fxAction = req.key;
-      onTimeout(() => { if (targetEl.dataset.fxAction === req.key) targetEl.classList.remove("fx-outline"); },
-        Math.round(520 * req.speedMul) + 40);
+    const anchor = playAnchor(req.seat) || { x: L.clientWidth / 2, y: L.clientHeight * .46, w: 160 };
+    const scale = Math.max(.38, Math.min(1, L.clientWidth / 1100, L.clientHeight / 700));
+    const D = Math.round(({ straight: 900, dpairs: 960, steel: 1040 })[type] * req.speedMul);
+    const root = document.createElement("div");
+    root.className = `fx-combo fx-combo-${type} fx-${mode}`;
+    root.dataset.comboType = type;
+    root.style.left = anchor.x + "px"; root.style.top = anchor.y + "px";
+    root.style.width = Math.max(anchor.w + 40 * scale, 240 * scale) + "px";
+    root.style.setProperty("--d", D + "ms"); root.style.setProperty("--cs", scale);
+    const add = (tag, cls, parent = root) => { const e = document.createElement(tag); e.className = cls; parent.appendChild(e); return e; };
+    const title = add("b", "fx-combo-title"); title.textContent = req.title;
+    const stage = add("div", "fx-combo-stage");
+    const tile = (rank, parent) => { const e = add("i", "fx-combo-card", parent); e.textContent = GD.RANK_NAME[rank] || String(rank); return e; };
+    if (type === "straight") {
+      add("div", "fx-run-trail", stage);
+      req.ranks.forEach((rank, i) => {
+        const e = tile(rank, stage), delay = Math.round(i * D * .045);
+        e.style.setProperty("--offset", i - 2); e.style.setProperty("--delay", delay + "ms");
+        e.style.setProperty("--td", (D - delay) + "ms");
+      });
+    } else if (type === "dpairs") {
+      add("div", "fx-pair-chain", stage);
+      req.ranks.forEach((rank, i) => {
+        const group = add("div", "fx-pair-link", stage), delay = Math.round(i * D * .06);
+        group.style.setProperty("--offset", i - 1); group.style.setProperty("--delay", delay + "ms");
+        group.style.setProperty("--td", (D - delay) + "ms");
+        tile(rank, group); tile(rank, group);
+      });
+    } else {
+      req.ranks.forEach((rank, i) => {
+        const slab = add("div", "fx-steel-slab", stage); slab.style.setProperty("--side", i ? 1 : -1);
+        for (let j = 0; j < 3; j++) tile(rank, slab);
+      });
+      add("div", "fx-steel-impact", stage);
+      for (let i = 0; i < (mode === "simple" ? 4 : 10); i++) {
+        const spark = add("i", "fx-steel-spark", stage); spark.style.setProperty("--angle", (i * 36) + "deg");
+      }
     }
-    const anchor = playAnchor(req.seat) ||
-      { x: L.clientWidth / 2, y: L.clientHeight * 0.46 };
-    const tag = document.createElement("div");
-    tag.className = "fx-title-mini";
-    tag.style.left = anchor.x + "px";
-    tag.style.top = (anchor.y - 40) + "px";
-    tag.style.setProperty("--d", Math.round(420 * req.speedMul) + "ms");
-    tag.textContent = req.title; // 顺子 / 三连对 / 钢板
-    L.appendChild(tag);
-    onTimeout(() => tag.remove(), Math.round(520 * req.speedMul) + 60);
+    L.appendChild(root); combo = root;
+    onTimeout(() => { if (combo === root) clearCombo(); }, D + 100);
   }
 
-  /* ---------- 接风：金色流光从出完者传向实际接风队友 ---------- */
+  function clearFlow() {
+    if (!flow) return;
+    flow.root.remove();
+    if (flow.fromEl) flow.fromEl.classList.remove("fx-seat-send");
+    if (flow.toEl) flow.toEl.classList.remove("fx-seat-glow");
+    flow = null;
+  }
+
+  /* ---------- 接风：三道风带、接力令与接收落点 ---------- */
   function startFlow(req) {
+    const jie = req.jiefeng;
+    if (!Number.isInteger(jie.from) || jie.from < 0 || jie.from > 3 || jie.to !== (jie.from ^ 2)) return;
+    clearFlow();
     const L = ensureLayer();
-    const from = seatAnchor(req.jiefeng.from);
-    const to = seatAnchor(req.jiefeng.to);
+    const from = seatAnchor(jie.from), to = seatAnchor(jie.to);
     if (!from || !to) return;
     const D = Math.round(DUR.flow * req.speedMul);
+    const dx = to.x - from.x, dy = to.y - from.y, distance = Math.hypot(dx, dy) || 1;
+    const bend = Math.min(100, distance * .18), nx = -dy / distance, ny = dx / distance;
+    const cx = Math.max(18 - from.x, Math.min(L.clientWidth - 18 - from.x, dx / 2 + nx * bend));
+    const cy = Math.max(18 - from.y, Math.min(L.clientHeight - 18 - from.y, dy / 2 + ny * bend));
     const wrap = document.createElement("div");
     wrap.className = "fx-flow";
+    wrap.dataset.from = jie.from; wrap.dataset.to = jie.to;
+    wrap.setAttribute("aria-hidden", "true");
     wrap.style.left = from.x + "px";
     wrap.style.top = from.y + "px";
-    wrap.style.setProperty("--tx", (to.x - from.x) + "px");
-    wrap.style.setProperty("--ty", (to.y - from.y) + "px");
     wrap.style.setProperty("--d", D + "ms");
-    wrap.appendChild(document.createElement("i"));
-    L.appendChild(wrap);
-    onTimeout(() => wrap.remove(), D + 80);
-
-    // 接收座位高亮
-    const seatEl = req.jiefeng.to === 0
-      ? document.querySelector("#selfStatus .avatar")
-      : document.querySelector(`#seat-${req.jiefeng.to} .avatar`);
-    if (seatEl) {
-      seatEl.classList.add("fx-seat-glow");
-      onTimeout(() => seatEl.classList.remove("fx-seat-glow"),
-        Math.round(DUR.glow * req.speedMul));
+    wrap.style.setProperty("--land-delay", Math.round(D * .86) + "ms");
+    wrap.style.setProperty("--tx", dx + "px"); wrap.style.setProperty("--ty", dy + "px");
+    for (let i = 1; i <= 4; i++) {
+      const t = i / 5;
+      wrap.style.setProperty("--x" + i, (2 * (1 - t) * t * cx + t * t * dx).toFixed(2) + "px");
+      wrap.style.setProperty("--y" + i, (2 * (1 - t) * t * cy + t * t * dy).toFixed(2) + "px");
     }
-    // 中点短标题
-    const tag = document.createElement("div");
-    tag.className = "fx-flow-tag";
-    tag.style.left = ((from.x + to.x) / 2) + "px";
-    tag.style.top = ((from.y + to.y) / 2 - 14) + "px";
-    tag.style.animationDuration = D + "ms";
-    tag.textContent = "对家接风";
-    L.appendChild(tag);
-    onTimeout(() => tag.remove(), D + 60);
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.classList.add("fx-wind-ribbons"); svg.setAttribute("width", "1"); svg.setAttribute("height", "1");
+    const strands = req.mode === "simple" ? 1 : 3;
+    for (let i = 0; i < strands; i++) {
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "path"), offset = (i - 1) * 13;
+      line.setAttribute("d", `M 0 0 Q ${cx + nx * offset} ${cy + ny * offset} ${dx} ${dy}`);
+      line.setAttribute("pathLength", "1"); line.style.setProperty("--strand", i);
+      svg.appendChild(line);
+    }
+    wrap.appendChild(svg);
+    const token = document.createElement("b"); token.className = "fx-flow-token"; token.textContent = "风";
+    wrap.appendChild(token);
+    for (let i = 0; i < (req.mode === "simple" ? 2 : 6); i++) {
+      const spark = document.createElement("i"); spark.className = "fx-flow-spark";
+      spark.style.setProperty("--delay", (i * 30) + "ms"); wrap.appendChild(spark);
+    }
+    const landing = document.createElement("div"); landing.className = "fx-flow-landing";
+    landing.style.left = dx + "px"; landing.style.top = dy + "px";
+    landing.innerHTML = "<i></i><i></i><b>接住！</b>"; wrap.appendChild(landing);
+
+    const tag = document.createElement("div"); tag.className = "fx-flow-tag";
+    // Keep the title inside the central table, including short landscape screens.
+    const tagX = Math.max(82, Math.min(L.clientWidth - 82, (from.x + to.x) / 2));
+    const tagY = Math.max(38, Math.min(L.clientHeight - 54, (from.y + to.y) / 2 - 18));
+    tag.style.left = (tagX - from.x) + "px"; tag.style.top = (tagY - from.y) + "px";
+    tag.innerHTML = "<b>默契接风</b><span>" + escapeHtml(jie.fromName || "队友") + " → " +
+      escapeHtml(jie.toName || "对家") + "</span>"; wrap.appendChild(tag);
+    L.appendChild(wrap);
+    const avatar = seat => document.querySelector(seat === 0 ? "#selfStatus .avatar" : `#seat-${seat} .avatar`);
+    const current = flow = { root: wrap, fromEl: avatar(jie.from), toEl: avatar(jie.to) };
+    if (current.fromEl) current.fromEl.classList.add("fx-seat-send");
+    onTimeout(() => { if (flow === current && current.toEl) current.toEl.classList.add("fx-seat-glow"); }, D * .86);
+    onTimeout(() => { if (flow === current) clearFlow(); }, D + DUR.glow);
   }
 
   function escapeHtml(s) {
@@ -535,11 +604,11 @@
   function getPerf() {
     return Object.assign({}, perf, {
       avgFrameMs: perf.sparkFrames ? perf.totalFrameMs / perf.sparkFrames : 0,
-      active: !!burst,
+      active: !!burst || !!combo || !!flow,
     });
   }
 
-  GD.fx = { act, cancel, takeBadge, getPerf,
+  GD.fx = { act, cancel, clearCombo, takeBadge, getPerf,
     // 测试钩子：确定性视觉随机
     __setRng(fn) { if (typeof fn === "function") rng = fn; } };
 })();

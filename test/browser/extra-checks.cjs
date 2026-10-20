@@ -127,8 +127,7 @@ function check(name, ok, extra) {
     check("静音后不再产生发声事件", n2 === n1, `n1=${n1} n2=${n2}`);
     await cdp.click("#btnAuto");
 
-    /* ---------- C. 托管两模式与标签 ---------- */
-    // fast 速度，hard 新开局
+    /* ---------- C. 托管统一跟随当前对局难度；旧偏好失效 ---------- */
     await cdp.eval(`localStorage.setItem("gd-settings-v1", JSON.stringify(
       {difficulty:"easy",autoStrategy:"hard",sound:true,volume:0.4,speed:"fast",reduceMotion:false}));
       localStorage.removeItem("gd-save-v3");`);
@@ -139,22 +138,15 @@ function check(name, ok, extra) {
     await sleep(300);
     await cdp.click("#btnAuto");
     await sleep(300);
-    let tag = await cdp.eval(`document.getElementById("autoTag").textContent`);
-    check("托管默认显示稳健标签", /稳健/.test(tag), tag);
-    // 切换为跟随电脑（电脑难度 easy）：取消托管→改设置→重新托管
-    await cdp.click("#btnAuto");
+    const tag = await cdp.eval(`document.getElementById("autoTag").textContent`);
+    check("托管直接显示当前简单难度", tag === "托管 · 简单", tag);
+    check("旧独立策略设置不再生效", await cdp.eval(`!("autoStrategy" in GD.store.loadSettings())`));
     await cdp.click("#btnPause");
     await cdp.click("#btnSettings");
     await sleep(150);
-    await cdp.eval(`document.querySelector('input[name=setAuto][value=follow]').checked=true;
-      document.querySelector('input[name=setAuto][value=follow]').dispatchEvent(new Event('change'));`);
+    check("设置中不再提供托管策略选择", await cdp.eval(`!document.querySelector('input[name=setAuto]')`));
     await cdp.click("#btnSettingsClose");
     await cdp.click("#btnResume");
-    await sleep(150);
-    await cdp.click("#btnAuto");
-    await sleep(300);
-    tag = await cdp.eval(`document.getElementById("autoTag").textContent`);
-    check("跟随模式标签正确（跟随简单电脑）", /跟随/.test(tag), tag);
 
     /* ---------- D. 暂停即停：暂停期间 fast 档不得有新动作 ---------- */
     const tableHTML = () => cdp.eval(

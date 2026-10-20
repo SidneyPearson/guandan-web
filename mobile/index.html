@@ -13,9 +13,9 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="manifest" href="manifest.webmanifest" />
-<link rel="stylesheet" href="../css/style.css?v=1.13.1" />
-<link rel="stylesheet" href="../css/table-theme.css?v=1.13.1" />
-<link rel="stylesheet" href="css/mobile.css?v=1.13.1" />
+<link rel="stylesheet" href="../css/style.css?v=1.20.0" />
+<link rel="stylesheet" href="../css/table-theme.css?v=1.20.0" />
+<link rel="stylesheet" href="css/mobile.css?v=1.20.0" />
 </head>
 <body>
 <div id="app">
@@ -188,33 +188,29 @@
   <div class="overlay hidden" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="panel small-panel settings-panel">
       <h2 id="settingsTitle">设置</h2>
-      <div class="set-group">
-        <div class="set-label">托管策略（你点「托管」时代打风格）</div>
-        <label class="set-radio"><input type="radio" name="setAuto" value="hard" /> 稳健（困难策略，默认）</label>
-        <label class="set-radio"><input type="radio" name="setAuto" value="follow" /> 跟随当前电脑难度</label>
-      </div>
-      <div class="set-group">
-        <div class="set-label">出牌节奏</div>
-        <label class="set-radio"><input type="radio" name="setSpeed" value="slow" /> 慢</label>
-        <label class="set-radio"><input type="radio" name="setSpeed" value="std" /> 标准</label>
-        <label class="set-radio"><input type="radio" name="setSpeed" value="fast" /> 快速</label>
-      </div>
       <div class="set-group set-inline">
-        <label><input type="checkbox" id="setSound" /> 音效</label>
+        <label><input type="checkbox" id="setSound" /> 声音</label>
         <label class="vol-label">音量
           <input type="range" id="setVolume" min="0" max="1" step="0.05" />
         </label>
       </div>
-      <div class="set-group">
-        <div class="set-label">对战特效（炸弹 / 同花顺 / 四王炸 / 接风）</div>
-        <label class="set-radio"><input type="radio" name="setFx" value="full" /> 完整（默认）</label>
-        <label class="set-radio"><input type="radio" name="setFx" value="simple" /> 简洁（冲击环、扫光和短标签）</label>
-        <label class="set-radio"><input type="radio" name="setFx" value="off" /> 关闭（仅保留牌型文字）</label>
+      <div class="set-group voice-settings">
+        <label class="set-radio"><input type="checkbox" id="setVoice" /> 中文报牌</label>
+        <div class="voice-options">
+          <label for="setVoiceStyle">角色声线</label>
+          <select id="setVoiceStyle">
+            <option value="roles">四家独立（两男两女）</option>
+            <option value="bright">明快女声</option>
+            <option value="calm">爽朗男声</option>
+          </select>
+          <button class="btn" id="btnVoicePreview" type="button">试听</button>
+        </div>
+        <p class="set-note" id="voiceRoleHint">你：清亮女声 · 东家：有力男声<br />对家：俏皮女声 · 西家：爽朗男声</p>
       </div>
       <div class="set-group">
         <label class="set-radio"><input type="checkbox" id="setMotion" /> 减少动效（关闭动画）</label>
       </div>
-      <p class="set-note">电脑难度在首页选择；托管策略与电脑难度是两项独立设置。</p>
+      <p class="set-note">难度在首页选择，托管与当前对局的电脑难度一致。</p>
       <button class="btn btn-primary" id="btnSettingsClose">完 成</button>
     </div>
   </div>
@@ -302,23 +298,24 @@
   <div class="toast" id="toast"></div>
 </div>
 
-<script src="../js/version.js?v=1.13.1"></script>
-<script src="../js/util.js?v=1.13.1"></script>
-<script src="../js/cards.js?v=1.13.1"></script>
-<script src="../js/rules.js?v=1.13.1"></script>
-<script src="../js/flow.js?v=1.13.1"></script>
-<script src="../js/ai.js?v=1.13.1"></script>
-<script src="../js/fx.js?v=1.13.1"></script>
-<script src="../js/sound.js?v=1.13.1"></script>
-<script src="../js/stats.js?v=1.13.1"></script>
-<script src="../js/game.js?v=1.13.1"></script>
-<script src="../js/table-tools.js?v=1.13.1"></script>
-<script src="../js/table-view.js?v=1.13.1"></script>
-<script src="../js/turn-clock.js?v=1.13.1"></script>
-<script src="../js/active-play.js?v=1.13.1"></script>
-<script src="../js/seat-play.js?v=1.13.1"></script>
-<script src="../js/play-history.js?v=1.13.1"></script>
-<script src="../js/ui.js?v=1.13.1"></script>
-<script src="js/offline.js?v=1.13.1"></script>
+<script src="../js/version.js?v=1.20.0"></script>
+<script src="../js/util.js?v=1.20.0"></script>
+<script src="../js/cards.js?v=1.20.0"></script>
+<script src="../js/rules.js?v=1.20.0"></script>
+<script src="../js/flow.js?v=1.20.0"></script>
+<script src="../js/ai.js?v=1.20.0"></script>
+<script src="../js/fx.js?v=1.20.0"></script>
+<script src="../js/voice-lines.js?v=1.20.0"></script>
+<script src="../js/sound.js?v=1.20.0"></script>
+<script src="../js/stats.js?v=1.20.0"></script>
+<script src="../js/game.js?v=1.20.0"></script>
+<script src="../js/table-tools.js?v=1.20.0"></script>
+<script src="../js/table-view.js?v=1.20.0"></script>
+<script src="../js/turn-clock.js?v=1.20.0"></script>
+<script src="../js/active-play.js?v=1.20.0"></script>
+<script src="../js/seat-play.js?v=1.20.0"></script>
+<script src="../js/play-history.js?v=1.20.0"></script>
+<script src="../js/ui.js?v=1.20.0"></script>
+<script src="js/offline.js?v=1.20.0"></script>
 </body>
 </html>
