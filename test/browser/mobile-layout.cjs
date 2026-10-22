@@ -152,7 +152,9 @@ const sizes = [
 ].filter(s=>!process.env.GD_LAYOUT_SIZES || process.env.GD_LAYOUT_SIZES.split(',').includes(s[0]));
 const settle = c => c.eval('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r))))',true);
 
-(async () => {
+module.exports = { fixture, inspect, sizes, settle };
+
+if (require.main === module) (async () => {
   const c = await launch(url, { width: 852, height: 393 });
   const report = { url, scenes: [] };
   try {
