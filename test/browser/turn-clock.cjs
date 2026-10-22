@@ -34,16 +34,18 @@ const inspect = `(seat) => {
   const blocked = selectors.filter(s => visible($(s)) && overlap(box,rect($(s))));
   // 手牌容器包含为叠牌预留的空白，遮挡判断应针对实际牌面。
   const cardsClear = [...document.querySelectorAll('#handCards .card')].every(e => !overlap(box,rect(e)));
+  const mobile=document.documentElement.classList.contains('mobile-landscape');
+  const nearPlayer=Math.max(box.x-player.right,player.x-box.right,box.y-player.bottom,player.y-box.bottom)<=14;
   return {seat,width:innerWidth,height:innerHeight,box,player,blocked,
     seconds:clock.querySelector('.clock-value').textContent,
     checks:{
       exactlyOneClock:clocks.length===1 && clocks[0]===clock,
       activeSeatMatches:$(seat ? '#seat-'+seat : '#selfStatus').getAttribute('aria-current')==='true',
-      correctPlacement:seat===2 ? box.x>=player.right+3 : seat===0 ? box.right<=self.x-3 : box.y>=player.bottom+2,
+      correctPlacement:mobile ? nearPlayer && (seat!==0 || !overlap(box,rect($('#selfStatus .self-meta')))) : seat===2 ? box.x>=player.right+3 : seat===0 ? box.right<=self.x-3 : box.y>=player.bottom+2,
       insideWindow:box.x>=0 && box.right<=innerWidth && box.y>=0 && box.bottom<=innerHeight,
       clearCardsPlayersAndActions:blocked.length===0 && cardsClear,
       startsAtThirty:Number(clock.querySelector('.clock-value').textContent)>=29,
-      genuinePreviousPlay:[...document.querySelectorAll('.seat-state')].some(e=>e.textContent==='已出牌'),
+      genuinePreviousPlay:(()=>{const previous=(seat+3)%4,root=$(previous?'#seat-'+previous:'#selfStatus');return root.dataset.state==='played' && root.querySelector('.seat-state').textContent===(mobile?'炸弹（5 张）8':'已出牌') && GD.tableView.seatAction(GD.store.load(),previous).play.size===5;})(),
       targetPreserved:$('#activePlay').children.length===5 && document.querySelectorAll('.is-target').length===1
     }};
 }`;

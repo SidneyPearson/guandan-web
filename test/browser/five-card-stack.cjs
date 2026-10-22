@@ -46,7 +46,7 @@ const inspect = `() => {
   const center=['#centerHint','#activePlay','#turnIndicator','#trickEmpty'].map($).filter(e=>e.getClientRects().length && getComputedStyle(e).display!=='none').map(rect);
   const players=['#seat-1 .seat-info','#seat-2 .seat-info','#seat-3 .seat-info'].map(s=>rect($(s)));
   const overlaps=(a,b)=>a.x<b.right-.5&&a.right>b.x+.5&&a.y<b.bottom-.5&&a.bottom>b.y+.5;
-  const shortMobile=document.documentElement.classList.contains('mobile-short');
+  const mobileLayout=document.documentElement.classList.contains('mobile-landscape');
   const visibleCards=cards.map(e=>{const r=rect(e);return {...r,x:Math.max(r.x,hand.x),right:Math.min(r.right,hand.right)};}).filter(r=>r.x<r.right);
   const blocked=[];
   for(const card of cards){
@@ -67,7 +67,7 @@ const inspect = `() => {
       fiveDistinctRows:new Set(boxes.map(r=>r.y)).size===5,
       noSelectionTick:fives.every(e=>getComputedStyle(e,'::after').content==='none'&&getComputedStyle(e,'::after').display==='none'),
       allCornersClickable:blocked.length===0,
-      buttonsClearHand:shortMobile ? buttons.every(b=>visibleCards.every(c=>!overlaps(b,c))) : Math.max(...buttons.map(r=>r.bottom))+7<=Math.min(...cards.map(e=>rect(e).y)),
+      buttonsClearHand:mobileLayout ? buttons.every(b=>visibleCards.every(c=>!overlaps(b,c))) : Math.max(...buttons.map(r=>r.bottom))+7<=Math.min(...cards.map(e=>rect(e).y)),
       centralContentClearButtons:center.every(a=>buttons.every(b=>!overlaps(a,b))),
       centralContentClearHand:center.every(r=>r.bottom<=dock.y+1),
       centralContentClearPlayers:center.every(a=>players.every(b=>!overlaps(a,b))),

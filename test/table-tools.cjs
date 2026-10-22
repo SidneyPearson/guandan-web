@@ -105,6 +105,18 @@ check('a hundred dealt hands keep every physical card and every displayed group 
   }
 });
 const options={cardWidth:90,cardHeight:132,availableWidth:1200,stepY:32,minStepX:70};
+check('atomic groups preserve four through eight cards even under a three-row limit', () => {
+  for(let size=4;size<=8;size++) {
+    const items=Array.from({length:size},()=>({rank:8,stack:'bomb-8'}))
+      .concat(Array.from({length:4},()=>({rank:11,stack:'bomb-J'})),[{rank:3,break:true}]);
+    const layout=tools.stackLayout(items,{...options,maxRows:3,keepGroupsTogether:true});
+    assert.equal(layout.columns,3);
+    assert.equal(new Set(layout.positions.slice(0,size).map(p=>p.left)).size,1);
+    assert.equal(new Set(layout.positions.slice(size,size+4).map(p=>p.left)).size,1);
+    assert(layout.positions[size].left>layout.positions[0].left);
+    assert.equal(layout.positions.length,items.length);
+  }
+});
 check('eight same-rank cards split into two columns with four readable headers each', () => {
   const layout=tools.stackLayout(deck.filter(c=>c.rank===8).map(c=>({rank:c.rank})),options);
   assert.equal(layout.columns,2); assert.equal(layout.positions.length,8); assert.equal(layout.height,268);
@@ -153,6 +165,26 @@ check('five cards remain one stack even with a three or four row viewport limit'
     assert(layout.positions.slice(0,5).every(p=>p.left===layout.positions[0].left));
     assert(layout.positions[5].layer>layout.positions[4].layer);
   }
+});
+check('three aces and the heart-two wild stay in the same four-card column on a short viewport', () => {
+  const hand=take(deck,[[14,'C'],[14,'D'],[14,'S'],[2,'H']]);
+  const view=tools.handView(hand,2,true), group=view.groups[0];
+  assert.equal(group.rank,14); assert.equal(group.len,4);
+  const items=view.cards.map(c=>({rank:c.rank,stack:'aces-with-wild'})).concat({rank:13,stack:'loose'});
+  const layout=tools.stackLayout(items,{...options,maxRows:3,keepFourTogether:true,keepFiveTogether:true});
+  assert.equal(layout.columns,2);
+  assert(layout.positions.slice(0,4).every(p=>p.left===layout.positions[0].left));
+  assert.equal(new Set(layout.positions.slice(0,4).map(p=>p.top)).size,4);
+  assert(GD.isWild(view.cards[3],2));
+  assert(GD.rules.resolveSubmission(view.cards,null,2).ok);
+});
+check('keeping a four-card column does not merge separate bombs or change eight-card limits', () => {
+  const four=Array.from({length:4},()=>({rank:14,stack:'first'}));
+  const second=Array.from({length:4},()=>({rank:13,stack:'second'}));
+  const layout=tools.stackLayout(four.concat(second),{...options,maxRows:3,keepFourTogether:true});
+  assert.equal(layout.columns,2);assert.notEqual(layout.positions[0].left,layout.positions[4].left);
+  const eight=Array.from({length:8},()=>({rank:8,stack:'eight'}));
+  assert.equal(tools.stackLayout(eight,{...options,maxRows:3,keepFourTogether:true}).columns,3);
 });
 check('keeping five together preserves other stack limits and explicit group breaks', () => {
   const eight=Array.from({length:8},()=>({rank:8,stack:'eight'}));

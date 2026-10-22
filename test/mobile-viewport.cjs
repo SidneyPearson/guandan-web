@@ -18,7 +18,7 @@ function surface({ visual = true, ua = "Safari" } = {}) {
     querySelectorAll: selector => selector === "[data-browser-hint]" ? hints : [],
     getElementById: () => ({ addEventListener() {}, classList: classes() }) };
   vm.runInNewContext(source, { window, document, navigator: { userAgent: ua }, location: { protocol: "file:" } });
-  return { window, viewport, properties, hints, compact: () => root.classList.values.has("mobile-short") };
+  return { window, viewport, properties, hints, has: name => root.classList.values.has(name), compact: () => root.classList.values.has("mobile-short") };
 }
 let passed = 0;
 function check(name, fn) { fn(); passed++; console.log("✓ " + name); }
@@ -34,6 +34,16 @@ check("工具栏收起与再次展开：即时切换常规 / 紧凑布局", () =
 check("转回竖屏：退出横屏紧凑布局", () => {
   const s = surface(); s.viewport.width = 393; s.viewport.height = 700; s.window.emit("resize");
   assert(!s.compact()); assert.equal(s.properties.get("--mobile-viewport-height"), "700px");
+  assert(!s.has("mobile-landscape")); assert(!s.has("mobile-narrow"));
+});
+check("窄手机横屏使用侧边操作栏，加宽后恢复整行手牌", () => {
+  const s=surface(); s.viewport.width=667; s.viewport.height=375; s.viewport.emit("resize");
+  assert(s.has("mobile-landscape")); assert(s.has("mobile-narrow")); assert(!s.compact());
+  s.viewport.width=844; s.viewport.emit("resize"); assert(!s.has("mobile-narrow"));
+});
+check("宽屏设备同样按可视高度进入紧凑布局，不按手机型号限制", () => {
+  const s=surface(); s.viewport.width=1180; s.viewport.height=320; s.viewport.emit("resize");
+  assert(s.has("mobile-landscape")); assert(s.compact()); assert(!s.has("mobile-narrow"));
 });
 check("没有 Visual Viewport 的浏览器仍能按窗口高度布局", () => {
   const s = surface({ visual: false }); assert(!s.compact());
