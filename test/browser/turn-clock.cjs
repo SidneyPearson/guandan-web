@@ -35,6 +35,12 @@ const inspect = `(seat) => {
   // 手牌容器包含为叠牌预留的空白，遮挡判断应针对实际牌面。
   const cardsClear = [...document.querySelectorAll('#handCards .card')].every(e => !overlap(box,rect(e)));
   const mobile=document.documentElement.classList.contains('mobile-landscape');
+  if(mobile) {
+    const ownInfo='#seat-'+seat+' .seat-info', index=blocked.indexOf(ownInfo);
+    if(index!==-1)blocked.splice(index,1);
+    for(const el of document.querySelectorAll('.seat-info .avatar, .seat-info .seat-name, .seat-info .seat-count, .seat-info .seat-state, .seat-play .mini-card'))
+      if(visible(el) && overlap(box,rect(el)))blocked.push(el.className);
+  }
   const nearPlayer=Math.max(box.x-player.right,player.x-box.right,box.y-player.bottom,player.y-box.bottom)<=14;
   return {seat,width:innerWidth,height:innerHeight,box,player,blocked,
     seconds:clock.querySelector('.clock-value').textContent,

@@ -125,10 +125,13 @@ function inspect() {
       touchTargets: buttons.every(el => rect(el).h >= 33 && rect(el).w >= 43),
       clockInSafeArea: clocks.length === 1 && clocks.every(el => inside(rect(el), safe)),
       clockClearOtherContent: clocks.every(el => {
-        const r=rect(el), owner=el.parentElement;
-        return ['#levelBoard','.toolbar-right','#seat-1 .seat-info','#seat-2 .seat-info','#seat-3 .seat-info',
+        const r=rect(el), owner=el.closest('.seat, .self-status');
+        const regions=['#levelBoard','.toolbar-right','#seat-1 .seat-info','#seat-2 .seat-info','#seat-3 .seat-info',
           '#centerHint','#activePlay','#turnIndicator','.action-bar','.secondary-actions','.hand-viewport']
-          .filter(s => visible($(s)) && !owner.contains($(s))).every(s => !overlaps(r,rect($(s))));
+          .map($).filter(target => visible(target) && !owner.contains(target));
+        // 计时可放在自己的状态行内，但不能压住姓名、手牌数或任何可见牌面。
+        const details=[...document.querySelectorAll('.seat-info .avatar, .seat-info .seat-name, .seat-info .seat-count, .seat-info .seat-state, .seat-play .mini-card')].filter(visible);
+        return [...regions,...details].every(target=>!overlaps(r,rect(target)));
       }),
       oneEffectivePlay: $('#activePlay').children.length === state.trick.target.cards.length,
       centralCardsRemainReadable: targetFace.w >= (short?33:50) && targetFace.h >= (short?43:70)
