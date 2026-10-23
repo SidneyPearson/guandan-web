@@ -1501,7 +1501,8 @@ ok(anyFlags.tribute && anyFlags.anti && anyFlags.stuck, "关键流程都被覆�
   resetPool();
   {
     const my = gN(5, 2, (c) => c.suit !== "H").concat(gN(3, 2)).concat(gN(4, 2))
-      .concat(g([[6, "S"], [7, "S"], [8, "S"], [9, "S"], [10, "S"]]));
+      // 花色错开，避免意外形成“同花顺 + 最后一手”的合法收尾路线。
+      .concat(g([[6, "S"], [7, "D"], [8, "C"], [9, "H"], [10, "S"]]));
     const target = g([[14, "S"]]);
     for (const tier of ["normal", "hard"]) {
       const r = rec(tacticState(my, target, { level: 5, counts: [0, 32, 32, 32] }), tier);
