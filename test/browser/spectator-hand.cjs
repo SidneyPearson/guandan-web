@@ -95,8 +95,9 @@ async function exercise(url,mobile,dimensions) {
         live.checks.canCancelEarlierAutopilot=await c.eval('!document.getElementById("btnAuto").disabled');
         await c.click('#btnAuto');await settle(c);
         live.checks.cancelDoesNotPlayPartner=await c.eval('!GD.store.load().autoPilot&&GD.store.load().gen==='+gen+'&&document.getElementById("handCards").dataset.seat==="2"');
+        await c.eval('window.__beforeWatchReload=true');
         await c.send('Page.reload',{ignoreCache:true});
-        await waitFor(()=>c.eval('document.readyState==="complete"&&!!window.GD?.tableView'),5000,50);
+        await waitFor(()=>c.eval('!window.__beforeWatchReload&&document.readyState==="complete"&&!!window.GD?.tableView'),30000,100);
         await c.eval('window.__waiters=[];GD.wait=()=>new Promise(resolve=>__waiters.push(resolve));document.getElementById("btnContinue").click()');await settle(c);
         const restored=await capture(name+'-restored');restored.checks.restoresPartnerView=restored.viewing===2&&restored.cards===1;
         await c.eval('('+fixture+")('last')");await settle(c);await finish(c);await advanceAI(c);await advanceAI(c);
