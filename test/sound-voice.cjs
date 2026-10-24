@@ -111,13 +111,28 @@ async function check(name,fn){await fn(fixture());n++;console.log('✓ '+name);}
     say({ok:true,kind:'pass',seat:0,followed},{canBeat:scenario.canBeat});
     assert.equal(clip(players[0]),scenario.expected);
   });
-  await check('opponent replies occasionally add varied chatter and still report the actual card',({sound,say,action,players})=>{
+  await check('ordinary replies choose one short call or the card name without appending both',({sound,say,action,players})=>{
     const r={...action('pair',0,13,2),followed:{seat:1,play:{type:'pair',value:12,size:2}}};
-    for(const expected of ['beat-0',null,'beat-1',null,'beat-2']){
+    for(const expected of ['beat-0','beat-1','pair-13','beat-2','beat-0','pair-13']){
       say(r,{remaining:5});
-      assert.deepEqual(Array.from(sound.getVoiceState().ids),expected?[expected,'pair-13']:['pair-13']);
-      if(expected){assert.equal(clip(players[0]),expected);players[0].onended();}
-      assert.equal(clip(players[0]),'pair-13');
+      assert.deepEqual(Array.from(sound.getVoiceState().ids),[expected]);
+      assert.equal(clip(players[0]),expected);players[0].onended();
+      assert(!sound.getVoiceState().active,'a short reply never queues the card name');
+    }
+  });
+  await check('every seat uses short replies twice in three turns and rotates its own variants',({sound,say,action})=>{
+    for(let seat=0;seat<4;seat++){
+      const calls=[];
+      for(let i=0;i<9;i++){
+        say({...action('single',seat,13,1),followed:{seat:seat^1,play:{type:'single',value:12,size:1}}},{remaining:6});
+        const ids=sound.getVoiceState().voices.find(v=>v.seat===seat).ids;
+        assert.equal(ids.length,1);calls.push(ids[0]);
+      }
+      assert.equal(calls.filter(id=>id.startsWith('beat-')).length,6);
+      assert.equal(calls.filter(id=>id==='single-13').length,3);
+      const short=calls.filter(id=>id.startsWith('beat-'));
+      assert.equal(new Set(short).size,3);
+      assert(short.every((id,i)=>!i||id!==short[i-1]));
     }
   });
   await check('leads and responses to a partner never claim to beat an opponent',({sound,say,action})=>{
@@ -132,18 +147,26 @@ async function check(name,fn){await fn(fixture());n++;console.log('✓ '+name);}
       say({...action(type),followed},{remaining:8});
       assert(sound.getVoiceState().ids.every(id=>!id.startsWith('beat-')));
     }
-    for(const remaining of [0,1,2]){
-      say({...action('single'),followed},{remaining});
-      const ids=Array.from(sound.getVoiceState().ids);
-      assert.deepEqual(ids,remaining?[ 'single-7','last'+remaining ]:['single-7']);
+    say({...action('single'),followed},{remaining:0});
+    assert.deepEqual(Array.from(sound.getVoiceState().ids),['single-7']);
+  });
+  await check('ordinary low-card plays only warn about the remaining cards',({sound,say,action})=>{
+    for(const remaining of [1,2])for(const type of ['single','pair','triple','fullhouse'])for(const followed of [null,{seat:1,play:{type,value:6,size:1}}]){
+      say({...action(type),followed},{remaining});
+      assert.deepEqual(Array.from(sound.getVoiceState().ids),['last'+remaining]);
     }
+  });
+  await check('special plays keep their actual call before a low-card warning',({sound,say,action})=>{
+    say(action('bomb',0,9,8),{remaining:1});
+    assert.deepEqual(Array.from(sound.getVoiceState().ids),['bomb-8','last1']);
   });
   await check('duplicate notifications cannot consume the next reply variation',({sound,say,action})=>{
     const r={...action('single'),followed:{seat:1,play:{type:'single',value:3,size:1}}};
     say(r,{key:'chatter-duplicate',remaining:5});
     assert(!say(r,{key:'chatter-duplicate',remaining:5}));
+    say(r,{remaining:5});assert.deepEqual(Array.from(sound.getVoiceState().ids),['beat-1']);
     say(r,{remaining:5});assert.deepEqual(Array.from(sound.getVoiceState().ids),['single-7']);
-    say(r,{remaining:5});assert.deepEqual(Array.from(sound.getVoiceState().ids),['beat-1','single-7']);
+    say(r,{remaining:5});assert.deepEqual(Array.from(sound.getVoiceState().ids),['beat-2']);
   });
   for(const from of [0,1,2,3])await check('jiefeng '+from+' uses the actual finishing partner and recipient voices',({context,sound,say,players,advance})=>{
     const to=from^2,passer=(from+1)%4;
