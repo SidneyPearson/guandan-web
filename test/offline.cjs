@@ -95,6 +95,11 @@ function worker(scope = "https://example.test/guandan/mobile/") {
       for (const id of Object.keys(context.self.GD.VOICE_LINES))
         assert(w.files.includes(new URL(`../audio/voice/${profile}/${id}.mp3?v=${context.self.GD.VERSION}`, w.scope).href));
   });
+  await check("背景音乐及播放器随同一版本完整缓存", () => {
+    const version=fs.readFileSync(path.join(ROOT,"js/version.js"),"utf8").match(/GD.VERSION = "([^"]+)"/)[1];
+    for(const file of ['../js/music.js','../audio/music/table-loop.mp3'])
+      assert(w.files.includes(new URL(file+'?v='+version,w.scope).href));
+  });
   await check("应用清单使用相对路径，支持 GitHub Pages 仓库子目录", () => {
     const manifest = JSON.parse(fs.readFileSync(path.join(MOBILE, "manifest.webmanifest")));
     assert.equal(manifest.scope, "./");

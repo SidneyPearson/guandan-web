@@ -60,7 +60,7 @@ function app() {
     addEventListener: dom.addEventListener.bind(dom),
   });
   context.window = context;
-  for (const file of ["version", "util", "cards", "rules", "flow", "ai", "voice-lines", "sound", "stats", "game", "table-tools", "table-view", "turn-clock", "active-play", "seat-play", "play-history", "ui"]) {
+  for (const file of ["version", "util", "cards", "rules", "flow", "ai", "voice-lines", "music", "sound", "stats", "game", "table-tools", "table-view", "turn-clock", "active-play", "seat-play", "play-history", "ui"]) {
     vm.runInContext(fs.readFileSync(path.join(ROOT, "js", file + ".js"), "utf8"), context, { filename: file + ".js" });
   }
   document.dispatchEvent(new dom.Event("DOMContentLoaded"));
