@@ -1,0 +1,5 @@
+{
+  "cantonese-female": {"language":"cantonese","gender":"female","voice":"zh-HK-HiuGaaiNeural","locale":"zh-HK"},
+  "cantonese-male": {"language":"cantonese","gender":"male","voice":"zh-HK-WanLungNeural","locale":"zh-HK"},
+  "dongbei-female": {"language":"dongbei","gender":"female","voice":"zh-CN-liaoning-XiaobeiNeural","locale":"zh-CN-liaoning"}
+}

@@ -1,0 +1,68 @@
+{
+  "config": {
+    "segment": "holdout",
+    "pairs": 500,
+    "startSeed": 8100001,
+    "options": {},
+    "threads": 3,
+    "baseline": "frozen pre-upgrade hard",
+    "rules": "current shared engine",
+    "unit": "single deal, two games per seed with teams swapped"
+  },
+  "generatedAt": "2026-10-25T07:20:04.671Z",
+  "node": "v24.14.1",
+  "games": 1000,
+  "pairs": 500,
+  "winRate": 0.636,
+  "pairedCI95": [
+    0.6087702454509777,
+    0.6632297545490223
+  ],
+  "meanSignedUpgrade": 0.396,
+  "teamRankDistribution": {
+    "3-4": 200,
+    "1-2": 238,
+    "2-4": 68,
+    "1-4": 282,
+    "1-3": 116,
+    "2-3": 96
+  },
+  "timing": {
+    "new": {
+      "decisions": 42210,
+      "meanMs": 38.19124792132145,
+      "p50Ms": 36.64466700001503,
+      "p95Ms": 96.22837500000605,
+      "maxMs": 377.06191699998453,
+      "illegal": 0,
+      "fallback": 0,
+      "timeouts": 1046,
+      "samples": 259503,
+      "rollouts": 1175191,
+      "searchChanged": 6762
+    },
+    "old": {
+      "decisions": 45194,
+      "meanMs": 3.900783611762641,
+      "p50Ms": 2.2244160000118427,
+      "p95Ms": 12.202000000004773,
+      "maxMs": 278.3555419999757,
+      "illegal": 0,
+      "fallback": 0,
+      "timeouts": 171,
+      "samples": 0,
+      "rollouts": 0,
+      "searchChanged": 0
+    }
+  },
+  "hashes": {
+    "js/rules.js": "3b23400007fc0cd6ec2299b6e02c3e0730d06a92dd0ceb6bff49cda1aa1d8a85",
+    "js/ai.js": "829274155880eac4f8afeb19c487aecdf7ee17c6584f557c754b182ea1551eb0",
+    "js/ai-memory.js": "04660c9f6fe2a2aa8dcdbcfd51999e278fc58d7a92208b2b9b6890a1c1664d08",
+    "js/ai-search.js": "b05615dac3b176d0de230b21e02b7ea4b8578d9d502cc71b9a585a2b24996de1",
+    "js/ai-client.js": "c678e674e4497bb1d2cacaabb91278eda9792a6c475ffedef5f46126be949f0d",
+    "js/game.js": "c10e821c9fab35023707407cb94341693861f07300cb53ee1276935b5907a4f6",
+    "test/fixtures/ai-v1/ai.js": "8ba0b059f92ff3a78968b82946f66486a0d6ad50ea3ec945d46aebee688d607a",
+    "test/fixtures/ai-v1/rules.js": "282f753ae7f1171662149f8aa486a3b19ee735c7075e796c44b4713e6a9282ee"
+  }
+}

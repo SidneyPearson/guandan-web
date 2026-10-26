@@ -1,0 +1,97 @@
+/* Storage migration, untrusted preferences and complete asset registration. */
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'..');let passed=0;
+function fixture(raw){
+  const memory=new Map();if(raw!==undefined)memory.set('gd-settings-v1',raw);
+  const box={console,localStorage:{getItem:k=>memory.get(k)||null,setItem:(k,v)=>memory.set(k,v),removeItem:k=>memory.delete(k)}};box.window=box;
+  vm.createContext(box);
+  for(const name of ['util','cards','voice-lines','voice-config','voice-packs','game'])vm.runInContext(fs.readFileSync(path.join(root,'js',name+'.js'),'utf8'),box);
+  return {GD:box.GD,memory};
+}
+function check(name,fn){fn();passed++;console.log('✓ '+name);}
+const plain=value=>JSON.parse(JSON.stringify(value));
+check('requested languages retain Yangzhou and add the newly prioritized Funing choice',()=>{
+  const {GD}=fixture();assert.deepEqual(Array.from(GD.voicePreferences.languages,v=>v.name),['普通话','四川话','沪语','扬州话','盐城阜宁话','粤语','河南话','东北话']);
+});
+for(const style of ['roles','bright','calm'])check('legacy '+style+' settings migrate without changing language or gender',()=>{
+  const {GD}=fixture(JSON.stringify({voiceStyle:style,sound:false,volume:.35})),s=GD.store.loadSettings();
+  assert.equal(s.sound,false);assert.equal(s.volume,.35);assert(s.seatVoices.every(v=>v.language==='mandarin'));
+  assert.deepEqual(Array.from(s.seatVoices,v=>v.gender),style==='bright'?['female','female','female','female']:style==='calm'?['male','male','male','male']:['female','male','female','male']);
+});
+check('four independent choices survive save and repeated loads',()=>{
+  const {GD}=fixture(),s=GD.store.loadSettings();
+  s.seatVoices=[{language:'yangzhou',gender:'male'},{language:'cantonese',gender:'female'},{language:'shanghai',gender:'male'},{language:'dongbei',gender:'female'}];
+  GD.store.saveSettings(s);assert.deepEqual(plain(GD.store.loadSettings().seatVoices),s.seatVoices);
+  const changed=GD.store.loadSettings();changed.seatVoices[0].language='henan';
+  assert.equal(GD.store.loadSettings().seatVoices[0].language,'yangzhou','loads must not alias saved preferences');
+});
+for(const raw of ['{broken','null','[]','17','"text"',JSON.stringify({seatVoices:['x',null,{language:'../../secret',gender:'robot'},{}]})])
+  check('corrupt preference input is normalized: '+raw.slice(0,28),()=>{
+    const {GD}=fixture(raw),s=GD.store.loadSettings();assert.equal(s.seatVoices.length,4);
+    s.seatVoices.forEach((v,seat)=>{
+      assert(GD.voicePreferences.languages.some(x=>x.id===v.language));assert(['male','female'].includes(v.gender));
+      assert(/^[a-z]+(?:-[a-z]+)?$/.test(GD.voicePreferences.resolve(seat,v).profile));
+    });
+  });
+check('normalized arrays and entries never share mutable defaults',()=>{
+  const {GD}=fixture(),a=GD.voicePreferences.normalize(null),b=GD.voicePreferences.normalize(null);
+  a[0].language='henan';a[1].gender='female';assert.equal(b[0].language,'mandarin');assert.equal(b[1].gender,'male');
+});
+for(let seat=0;seat<4;seat++)check('seat '+seat+' respects every language/gender combination and actual availability',()=>{
+  const {GD}=fixture();
+  for(const language of GD.voicePreferences.languages)for(const gender of ['male','female']){
+    const route=GD.voicePreferences.resolve(seat,{language:language.id,gender});
+    assert.equal(route.language,language.id);assert.equal(route.gender,gender);
+    assert.equal(route.ready,language.id==='mandarin'||!!GD.VOICE_PACKS[language.id+'-'+gender]?.ready);
+  }
+  for(const invalid of [-1,4,NaN,'0',null])assert.equal(GD.voicePreferences.resolve(invalid,{}),null);
+});
+check('only complete installed dialect packs are registered, with correct gender and unshifted pitch',()=>{
+  const {GD}=fixture();const file=path.join(root,'audio/voice/dialect-manifest.json');
+  const manifest=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)): {packs:{},clips:{}};
+  assert.deepEqual(plain(GD.VOICE_PACKS),manifest.packs);
+  const profiles=GD.voicePreferences.installedProfiles();assert.equal(new Set(profiles).size,profiles.length);
+  for(const [profile,pack]of Object.entries(manifest.packs)){
+    if(!pack.ready){
+      assert.equal(pack.reviewStatus,'rejected');assert.equal(pack.clipCount,0);
+      assert(!fs.existsSync(path.join(root,'audio/voice',profile)),'retired audio must not ship');
+      assert(!Object.keys(manifest.clips).some(key=>key.startsWith(profile+'/')));continue;
+    }
+    assert.equal(profile,pack.language+'-'+pack.gender);assert.equal(pack.clipCount,Object.keys(GD.VOICE_LINES).length);assert(pack.ready);
+    for(const id of Object.keys(GD.VOICE_LINES)){
+      const record=manifest.clips[profile+'/'+id],audio=fs.readFileSync(path.join(root,'audio/voice',profile,id+'.mp3'));
+      assert(record,profile+'/'+id);assert(audio.length>1000);assert(record.durationMs>=120&&record.durationMs<18000);
+      assert.equal(record.rate,1);assert.equal(record.pitchHz,0);assert.equal(record.voice,pack.voice);
+      assert.equal(crypto.createHash('sha256').update(audio).digest('hex'),record.sha256);
+    }
+    assert.deepEqual(manifest.clips[profile+'/preview'].parts,['pass-unable-0','beat-0','straight','jokers']);
+  }
+});
+check('accepted Cantonese retains every approved recording',()=>{
+  const shared=require('../tools/voice-pack-utils.cjs'),expected=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/voice-approved-recordings.json')));
+  for(const [profile,wanted]of Object.entries(expected)){
+    const clips=Object.fromEntries(Object.keys(fixture().GD.VOICE_LINES).map(id=>[id,{sha256:shared.sha256(path.join(root,'audio/voice',profile,id+'.mp3'))}]));
+    assert.equal(shared.fingerprint(clips),wanted,profile);
+  }
+});
+check('every Mandarin male seat uses a separate speaker and recording from Sichuan Eric',()=>{
+  const {GD}=fixture(),manifest=JSON.parse(fs.readFileSync(path.join(root,'audio/voice/manifest.json')));
+  const dialect=JSON.parse(fs.readFileSync(path.join(root,'audio/voice/dialect-manifest.json')));
+  assert.equal(dialect.packs['sichuan-male'].voice,'Eric');
+  for(let seat=0;seat<4;seat++){
+    const ordinary=GD.voicePreferences.resolve(seat,{language:'mandarin',gender:'male'});
+    const regional=GD.voicePreferences.resolve(seat,{language:'sichuan',gender:'male'});
+    assert.notEqual(ordinary.profile,regional.profile);
+    assert.notEqual(manifest.profiles[ordinary.profile].voice,'Eric');
+    for(const id of Object.keys(GD.VOICE_LINES))assert.notEqual(manifest.clips[ordinary.profile+'/'+id].sha256,dialect.clips[regional.profile+'/'+id].sha256);
+  }
+  assert.equal(manifest.profiles.calm.voice,'Uncle_Fu');
+});
+check('rejected generations cannot be restored by changing their metadata',()=>{
+  const shared=require('../tools/voice-pack-utils.cjs'),manifest=JSON.parse(fs.readFileSync(path.join(root,'audio/voice/dialect-manifest.json')));
+  for(const [profile,reviews]of Object.entries(manifest.rejectedPacks))for(const review of reviews)
+    assert.throws(()=>shared.assertGenerationAllowed(manifest,profile,review.clipSetSha256),/rejected by the user/);
+  shared.assertGenerationAllowed(manifest,'sichuan-female','new-audio-fingerprint');
+});
+console.log(passed+' voice preference checks passed.');

@@ -9,7 +9,7 @@ const out=path.resolve(__dirname,'../combo-evidence');fs.mkdirSync(out,{recursiv
     await waitFor(()=>cdp.eval('!!navigator.serviceWorker.controller'),45000,100);
     checks.voiceCacheComplete=await cdp.eval(`(async()=>{
       const key=(await caches.keys()).find(k=>k.endsWith(':'+GD.VERSION));const cache=await caches.open(key);
-      for(const profile of GD.VOICE_PROFILES)for(const id of Object.keys(GD.VOICE_LINES)){
+      for(const profile of GD.voicePreferences.installedProfiles())for(const id of Object.keys(GD.VOICE_LINES)){
         const r=await cache.match(new URL('../audio/voice/'+profile+'/'+id+'.mp3?v='+GD.VERSION,location.href).href);
         if(!r||!(await r.arrayBuffer()).byteLength)return false;
       }return true;
@@ -22,8 +22,8 @@ const out=path.resolve(__dirname,'../combo-evidence');fs.mkdirSync(out,{recursiv
     checks.offlinePageWorks=await cdp.eval('!!navigator.serviceWorker.controller&&GD.VOICE_PROFILES.length===4');
     await cdp.click('#btnHomeSettings');
     await cdp.eval('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))',true);
-    await cdp.eval('document.getElementById("setVoiceStyle").value="calm";document.getElementById("setVoiceStyle").dispatchEvent(new Event("change",{bubbles:true}));window.__media=null;const nativePlay=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__media=this;return nativePlay.apply(this,arguments);};document.getElementById("btnVoicePreview").scrollIntoView({block:"center"});');
-    await cdp.click('#btnVoicePreview');
+    await cdp.eval('document.getElementById("setVoiceStyle").value="calm";document.getElementById("setVoiceStyle").dispatchEvent(new Event("change",{bubbles:true}));window.__media=null;const nativePlay=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__media=this;return nativePlay.apply(this,arguments);};document.getElementById("btnVoicePreview0").scrollIntoView({block:"center"});');
+    await cdp.click('#btnVoicePreview0');
     await waitFor(()=>cdp.eval('window.__media&&new URL(__media.src).pathname.endsWith("/calm/preview.mp3")&&Number.isFinite(__media.duration)&&__media.currentTime>.02'),8000,20);
     checks.offlinePreviewDecoded=true;
     await cdp.screenshot(path.join(out,'voice-settings.png'));

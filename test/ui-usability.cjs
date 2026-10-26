@@ -60,7 +60,7 @@ function app() {
     addEventListener: dom.addEventListener.bind(dom),
   });
   context.window = context;
-  for (const file of ["version", "util", "cards", "rules", "flow", "ai", "voice-lines", "music", "sound", "stats", "game", "table-tools", "table-view", "turn-clock", "active-play", "seat-play", "play-history", "ui"]) {
+  for (const file of ["version", "util", "cards", "rules", "flow", "ai", "ai-memory", "ai-search", "ai-client", "voice-lines", "voice-config", "voice-packs", "music", "sound", "stats", "game", "table-tools", "table-view", "turn-clock", "active-play", "seat-play", "play-history", "ui"]) {
     vm.runInContext(fs.readFileSync(path.join(ROOT, "js", file + ".js"), "utf8"), context, { filename: file + ".js" });
   }
   document.dispatchEvent(new dom.Event("DOMContentLoaded"));
@@ -77,7 +77,8 @@ function app() {
   async function advance(ms) {
     const end = now + ms;
     for (let n = 0; n < 10000; n++) {
-      await Promise.resolve(); await Promise.resolve();
+      // The decision client adds several promises even without a real Worker.
+      for (let flush = 0; flush < 10; flush++) await Promise.resolve();
       const next = [...timers].filter(([, t]) => t.at <= end).sort((a, b) => a[1].at - b[1].at)[0];
       if (!next) { now = end; return; }
       const [id, timer] = next; timers.delete(id); now = timer.at; timer.fn();
@@ -126,9 +127,9 @@ function app() {
     a.GD.store.saveSettings({ ...a.GD.store.loadSettings(), difficulty: "hard", autoStrategy: "hard" });
     const state = a.fixture([[3, 9], [4, 10], [5, 11], [6, 12]], 0, "practice", difficulty);
     a.GD.wait = () => new Promise(resolve => releases.push(resolve));
-    const original = a.GD.ai.decide;
-    a.GD.ai.decide = (s, seat, options) => {
-      const result = original(s, seat, options);
+    const original = a.GD.ai.decideAsync;
+    a.GD.ai.decideAsync = async (s, seat, options) => {
+      const result = await original(s, seat, options);
       requested.push({ seat, tier: result.metrics.tier, override: options?.tier });
       return result;
     };
@@ -262,7 +263,7 @@ function app() {
         assert.match(a.$("selfStatus").querySelector(".seat-count").textContent, /仅剩 1 张/);
       });
       // Opponents legally pass: exercise actual async UI -> engine -> render flow.
-      a.GD.ai.decide = () => ({ cards: null });
+      a.GD.ai.decideAsync = async () => ({ cards: null });
       a.click("btnPause"); const gen = a.saved().gen;
       await a.advance(1500);
       check("pending AI cannot advance while menu is open", () => assert.equal(a.saved().gen, gen));
@@ -356,7 +357,7 @@ function app() {
     const state = a.fixture([[5, 9, 14], [6, 10, 14], [7, 11, 14], [8, 12, 14]], 0);
     let release;
     a.GD.wait = () => new Promise(resolve => { release = resolve; });
-    a.GD.ai.decide = (s, seat) => ({ cards: [s.hands[seat][0]] });
+    a.GD.ai.decideAsync = async (s, seat) => ({ cards: [s.hands[seat][0]] });
     a.resume(state);
     a.$("handCards").lastElementChild.click(); a.click("btnPlay");
     for (let seat = 0; seat < 4; seat++) {
@@ -466,7 +467,7 @@ function app() {
       a.$("handCards").firstElementChild.dispatchEvent(pointer);
       assert(!a.$("recorderPanel").classList.contains("hidden"));
     });
-    a.GD.ai.decide = (s, seat) => ({ cards: seat === 1 ? [s.hands[seat][0]] : null });
+    a.GD.ai.decideAsync = async (s, seat) => ({ cards: seat === 1 ? [s.hands[seat][0]] : null });
     a.$("handCards").firstElementChild.click(); a.click("btnPlay");
     check("own play preserves outside remaining count and advances to right seat", () => {
       assert.equal(a.$("recorderTotal").textContent, "6");
@@ -570,7 +571,7 @@ function app() {
     });
   }
   {
-    const a = app(); a.GD.wait = () => Promise.resolve(); a.GD.ai.decide = () => ({ cards: null });
+    const a = app(); a.GD.wait = () => Promise.resolve(); a.GD.ai.decideAsync = async () => ({ cards: null });
     a.resume(a.fixture([[3, 4, 5], [6, 7], [8, 9], [10, 11]]));
     await a.advance(12000);
     a.$("handCards").firstElementChild.click(); a.click("btnPlay");
@@ -602,7 +603,8 @@ function app() {
       a.$("setVoice").checked = true; a.$("setVoice").onchange();
       for (const option of a.$("setVoiceStyle").querySelectorAll("option")) option.selected = option.value === "calm";
       a.$("setVoiceStyle").onchange(); assert.equal(a.GD.store.loadSettings().voiceStyle, "calm");
-      assert.equal(a.$("btnVoicePreview").textContent, "试听"); assert(a.$("voiceRoleHint").classList.contains("hidden"));
+      assert.equal(a.$("btnVoicePreview").textContent, "试听四家"); assert(!a.$("voiceRoleHint").classList.contains("hidden"));
+      assert(a.GD.store.loadSettings().seatVoices.every(v=>v.gender==='male'));
       a.click("btnSettingsClose"); assert(!a.GD.sound.getVoiceState().active);
     });
   }

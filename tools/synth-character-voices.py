@@ -44,6 +44,10 @@ def duration(path):
 
 def instruction(job):
     ident = job['id']
+    config = request['profiles'][job['profile']]
+    if config.get('dialect'):
+        return (config['instruct'] + '全程使用' + config['dialect'] + '的本地方言发音。'
+            '像和朋友打牌时自然报牌，句尾干脆，只读台词，不加字，不重复，不拖长尾音。')
     if ident.startswith('bomb-'):
         size = int(ident[5:])
         delivery = ('亮出炸弹，兴奋自信，重音扎实，短促有力。' if size < 6 else
@@ -161,6 +165,6 @@ for name, clip in manifest['clips'].items():
     peak = max(abs(n) for n in samples) / 32768
     assert len(samples) > 1000 and peak < .99, (name, peak)
     clip['peak'] = round(peak, 4)
-assert len(manifest['clips']) == 4 * (len(request['jobs']) // 4 + 1)
+assert len(manifest['clips']) == len(request['jobs']) + len(request['profiles'])
 (output / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
-print('Validated complete four-speaker pack:', len(manifest['clips']), 'MP3 recordings', flush=True)
+print('Validated character clips:', len(manifest['clips']), 'MP3 recordings', flush=True)

@@ -1,0 +1,307 @@
+{
+  "version": "1.23.1",
+  "passed": 75,
+  "failed": 0,
+  "results": [
+    {
+      "name": "easy search=false seat=0: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "easy search=true seat=0: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "normal search=false seat=0: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "normal search=true seat=0: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "hard search=false seat=0: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "hard search=true seat=0: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "easy search=false seat=1: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "easy search=true seat=1: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "normal search=false seat=1: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "normal search=true seat=1: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "hard search=false seat=1: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "hard search=true seat=1: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "easy search=false seat=2: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "easy search=true seat=2: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "normal search=false seat=2: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "normal search=true seat=2: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "hard search=false seat=2: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "hard search=true seat=2: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "easy search=false seat=3: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "easy search=true seat=3: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "normal search=false seat=3: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "normal search=true seat=3: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "hard search=false seat=3: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "hard search=true seat=3: avoid low fullhouse into next enemy's five cards",
+      "ok": true
+    },
+    {
+      "name": "seat 0: finish own fullhouse immediately against five-card enemy",
+      "ok": true
+    },
+    {
+      "name": "seat 1: finish own fullhouse immediately against five-card enemy",
+      "ok": true
+    },
+    {
+      "name": "seat 2: finish own fullhouse immediately against five-card enemy",
+      "ok": true
+    },
+    {
+      "name": "seat 3: finish own fullhouse immediately against five-card enemy",
+      "ok": true
+    },
+    {
+      "name": "2 bombs of 4, easy: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "2 bombs of 4, normal: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "2 bombs of 4, hard: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "2 bombs of 5, easy: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "2 bombs of 5, normal: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "2 bombs of 5, hard: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "2 bombs of 6, easy: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "2 bombs of 6, normal: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "2 bombs of 6, hard: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "3 bombs of 4, easy: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "3 bombs of 4, normal: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "3 bombs of 4, hard: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "3 bombs of 5, easy: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "3 bombs of 5, normal: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "3 bombs of 5, hard: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "3 bombs of 6, easy: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "3 bombs of 6, normal: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "3 bombs of 6, hard: clear loose single without dismantling bombs",
+      "ok": true
+    },
+    {
+      "name": "search seed 1: preserve two bombs and clear a loose single",
+      "ok": true
+    },
+    {
+      "name": "search seed 2: preserve two bombs and clear a loose single",
+      "ok": true
+    },
+    {
+      "name": "search seed 3: preserve two bombs and clear a loose single",
+      "ok": true
+    },
+    {
+      "name": "search seed 5: preserve two bombs and clear a loose single",
+      "ok": true
+    },
+    {
+      "name": "search seed 8: preserve two bombs and clear a loose single",
+      "ok": true
+    },
+    {
+      "name": "search seed 13: preserve two bombs and clear a loose single",
+      "ok": true
+    },
+    {
+      "name": "search seed 21: preserve two bombs and clear a loose single",
+      "ok": true
+    },
+    {
+      "name": "search seed 34: preserve two bombs and clear a loose single",
+      "ok": true
+    },
+    {
+      "name": "natural: clear both loose cards then use only intact bombs until finishing",
+      "ok": true
+    },
+    {
+      "name": "two-flushes: clear both loose cards then use only intact bombs until finishing",
+      "ok": true
+    },
+    {
+      "name": "three-flushes: clear both loose cards then use only intact bombs until finishing",
+      "ok": true
+    },
+    {
+      "name": "2 straight flushes at 3, search=false: retain whole flushes and clear spare hearts",
+      "ok": true
+    },
+    {
+      "name": "2 straight flushes at 3, search=true: retain whole flushes and clear spare hearts",
+      "ok": true
+    },
+    {
+      "name": "2 straight flushes at 8, search=false: retain whole flushes and clear spare hearts",
+      "ok": true
+    },
+    {
+      "name": "2 straight flushes at 8, search=true: retain whole flushes and clear spare hearts",
+      "ok": true
+    },
+    {
+      "name": "3 straight flushes at 3, search=false: retain whole flushes and clear spare hearts",
+      "ok": true
+    },
+    {
+      "name": "3 straight flushes at 3, search=true: retain whole flushes and clear spare hearts",
+      "ok": true
+    },
+    {
+      "name": "3 straight flushes at 8, search=false: retain whole flushes and clear spare hearts",
+      "ok": true
+    },
+    {
+      "name": "3 straight flushes at 8, search=true: retain whole flushes and clear spare hearts",
+      "ok": true
+    },
+    {
+      "name": "easy: preserve a wildcard bomb and a natural bomb while clearing singles",
+      "ok": true
+    },
+    {
+      "name": "normal: preserve a wildcard bomb and a natural bomb while clearing singles",
+      "ok": true
+    },
+    {
+      "name": "hard: preserve a wildcard bomb and a natural bomb while clearing singles",
+      "ok": true
+    },
+    {
+      "name": "easy: preserve a wildcard bomb and a natural bomb while clearing singles",
+      "ok": true
+    },
+    {
+      "name": "normal: preserve a wildcard bomb and a natural bomb while clearing singles",
+      "ok": true
+    },
+    {
+      "name": "hard: preserve a wildcard bomb and a natural bomb while clearing singles",
+      "ok": true
+    },
+    {
+      "name": "easy: immediate single threat overrides loose-first plan, spend an intact bomb",
+      "ok": true
+    },
+    {
+      "name": "normal: immediate single threat overrides loose-first plan, spend an intact bomb",
+      "ok": true
+    },
+    {
+      "name": "hard: immediate single threat overrides loose-first plan, spend an intact bomb",
+      "ok": true
+    },
+    {
+      "name": "publicly unbeatable fullhouse is allowed despite five-card enemy",
+      "ok": true
+    }
+  ]
+}

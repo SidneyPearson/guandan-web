@@ -102,7 +102,7 @@ class CDP {
   }
   async key(key, code, windowsVirtualKeyCode) {
     const p = { key, code, windowsVirtualKeyCode };
-    await this.send("Input.dispatchKeyEvent", Object.assign({ type: "keyDown", text: key.length === 1 ? key : undefined }, p));
+    await this.send("Input.dispatchKeyEvent", Object.assign({ type: "keyDown", text: key === "Enter" ? "\r" : key.length === 1 ? key : undefined }, p));
     await this.send("Input.dispatchKeyEvent", Object.assign({ type: "keyUp" }, p));
   }
   async setMetrics(width, height, deviceScaleFactor = 1, mobile = false) {

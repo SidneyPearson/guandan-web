@@ -15,8 +15,8 @@
     "lines": { "pass-0": "我不要！", "pass-1": "过！", "pass-2": "先让你出！", "pass-3": "你们接着来！", "pass-4": "这手我先过！", "pass-5": "先歇一手！", "pass-unable-0": "哎，要不起！", "pass-unable-1": "跟不上啦！", "last1": "就一张！", "last2": "就两张！", "jiefeng-handoff": "靠你了！", "jiefeng-reply": "好嘞，我接！" }
   },
   "calm": {
-    "voice": "Eric", "gender": "male", "character": "爽朗男声",
-    "instruct": "爽朗、略带沙哑的男声，声音饱满有共鸣，豪爽得意，有气势地亮出大牌。",
+    "voice": "Uncle_Fu", "gender": "male", "character": "沉稳普通话男声", "locale": "zh-CN",
+    "instruct": "沉稳自然的成年男声，音色厚实，使用清晰的标准普通话报牌，语气有精神，收尾干脆。",
     "lines": { "pass-0": "这手过！", "pass-1": "我过！", "pass-2": "先不跟了！", "pass-3": "你先出！", "pass-4": "这轮先过！", "pass-5": "我等下一手！", "pass-unable-0": "要不起！", "pass-unable-1": "这牌管不了！", "last1": "最后一张！", "last2": "还有两张！", "jiefeng-handoff": "接好了！", "jiefeng-reply": "好，我接！" }
   }
 }

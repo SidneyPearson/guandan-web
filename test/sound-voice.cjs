@@ -12,7 +12,7 @@ function fixture(){
   const context={document:{currentScript:{src:'https://example.test/sub/js/sound.js'}},URL,Audio,Math:speechMath,
     setTimeout(fn,ms){const id=++serial;timers.set(id,{fn,at:clock+ms});return id;},clearTimeout(id){timers.delete(id);}};
   context.window=context;
-  for(const name of ['version','voice-lines','sound'])vm.runInNewContext(fs.readFileSync(path.join(root,'js',name+'.js'),'utf8'),context);
+  for(const name of ['version','voice-lines','voice-config','voice-packs','sound'])vm.runInNewContext(fs.readFileSync(path.join(root,'js',name+'.js'),'utf8'),context);
   const sound=context.GD.sound;let actionSerial=0;
   const action=(type='steel',seat=0,value=7,size=6)=>({ok:true,kind:'play',seat,play:{type,value,size}});
   const say=(r=action(),opts={})=>sound.announce(r,{key:'voice-'+(++actionSerial),level:7,...opts});
@@ -73,6 +73,62 @@ async function check(name,fn){await fn(fixture());n++;console.log('✓ '+name);}
   await check('optional uniform style preserves the saved preference',({sound,say,action,players})=>{
     sound.setVoice(true,'calm');say(action('steel',0));say(action('steel',1));
     assert(players.every(p=>p.src.includes('/calm/')));assert.equal(sound.getVoiceState().activeCount,2);
+  });
+  await check('default per-seat preferences retain the existing four real speakers',({context,sound,say,action,players})=>{
+    sound.setVoice(true,'roles',context.GD.voicePreferences.normalize(null));
+    for(let seat=0;seat<4;seat++)say(action('steel',seat));
+    assert.deepEqual(players.map(p=>new URL(p.src).pathname.split('/').at(-2)),Array.from(context.GD.VOICE_SEATS));
+  });
+  await check('each gender selection controls actual calls and its own preview',({context,sound,say,action,players})=>{
+    const prefs=context.GD.voicePreferences.normalize(null).map(p=>({...p,gender:'female'}));
+    sound.setVoice(true,'roles',prefs);
+    for(let seat=0;seat<4;seat++){
+      say(action('steel',seat));const expected=context.GD.voicePreferences.resolve(seat,prefs[seat]).profile;
+      assert(players.find(p=>p.src.includes('/'+expected+'/steel.mp3')));
+      assert(sound.previewSeat(seat));assert.equal(sound.getVoiceState().profile,expected);
+    }
+    assert.equal(sound.getVoiceState().activeCount,5);
+  });
+  await check('changing one seat stops only that seat and the preview',({context,sound,say,action,players})=>{
+    const prefs=context.GD.voicePreferences.normalize(null);sound.setVoice(true,'roles',prefs);
+    for(let seat=0;seat<4;seat++)say(action('jokers',seat));
+    sound.previewSeat(0);const pauses=players.map(p=>p.pauses);
+    prefs[2].gender='male';sound.setVoice(true,'roles',prefs);
+    assert(players[2].paused&&players[4].paused);
+    for(const seat of [0,1,3]){assert.equal(players[seat].pauses,pauses[seat]);assert(!players[seat].paused);}
+    say(action('steel',2));assert(players[2].src.includes('/bold/steel.mp3'));
+  });
+  await check('unavailable dialects never become Mandarin or stop another seat',({context,sound,say,action,players})=>{
+    const prefs=context.GD.voicePreferences.normalize(null);prefs[2]={language:'yangzhou',gender:'male'};
+    sound.setVoice(true,'roles',prefs);say(action('steel',1));
+    const before=players.reduce((n,p)=>n+p.plays,0);
+    assert.equal(say(action('steel',2)),false);assert.equal(sound.previewSeat(2),false);
+    assert.equal(players.reduce((n,p)=>n+p.plays,0),before);assert(!players[0].paused);
+    assert(sound.preview('roles'));const preview=sound.getVoiceState().voices.find(v=>v.preview);
+    assert.equal(preview.ids.length,3);assert(!preview.profiles.includes(null));
+  });
+  await check('installed dialect packs route game, low-card calls and preview through the same voice',({context,sound,say,action,players})=>{
+    context.GD.VOICE_PACKS={'sichuan-male':{ready:true}};
+    const prefs=context.GD.voicePreferences.normalize(null);prefs[1]={language:'sichuan',gender:'male'};
+    sound.setVoice(true,'roles',prefs);assert(say(action('bomb',1,9,7),{remaining:1}));
+    assert(players[0].src.includes('/sichuan-male/bomb-7.mp3'));
+    players[0].onended();assert(players[0].src.includes('/sichuan-male/last1.mp3'));
+    assert(sound.previewSeat(1));assert(players[1].src.includes('/sichuan-male/preview.mp3'));
+  });
+  await check('jiefeng uses the chosen language and gender of both actual participants',({context,sound,say,players,advance})=>{
+    context.GD.VOICE_PACKS={'cantonese-female':{ready:true},'dongbei-male':{ready:true}};
+    const prefs=context.GD.voicePreferences.normalize(null);
+    prefs[0]={language:'cantonese',gender:'female'};prefs[2]={language:'dongbei',gender:'male'};
+    sound.setVoice(true,'roles',prefs);assert(say({ok:true,kind:'pass',seat:1,event:{type:'jiefeng',outSeat:0,seat:2}}));
+    assert(players[0].src.includes('/cantonese-female/jiefeng-handoff.mp3'));advance(520);
+    assert(players[1].src.includes('/dongbei-male/jiefeng-reply.mp3'));
+  });
+  await check('all unavailable preferences and malformed preview seats remain silent without throwing',({context,sound,say,action})=>{
+    sound.setVoice(true,'roles',Array.from({length:4},()=>({language:'yangzhou',gender:'female'})));
+    for(let seat=0;seat<4;seat++)assert.equal(say(action('steel',seat)),false);
+    assert.equal(sound.preview('roles'),false);
+    for(const seat of [-1,4,NaN,'0',null])assert.equal(sound.previewSeat(seat),false);
+    assert.equal(sound.getVoiceState().activeCount,0);
   });
   await check('passes alternate without inventing a partner interaction',({say,players})=>{
     const pass={ok:true,kind:'pass',seat:1};say(pass,{sequence:2});assert.equal(clip(players[0]),'pass-0');

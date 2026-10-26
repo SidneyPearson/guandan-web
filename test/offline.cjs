@@ -87,13 +87,19 @@ function worker(scope = "https://example.test/guandan/mobile/") {
     for (const content of [html, fs.readFileSync(path.join(ROOT, "index.html"), "utf8")])
       for (const match of content.matchAll(/\?v=([^"']+)/g)) assert.equal(match[1], version);
   });
-  await check("四套中文报牌的每个音频按产品版本进入手机离线缓存", () => {
+  await check("所有已就绪报牌语音按产品版本缓存，未就绪方言不发起缺失请求", () => {
     const context = { self: {} };
     vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/version.js"), "utf8"), context);
     vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/voice-lines.js"), "utf8"), context);
-    for (const profile of context.self.GD.VOICE_PROFILES)
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/voice-config.js"), "utf8"), context);
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT, "js/voice-packs.js"), "utf8"), context);
+    for (const profile of context.self.GD.voicePreferences.installedProfiles())
       for (const id of Object.keys(context.self.GD.VOICE_LINES))
         assert(w.files.includes(new URL(`../audio/voice/${profile}/${id}.mp3?v=${context.self.GD.VERSION}`, w.scope).href));
+    for(const language of context.self.GD.voicePreferences.languages.filter(v=>v.id!=='mandarin'))for(const gender of ['male','female']){
+      const profile=language.id+'-'+gender;
+      if(!context.self.GD.VOICE_PACKS[profile]?.ready)assert(!w.files.some(url=>new URL(url).pathname.includes('/'+profile+'/')));
+    }
   });
   await check("背景音乐及播放器随同一版本完整缓存", () => {
     const version=fs.readFileSync(path.join(ROOT,"js/version.js"),"utf8").match(/GD.VERSION = "([^"]+)"/)[1];

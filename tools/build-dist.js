@@ -13,6 +13,8 @@ const crypto = require("crypto");
 const { execFileSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
+// Keep the file:// worker synchronized with the exact same AI and rule sources.
+fs.writeFileSync(path.join(ROOT,"js/ai-worker-source.js"),require("./build-ai-worker.cjs")());
 
 // 版本单一来源：js/version.js 的 GD.VERSION；命令行参数仅作显式覆盖
 const versionSrc = fs.readFileSync(path.join(ROOT, "js", "version.js"), "utf8");
@@ -43,6 +45,7 @@ fs.cpSync(path.join(ROOT, "audio"), path.join(APP, "audio"), { recursive: true }
 fs.cpSync(path.join(ROOT, "mobile"), path.join(APP, "mobile"), { recursive: true });
 fs.copyFileSync(path.join(ROOT, "sw.js"), path.join(APP, "sw.js"));
 fs.copyFileSync(path.join(ROOT, "README.md"), path.join(APP, "README.md"));
+fs.cpSync(path.join(ROOT,"docs"),path.join(APP,"docs"),{recursive:true});
 
 /* ---------- Windows：启动.bat ----------
  * 用 UTF-8 保存并 chcp 65001，保证中文提示不乱码
@@ -119,7 +122,7 @@ function relFiles(dir, base) {
   }
   return out;
 }
-const SOURCE_ROOTS = ["index.html", "README.md", "css", "js", "audio", "mobile", "sw.js"];
+const SOURCE_ROOTS = ["index.html", "README.md", "docs", "css", "js", "audio", "mobile", "sw.js"];
 function sourceHashes() {
   const map = {};
   for (const root of SOURCE_ROOTS) {

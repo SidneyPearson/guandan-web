@@ -1,0 +1,730 @@
+{
+  "passed": 181,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "complete subsets: level 2",
+      "ok": true
+    },
+    {
+      "name": "optional wild substitution despite natural run: level 2",
+      "ok": true
+    },
+    {
+      "name": "all physical pair choices keep suits: level 2",
+      "ok": true
+    },
+    {
+      "name": "all bomb sizes and wildcard subsets: level 2",
+      "ok": true
+    },
+    {
+      "name": "wildcard never substitutes a joker: level 2",
+      "ok": true
+    },
+    {
+      "name": "all fullhouse interpretations normalize on submission: level 2",
+      "ok": true
+    },
+    {
+      "name": "complete subsets: level 3",
+      "ok": true
+    },
+    {
+      "name": "optional wild substitution despite natural run: level 3",
+      "ok": true
+    },
+    {
+      "name": "all physical pair choices keep suits: level 3",
+      "ok": true
+    },
+    {
+      "name": "all bomb sizes and wildcard subsets: level 3",
+      "ok": true
+    },
+    {
+      "name": "wildcard never substitutes a joker: level 3",
+      "ok": true
+    },
+    {
+      "name": "all fullhouse interpretations normalize on submission: level 3",
+      "ok": true
+    },
+    {
+      "name": "complete subsets: level 4",
+      "ok": true
+    },
+    {
+      "name": "optional wild substitution despite natural run: level 4",
+      "ok": true
+    },
+    {
+      "name": "all physical pair choices keep suits: level 4",
+      "ok": true
+    },
+    {
+      "name": "all bomb sizes and wildcard subsets: level 4",
+      "ok": true
+    },
+    {
+      "name": "wildcard never substitutes a joker: level 4",
+      "ok": true
+    },
+    {
+      "name": "all fullhouse interpretations normalize on submission: level 4",
+      "ok": true
+    },
+    {
+      "name": "complete subsets: level 5",
+      "ok": true
+    },
+    {
+      "name": "optional wild substitution despite natural run: level 5",
+      "ok": true
+    },
+    {
+      "name": "all physical pair choices keep suits: level 5",
+      "ok": true
+    },
+    {
+      "name": "all bomb sizes and wildcard subsets: level 5",
+      "ok": true
+    },
+    {
+      "name": "wildcard never substitutes a joker: level 5",
+      "ok": true
+    },
+    {
+      "name": "all fullhouse interpretations normalize on submission: level 5",
+      "ok": true
+    },
+    {
+      "name": "complete subsets: level 6",
+      "ok": true
+    },
+    {
+      "name": "optional wild substitution despite natural run: level 6",
+      "ok": true
+    },
+    {
+      "name": "all physical pair choices keep suits: level 6",
+      "ok": true
+    },
+    {
+      "name": "all bomb sizes and wildcard subsets: level 6",
+      "ok": true
+    },
+    {
+      "name": "wildcard never substitutes a joker: level 6",
+      "ok": true
+    },
+    {
+      "name": "all fullhouse interpretations normalize on submission: level 6",
+      "ok": true
+    },
+    {
+      "name": "complete subsets: level 7",
+      "ok": true
+    },
+    {
+      "name": "optional wild substitution despite natural run: level 7",
+      "ok": true
+    },
+    {
+      "name": "all physical pair choices keep suits: level 7",
+      "ok": true
+    },
+    {
+      "name": "all bomb sizes and wildcard subsets: level 7",
+      "ok": true
+    },
+    {
+      "name": "wildcard never substitutes a joker: level 7",
+      "ok": true
+    },
+    {
+      "name": "all fullhouse interpretations normalize on submission: level 7",
+      "ok": true
+    },
+    {
+      "name": "complete subsets: level 8",
+      "ok": true
+    },
+    {
+      "name": "optional wild substitution despite natural run: level 8",
+      "ok": true
+    },
+    {
+      "name": "all physical pair choices keep suits: level 8",
+      "ok": true
+    },
+    {
+      "name": "all bomb sizes and wildcard subsets: level 8",
+      "ok": true
+    },
+    {
+      "name": "wildcard never substitutes a joker: level 8",
+      "ok": true
+    },
+    {
+      "name": "all fullhouse interpretations normalize on submission: level 8",
+      "ok": true
+    },
+    {
+      "name": "complete subsets: level 9",
+      "ok": true
+    },
+    {
+      "name": "optional wild substitution despite natural run: level 9",
+      "ok": true
+    },
+    {
+      "name": "all physical pair choices keep suits: level 9",
+      "ok": true
+    },
+    {
+      "name": "all bomb sizes and wildcard subsets: level 9",
+      "ok": true
+    },
+    {
+      "name": "wildcard never substitutes a joker: level 9",
+      "ok": true
+    },
+    {
+      "name": "all fullhouse interpretations normalize on submission: level 9",
+      "ok": true
+    },
+    {
+      "name": "complete subsets: level 10",
+      "ok": true
+    },
+    {
+      "name": "optional wild substitution despite natural run: level 10",
+      "ok": true
+    },
+    {
+      "name": "all physical pair choices keep suits: level 10",
+      "ok": true
+    },
+    {
+      "name": "all bomb sizes and wildcard subsets: level 10",
+      "ok": true
+    },
+    {
+      "name": "wildcard never substitutes a joker: level 10",
+      "ok": true
+    },
+    {
+      "name": "all fullhouse interpretations normalize on submission: level 10",
+      "ok": true
+    },
+    {
+      "name": "complete subsets: level 11",
+      "ok": true
+    },
+    {
+      "name": "optional wild substitution despite natural run: level 11",
+      "ok": true
+    },
+    {
+      "name": "all physical pair choices keep suits: level 11",
+      "ok": true
+    },
+    {
+      "name": "all bomb sizes and wildcard subsets: level 11",
+      "ok": true
+    },
+    {
+      "name": "wildcard never substitutes a joker: level 11",
+      "ok": true
+    },
+    {
+      "name": "all fullhouse interpretations normalize on submission: level 11",
+      "ok": true
+    },
+    {
+      "name": "complete subsets: level 12",
+      "ok": true
+    },
+    {
+      "name": "optional wild substitution despite natural run: level 12",
+      "ok": true
+    },
+    {
+      "name": "all physical pair choices keep suits: level 12",
+      "ok": true
+    },
+    {
+      "name": "all bomb sizes and wildcard subsets: level 12",
+      "ok": true
+    },
+    {
+      "name": "wildcard never substitutes a joker: level 12",
+      "ok": true
+    },
+    {
+      "name": "all fullhouse interpretations normalize on submission: level 12",
+      "ok": true
+    },
+    {
+      "name": "complete subsets: level 13",
+      "ok": true
+    },
+    {
+      "name": "optional wild substitution despite natural run: level 13",
+      "ok": true
+    },
+    {
+      "name": "all physical pair choices keep suits: level 13",
+      "ok": true
+    },
+    {
+      "name": "all bomb sizes and wildcard subsets: level 13",
+      "ok": true
+    },
+    {
+      "name": "wildcard never substitutes a joker: level 13",
+      "ok": true
+    },
+    {
+      "name": "all fullhouse interpretations normalize on submission: level 13",
+      "ok": true
+    },
+    {
+      "name": "complete subsets: level 14",
+      "ok": true
+    },
+    {
+      "name": "optional wild substitution despite natural run: level 14",
+      "ok": true
+    },
+    {
+      "name": "all physical pair choices keep suits: level 14",
+      "ok": true
+    },
+    {
+      "name": "all bomb sizes and wildcard subsets: level 14",
+      "ok": true
+    },
+    {
+      "name": "wildcard never substitutes a joker: level 14",
+      "ok": true
+    },
+    {
+      "name": "all fullhouse interpretations normalize on submission: level 14",
+      "ok": true
+    },
+    {
+      "name": "straight: ace-low window matches every subset",
+      "ok": true
+    },
+    {
+      "name": "dpairs: ace-low window matches every subset",
+      "ok": true
+    },
+    {
+      "name": "steel: ace-low window matches every subset",
+      "ok": true
+    },
+    {
+      "name": "sflush: ace-low window matches every subset",
+      "ok": true
+    },
+    {
+      "name": "ambiguous two-wild runs retain low and high declarations",
+      "ok": true
+    },
+    {
+      "name": "pass exists exactly when following",
+      "ok": true
+    },
+    {
+      "name": "normal seat 0: protect partner with 1 cards",
+      "ok": true
+    },
+    {
+      "name": "normal seat 0: protect partner with 2 cards",
+      "ok": true
+    },
+    {
+      "name": "normal seat 1: protect partner with 1 cards",
+      "ok": true
+    },
+    {
+      "name": "normal seat 1: protect partner with 2 cards",
+      "ok": true
+    },
+    {
+      "name": "normal seat 2: protect partner with 1 cards",
+      "ok": true
+    },
+    {
+      "name": "normal seat 2: protect partner with 2 cards",
+      "ok": true
+    },
+    {
+      "name": "normal seat 3: protect partner with 1 cards",
+      "ok": true
+    },
+    {
+      "name": "normal seat 3: protect partner with 2 cards",
+      "ok": true
+    },
+    {
+      "name": "hard seat 0: protect partner with 1 cards",
+      "ok": true
+    },
+    {
+      "name": "hard seat 0: protect partner with 2 cards",
+      "ok": true
+    },
+    {
+      "name": "hard seat 1: protect partner with 1 cards",
+      "ok": true
+    },
+    {
+      "name": "hard seat 1: protect partner with 2 cards",
+      "ok": true
+    },
+    {
+      "name": "hard seat 2: protect partner with 1 cards",
+      "ok": true
+    },
+    {
+      "name": "hard seat 2: protect partner with 2 cards",
+      "ok": true
+    },
+    {
+      "name": "hard seat 3: protect partner with 1 cards",
+      "ok": true
+    },
+    {
+      "name": "hard seat 3: protect partner with 2 cards",
+      "ok": true
+    },
+    {
+      "name": "seat 0: feed a low single to short partner",
+      "ok": true
+    },
+    {
+      "name": "seat 0: feed a low pair to short partner",
+      "ok": true
+    },
+    {
+      "name": "seat 1: feed a low single to short partner",
+      "ok": true
+    },
+    {
+      "name": "seat 1: feed a low pair to short partner",
+      "ok": true
+    },
+    {
+      "name": "seat 2: feed a low single to short partner",
+      "ok": true
+    },
+    {
+      "name": "seat 2: feed a low pair to short partner",
+      "ok": true
+    },
+    {
+      "name": "seat 3: feed a low single to short partner",
+      "ok": true
+    },
+    {
+      "name": "seat 3: feed a low pair to short partner",
+      "ok": true
+    },
+    {
+      "name": "keep an efficient fullhouse route when feeding would break that group",
+      "ok": true
+    },
+    {
+      "name": "easy: bomb size 4 blocks one-card enemy",
+      "ok": true
+    },
+    {
+      "name": "easy: bomb size 5 blocks one-card enemy",
+      "ok": true
+    },
+    {
+      "name": "easy: bomb size 6 blocks one-card enemy",
+      "ok": true
+    },
+    {
+      "name": "easy: bomb size 7 blocks one-card enemy",
+      "ok": true
+    },
+    {
+      "name": "easy: bomb size 8 blocks one-card enemy",
+      "ok": true
+    },
+    {
+      "name": "normal: bomb size 4 blocks one-card enemy",
+      "ok": true
+    },
+    {
+      "name": "normal: bomb size 5 blocks one-card enemy",
+      "ok": true
+    },
+    {
+      "name": "normal: bomb size 6 blocks one-card enemy",
+      "ok": true
+    },
+    {
+      "name": "normal: bomb size 7 blocks one-card enemy",
+      "ok": true
+    },
+    {
+      "name": "normal: bomb size 8 blocks one-card enemy",
+      "ok": true
+    },
+    {
+      "name": "hard: bomb size 4 blocks one-card enemy",
+      "ok": true
+    },
+    {
+      "name": "hard: bomb size 5 blocks one-card enemy",
+      "ok": true
+    },
+    {
+      "name": "hard: bomb size 6 blocks one-card enemy",
+      "ok": true
+    },
+    {
+      "name": "hard: bomb size 7 blocks one-card enemy",
+      "ok": true
+    },
+    {
+      "name": "hard: bomb size 8 blocks one-card enemy",
+      "ok": true
+    },
+    {
+      "name": "normal: finished opponent hands lead to dangerous partner 1",
+      "ok": true
+    },
+    {
+      "name": "normal: finished opponent hands lead to dangerous partner 2",
+      "ok": true
+    },
+    {
+      "name": "hard: finished opponent hands lead to dangerous partner 1",
+      "ok": true
+    },
+    {
+      "name": "hard: finished opponent hands lead to dangerous partner 2",
+      "ok": true
+    },
+    {
+      "name": "partner has finished: 接风 with opponent count 1",
+      "ok": true
+    },
+    {
+      "name": "partner has finished: 接风 with opponent count 2",
+      "ok": true
+    },
+    {
+      "name": "preserve straight flush when spare pair can cover 1",
+      "ok": true
+    },
+    {
+      "name": "preserve straight flush when spare pair can cover 2",
+      "ok": true
+    },
+    {
+      "name": "easy: go out before all strategic considerations",
+      "ok": true
+    },
+    {
+      "name": "normal: go out before all strategic considerations",
+      "ok": true
+    },
+    {
+      "name": "hard: go out before all strategic considerations",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 1 seat 0",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 1 seat 1",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 1 seat 2",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 1 seat 3",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 2 seat 0",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 2 seat 1",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 2 seat 2",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 2 seat 3",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 3 seat 0",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 3 seat 1",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 3 seat 2",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 3 seat 3",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 4 seat 0",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 4 seat 1",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 4 seat 2",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 4 seat 3",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 5 seat 0",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 5 seat 1",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 5 seat 2",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 5 seat 3",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 6 seat 0",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 6 seat 1",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 6 seat 2",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 6 seat 3",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 7 seat 0",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 7 seat 1",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 7 seat 2",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 7 seat 3",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 8 seat 0",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 8 seat 1",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 8 seat 2",
+      "ok": true
+    },
+    {
+      "name": "independent sampling conservation: seed 8 seat 3",
+      "ok": true
+    },
+    {
+      "name": "public tribute is pinned and already-played tribute is excluded",
+      "ok": true
+    },
+    {
+      "name": "pass evidence is soft, and can retain high cards",
+      "ok": true
+    },
+    {
+      "name": "incomplete information disables simulation explicitly",
+      "ok": true
+    },
+    {
+      "name": "serialization never touches sealed hands or includes hidden arrays",
+      "ok": true
+    },
+    {
+      "name": "hidden-card permutation leaves sampled decision identical",
+      "ok": true
+    },
+    {
+      "name": "search uses multiple independent worlds and completes full candidate batches",
+      "ok": true
+    },
+    {
+      "name": "simulation cannot write saves or stats and shares finish transitions",
+      "ok": true
+    },
+    {
+      "name": "terminal simulation cannot write saves or record a real match result",
+      "ok": true
+    },
+    {
+      "name": "timeout 0 ms gives engine-valid fallback",
+      "ok": true
+    },
+    {
+      "name": "timeout 1 ms gives engine-valid fallback",
+      "ok": true
+    },
+    {
+      "name": "timeout 3 ms gives engine-valid fallback",
+      "ok": true
+    },
+    {
+      "name": "timeout 10 ms gives engine-valid fallback",
+      "ok": true
+    },
+    {
+      "name": "configuration is shared across all seats and preserves overrides",
+      "ok": true
+    },
+    {
+      "name": "worker-result validation rejects borrowed, duplicate and impossible cards",
+      "ok": true
+    }
+  ]
+}

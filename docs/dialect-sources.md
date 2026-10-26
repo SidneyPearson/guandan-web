@@ -1,0 +1,46 @@
+# 方言素材来源核查
+
+核查日期：2026-10-26。此文记录实际采用、试听及排除的来源；找到录音不等于完整报牌包已经就绪。游戏只播放本地 MP3，不在运行时调用语音服务。
+
+## 已安装的来源
+
+| 语音包 | 来源及方式 |
+| --- | --- |
+| 普通话男声修正 | 你和西家原来误用四川 Eric，现改为 [Qwen3-TTS CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的中文男声 Uncle_Fu，以标准普通话指令重新生成全部 72 条报牌及试听。原西家 Eric 音频完整归档，四川男声继续明确使用 Eric。 |
+| 粤语女、粤语男、东北女 | 微软区域声线 HiuGaai、WanLung、Xiaobei；开发时使用 edge-tts 获取，逐段验证。 |
+| 四川男 | 新试音使用 [Qwen3-TTS 1.7B CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的 Eric，官方将其标为成都男声／四川话。沿用原西家说话人，以独立成都话指令重新生成 72 条，原西家文件保持不变。公开模型 Apache-2.0，使用 MLX 4bit 转换并核对官方 LFS 文件哈希。 |
+| 河南女/男、东北男 | [VoxCPM2-4bit](https://huggingface.co/mlx-community/VoxCPM2-4bit) 本地生成。模型来自 [OpenBMB VoxCPM](https://github.com/OpenBMB/VoxCPM)，按 [Apache-2.0](https://github.com/OpenBMB/VoxCPM/blob/main/LICENSE)发布；[MLX Audio](https://github.com/Blaizzy/mlx-audio)采用 MIT。原创合成角色以自身合成参考音固定音色，不克隆真人。 |
+
+各包的实际引擎、来源 URL、合成指令/种子或原始长音频哈希均记录在 `audio/voice/dialect-manifest.json`；`js/voice-packs.js` 只登记校验完毕的包。模型权重、Python 环境和生成缓存不随游戏发布。
+
+微软 Azure 目录与免费 Edge 声线目录并不相同：公开 Edge 入口实际只验证通过上述三套，不能通过填写未公开的 Azure 声线 ID 获得其余声音。fuym.cn 的下一次沪语生成遇到每日额度后即停止，没有绕过额度。
+
+旧四川男声使用 `zh-CN-sichuan-YunxiNeural`，由 [fuym.cn](https://fuym.cn/) 的公开网页生成；网站说明核心功能免费且生成配音可商用，导出后按 71 个显式停顿分割 72 条。用户认为可用但更喜欢原西家 Eric，因此本轮更换，旧版本压缩包保留。
+
+沪语 VoxCPM2 男女声已经用户否定（声调、腔调均不对），已撤下并禁用生成配置。[微软目录](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts)明确提供原生 `wuu-CN-XiaotongNeural` 女声和 `wuu-CN-YunzheNeural` 男声；正在核查其实际可导出渠道，不把目录出现等同于已经拿到完整素材。微软官方语音库提供公开示例；另有服务的公开 API 返回 401 后即停止，没有搜寻密钥或绕过授权。
+
+另在 [AITTS 多角色配音](https://aitts.cc/multi-voice-tts) 明确设置「晓晓 方言 / 中文（上海话，简体）」后导出 6.192 秒女声报牌小样，使用 `zh-CN-XiaoxiaoDialectsNeural` 的 `wuu-CN` 模式，语速与音调均为默认。该平台的[说明](https://aitts.cc/blog/free-tts-guide)允许免费商用生成音频。小样只进入独立对比页，未安装完整包、未声称口音通过；此前未能确认生效声线的另一段导出未用于对比页。
+
+四川女声的两版 VoxCPM2 试音均被用户否定。第二版改动了表演语气和尾音时长，仍「不对味」，说明本轮方法没有解决地道发音，已归档并禁用配置。此次更换来源，在同一公开工具明确选择「晓晓 方言 / 中文（四川话，简体）」，以 `zh-CN-sichuan` 模式导出 3.852 秒小样，仅含「三带二、四张炸弹、我还剩两张」，未制作整包、未安装到游戏，也未标为口音通过。
+
+## 阜宁真人素材与试音
+
+最新偏好为优先盐城阜宁话。实际找到：
+
+- 老干部（2014），[《阜宁县的一個故事》](https://phonemica.net/x/5437483c2bd553180882ab7a/0)，男声，约 26 秒；地点标明江苏盐城阜宁县，带汉字/音标转写。
+- 尤特（2013），[《阜宁的一个故事》](https://phonemica.net/x/543746312bd553930782ab29/0)，男声，地点标明江苏盐城阜宁县。
+
+乡音苑的[使用条款](https://phonemica.net/terms)明确为 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。本地研究录音保留作者、题名、日期、出处、许可和 SHA-256；只用于非商业报牌试音。当前试音是基于原录音的 AI 合成，不能称作本人录制的报牌。若后续采用完整包，应为该包继续保留署名、非商业与相同方式共享要求。
+
+原录音、试音及其来源清单留在忽略发布的 `test/voice-settings-evidence/`。2026-10-26 用户确认阜宁试音的声调、腔调均不对，原独立试音游戏中该完整男声包已退役，旧打包器拒绝重新发布相同文件。当前参考合成没有达到阜宁话要求；继续寻找合适的原生来源，不把普通话、四川话或扬州话重命名为阜宁话，也不将男声移调标成女声。
+
+## 扬州与其他排除来源
+
+- 最初通过 VoiceDesign 指令试做的扬州男女声已被用户试听否定。配置已移除，试听文件只留测试证据，不进入发布包。
+- [WikiAccents](https://www.wikiaccents.org/wiki/Chinese-Dialects) 的目录列出扬州真人女声，但音频页目前连接失败，未能核实逐文件授权，未采用。
+- 乡音苑高桥（2013）的[《江都的一个故事》](https://phonemica.net/x/543746312bd553930782ab95/0)明确来自江都嘶马；站内也有关于通泰口音和扬州市区差异的讨论。只作地区对照，不标为扬州市区口音，不用于游戏。
+- [乡音计划《江苏扬州话入门100句》](https://www.bilibili.com/video/BV18o4y1n7DV/)和[扬州话口语教程](https://www.bilibili.com/video/BV1v44y1A7JR/)均标注未经授权禁止转载，未下载使用。
+- [KeSpeech 原始数据许可](https://github.com/tzyll/KeSpeech/blob/main/dataset_license.md)限制商业使用、改编和再分发，未采用；没有依据镜像站更宽松的标签使用它。
+- [MagicData-Dialect-Wu-Chinese-TTS-Lite](https://magichub.com/cn/datasets/magicdata-dialect-wu-chinese-tts-lite/)为苏州话，并采用 CC BY-NC-ND；不能当成沪语或用于改编报牌，未采用。
+
+口音判断与文件完整性是两个验收维度。自动测试能证明路径、哈希、可解码性、播放和缓存正确，不能证明合成发音地道；小型 ASR 对方言和短句也存在误识别，不用其结果充当母语者验收。
