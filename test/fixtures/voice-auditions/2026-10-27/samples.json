@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "date": "2026-10-27",
+  "status": "Source auditions only; no user accent approval. These files are excluded from the game package.",
+  "samples": [
+    {
+      "file": "shanghai-female-xiaotong.mp3",
+      "voice": "wuu-CN-XiaotongNeural",
+      "locale": "wuu-CN",
+      "uiLabel": "晓彤 (女性)",
+      "audioUrl": "https://fuym.cn/storage/generated/mp3/809612105_1793064084.mp3",
+      "bytes": 51408,
+      "durationSeconds": 12.852,
+      "sha256": "969c683467011a211a8b1f7eb5916a8c572d57975be4e8b44635bb34be68118a",
+      "id": "shanghai-female-xiaotong",
+      "language": "shanghai",
+      "gender": "female",
+      "sourceUrl": "https://fuym.cn/",
+      "usageStatementUrl": "https://fuym.cn/faq.html",
+      "usageStatement": "Public page says generated audio may be used commercially; source statement, not an accent-quality endorsement.",
+      "texts": [
+        "不要。",
+        "三带二。",
+        "四张炸弹。",
+        "我还剩两张。",
+        "队友，交给你。"
+      ],
+      "interPhrasePauseMs": 700,
+      "rate": 1,
+      "pitch": 0,
+      "volume": 75,
+      "reviewStatus": "unreviewed",
+      "installed": false
+    },
+    {
+      "file": "shanghai-male-yunzhe.mp3",
+      "voice": "wuu-CN-YunzheNeural",
+      "locale": "wuu-CN",
+      "uiLabel": "云哲 (男性)",
+      "audioUrl": "https://fuym.cn/storage/generated/mp3/314174612_1793066199.mp3",
+      "bytes": 50688,
+      "durationSeconds": 12.672,
+      "sha256": "2e2c46ca7e7871d706868ef6846f8cdd7678d4d1a896ac57bb44123989dac29f",
+      "id": "shanghai-male-yunzhe",
+      "language": "shanghai",
+      "gender": "male",
+      "sourceUrl": "https://fuym.cn/",
+      "usageStatementUrl": "https://fuym.cn/faq.html",
+      "usageStatement": "Public page says generated audio may be used commercially; source statement, not an accent-quality endorsement.",
+      "texts": [
+        "不要。",
+        "三带二。",
+        "四张炸弹。",
+        "我还剩两张。",
+        "队友，交给你。"
+      ],
+      "interPhrasePauseMs": 700,
+      "rate": 1,
+      "pitch": 0,
+      "volume": 75,
+      "reviewStatus": "unreviewed",
+      "installed": false
+    },
+    {
+      "id": "sichuan-female-xiaoxiao-dialects",
+      "file": "sichuan-female-xiaoxiao-dialects.mp3",
+      "language": "sichuan",
+      "gender": "female",
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "locale": "zh-CN-sichuan",
+      "sourceUrl": "https://aitts.cc/multi-voice-tts",
+      "usageStatementUrl": "https://aitts.cc/blog/free-tts-guide",
+      "usageStatement": "Public provider guide permits commercial use of generated audio.",
+      "texts": [
+        "三带二。四张炸弹。我还剩两张。"
+      ],
+      "uiLabel": "UI confirmed: 晓晓 方言 / 中文(四川话，简体)",
+      "rate": 1,
+      "pitch": 0,
+      "durationSeconds": 3.852,
+      "bytes": 15408,
+      "sha256": "579fea3de2d3e06ef0e7a1518b3127b7c1a99855eba127bfd230db3c055cf59e",
+      "reviewStatus": "unreviewed",
+      "installed": false
+    },
+    {
+      "id": "shanghai-female-xiaoxiao-dialects",
+      "file": "shanghai-female-xiaoxiao-dialects.mp3",
+      "language": "shanghai",
+      "gender": "female",
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "locale": "wuu-CN",
+      "sourceUrl": "https://aitts.cc/multi-voice-tts",
+      "usageStatementUrl": "https://aitts.cc/blog/free-tts-guide",
+      "usageStatement": "Public provider guide permits commercial use of generated audio.",
+      "texts": [
+        "不要。三带二。四张炸弹。我还剩两张。队友，交给你。"
+      ],
+      "uiLabel": "UI confirmed: 晓晓 方言 / 中文(上海话，简体)",
+      "rate": 1,
+      "pitch": 0,
+      "durationSeconds": 6.192,
+      "bytes": 24768,
+      "sha256": "6d5f79d5f9186afb7d171910341436b2c3ee6a097fc1a0da0ee28f743b98a3ae",
+      "reviewStatus": "unreviewed",
+      "installed": false
+    }
+  ]
+}
