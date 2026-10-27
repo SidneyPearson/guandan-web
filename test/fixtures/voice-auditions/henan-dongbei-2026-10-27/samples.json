@@ -52,6 +52,60 @@
       }
     }
   ],
+  "sourceCandidates": [
+    {
+      "id": "henan-male-xfyun-xiaokun",
+      "language": "henan",
+      "gender": "male",
+      "voiceLabel": "小坤",
+      "auditionType": "live-web",
+      "status": "custom-reports-playable-not-exported",
+      "sourceUrl": "https://www.xfyun.cn/services/online_tts",
+      "text": "不要。三带二。四张炸弹。我还剩两张。队友，交给你。",
+      "settings": "Website defaults; no pitch or speed changes",
+      "verifiedOn": "2026-10-27",
+      "verification": "Official UI selected 小坤 / 河南男声, displayed the custom text, then changed from 正在合成 to 重新播放.",
+      "blocker": "Public UI exposes no audio download. No game asset obtained; production usage rights still need verification.",
+      "reviewStatus": "unreviewed",
+      "installed": false
+    },
+    {
+      "id": "dongbei-male-ttsmaker-dlin",
+      "language": "dongbei",
+      "gender": "male",
+      "voiceLabel": "大林",
+      "auditionType": "provider-demo",
+      "status": "public-voice-demo-only",
+      "voiceId": 1204,
+      "sourceUrl": "https://ttsmaker.cn/voice-dialogue-generator/",
+      "catalogueUrl": "https://ttsmaker.cn/developer-api-docs",
+      "audioSampleUrl": "https://s1.tts-file.com/samples/1204.mp3",
+      "durationSeconds": 6.912,
+      "sha256": "49cc5885cf506ba63ec5338d5cfba33820f1909519e11a246ea977ff0e49438d",
+      "verifiedOn": "2026-10-27",
+      "verification": "Public catalogue identifies Dlin 大林-东北口音男声, gender 1, voice ID 1204. The supplied sample was downloaded and decoded; it is a provider demo, not custom game reports.",
+      "blocker": "Web conversion requires login. One documented API demo test returned TOTAL_TOKEN_CHARACTERS_EXCEED_LIMIT and produced no audio. Demo API terms restrict use to API testing; no quota bypass attempted.",
+      "usageStatus": "Public demo referenced at its source URL only; not cleared or bundled as a game asset.",
+      "reviewStatus": "unreviewed",
+      "installed": false
+    },
+    {
+      "id": "dongbei-female-xfyun-xiaoqian",
+      "language": "dongbei",
+      "gender": "female",
+      "voiceLabel": "晓倩",
+      "auditionType": "live-web",
+      "status": "custom-reports-playable-not-exported",
+      "sourceUrl": "https://www.xfyun.cn/services/online_tts",
+      "text": "不要。三带二。四张炸弹。我还剩两张。队友，交给你。",
+      "settings": "Website defaults; no pitch or speed changes",
+      "verifiedOn": "2026-10-27",
+      "verification": "Official UI selected 晓倩 / 东北女声, displayed the custom text, then changed from 正在合成 to 重新播放.",
+      "blocker": "Public UI exposes no audio download. No game asset obtained; production usage rights still need verification.",
+      "reviewStatus": "unreviewed",
+      "installed": false
+    }
+  ],
   "pendingSources": [
     {
       "language": "henan",
