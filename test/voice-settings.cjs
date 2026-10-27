@@ -75,6 +75,24 @@ check('accepted Cantonese retains every approved recording',()=>{
     assert.equal(shared.fingerprint(clips),wanted,profile);
   }
 });
+check('Shanghai packs use the approved Xiaotong and Yunzhe sources for the correct genders',()=>{
+  const shared=require('../tools/voice-pack-utils.cjs');
+  const manifest=JSON.parse(fs.readFileSync(path.join(root,'audio/voice/dialect-manifest.json')));
+  const directory=path.join(__dirname,'fixtures/voice-auditions/2026-10-27');
+  const auditions=JSON.parse(fs.readFileSync(path.join(directory,'samples.json'))).samples;
+  for(const [gender,voice]of [['female','wuu-CN-XiaotongNeural'],['male','wuu-CN-YunzheNeural']]){
+    const profile='shanghai-'+gender,pack=manifest.packs[profile];
+    const audition=auditions.find(sample=>sample.voice===voice);
+    assert.equal(pack.ready,true);assert.equal(pack.voice,voice);assert.equal(pack.locale,'wuu-CN');
+    assert.equal(pack.reviewStatus,'sample-approved');assert.equal(audition.reviewStatus,'accepted');
+    assert.equal(pack.reviewEvidence.sampleSha256,shared.sha256(path.join(directory,audition.file)));
+    assert.equal(pack.reviewEvidence.sampleSha256,audition.sha256);
+    for(const old of manifest.rejectedPacks[profile])assert.notEqual(pack.clipSetSha256,old.clipSetSha256);
+  }
+  const rejected=auditions.find(sample=>sample.id==='sichuan-female-xiaoxiao-dialects');
+  assert.equal(rejected.reviewStatus,'rejected');assert.equal(manifest.packs['sichuan-female'].ready,false);
+  assert.equal(manifest.packs['sichuan-female'].lastRejectedAudition.sha256,rejected.sha256);
+});
 check('every Mandarin male seat uses a separate speaker and recording from Sichuan Eric',()=>{
   const {GD}=fixture(),manifest=JSON.parse(fs.readFileSync(path.join(root,'audio/voice/manifest.json')));
   const dialect=JSON.parse(fs.readFileSync(path.join(root,'audio/voice/dialect-manifest.json')));

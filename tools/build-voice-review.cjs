@@ -27,19 +27,35 @@ const auditionDirectory=path.join(root,'test/fixtures/voice-auditions/2026-10-27
 const auditions=JSON.parse(fs.readFileSync(path.join(auditionDirectory,'samples.json'))).samples;
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const directions=[
-  ['sichuan-female-xiaoxiao-dialects','四川女声 · 晓晓方言','微软四川话模式。三句：三带二、四张炸弹、我还剩两张。与已撤下的两版使用不同来源。'],
+  ['sichuan-female-xiaoxiao-dialects','四川女声 · 待更换来源','晓晓方言的新小样仍未通过你的试听，已停用。游戏内四川女声继续保持待补充。'],
   ['shanghai-female-xiaotong','沪语女声 A · 晓彤','微软专用沪语女声。五句：不要、三带二、四张炸弹、我还剩两张、队友交给你。'],
   ['shanghai-male-yunzhe','沪语男声 · 云哲','微软专用沪语男声。与女声 A 使用相同五句，默认语速和音调。'],
   ['shanghai-female-xiaoxiao-dialects','沪语女声 B · 晓晓方言','另一款声线的上海话模式。与女声 A 使用相同五句，可比较声调和腔调。']
 ];
 const auditionCards=directions.map(([id,title,description])=>{
   const sample=auditions.find(item=>item.id===id);
-  if(!sample||sample.reviewStatus!=='unreviewed'||sample.installed!==false)throw Error('Invalid audition status: '+id);
+  if(!sample||!['unreviewed','accepted','rejected'].includes(sample.reviewStatus)||sample.installed!==false)throw Error('Invalid audition status: '+id);
   const source=path.join(auditionDirectory,sample.file);
   if(path.basename(sample.file)!==sample.file||shared.sha256(source)!==sample.sha256)throw Error('Invalid audition file: '+id);
   fs.copyFileSync(source,path.join(output,sample.file));
-  samples.push({...sample,profile:sample.language+'-'+sample.gender,status:'source audition only; not installed or pronunciation-approved'});
-  return '<section class="card"><span class="tag">新来源小样 · 未接入游戏</span><h2>'+escapeHtml(title)+'</h2><p>'+escapeHtml(description)+'</p><audio aria-label="'+escapeHtml(title)+'" controls preload="metadata" src="'+escapeHtml(sample.file)+'"></audio></section>';
+  const profile=sample.language+'-'+sample.gender;
+  const installed=sample.reviewStatus==='accepted'&&manifest.packs[profile]?.ready&&manifest.packs[profile].voice===sample.voice;
+  let file=sample.file,tag=sample.reviewStatus==='accepted'?'小样已通过 · 正在制作完整包':'备选小样 · 未采用';
+  if(installed){
+    file=profile+'-installed.mp3';
+    const pcm=[];
+    ids.forEach((clip,index)=>{
+      pcm.push(execFileSync(shared.ffmpeg,['-v','error','-i',path.join(root,'audio/voice',profile,clip+'.mp3'),'-f','s16le','-ac','1','-ar','32000','-']));
+      if(index<ids.length-1)pcm.push(Buffer.alloc(Math.round(32000*.3)*2));
+    });
+    execFileSync(shared.ffmpeg,['-v','error','-y','-f','s16le','-ar','32000','-ac','1','-i','-','-b:a','64k','-map_metadata','-1',path.join(output,file)],{input:Buffer.concat(pcm)});
+    tag='已采用 · 完整包已接入游戏';
+    description='试听拼接游戏内实际报牌：不要、三带二、四张炸弹、我还剩两张、队友交给你。设置里选择“沪语 / '+(sample.gender==='female'?'女声':'男声')+'”。';
+  }
+  samples.push({...sample,profile,file,installed,sha256:shared.sha256(path.join(output,file)),status:installed?'complete game pack; source audition approved':sample.reviewStatus+' source audition'});
+  const player=sample.reviewStatus==='rejected'?'<div class="unavailable">未通过 · 待补充合格素材</div>':'<audio aria-label="'+escapeHtml(title)+'" controls preload="metadata" src="'+escapeHtml(file)+'"></audio>';
+  if(sample.reviewStatus==='rejected')tag='本轮试听未通过 · 已停用';
+  return '<section class="card"><span class="tag">'+tag+'</span><h2>'+escapeHtml(title)+'</h2><p>'+escapeHtml(description)+'</p>'+player+'</section>';
 }).join('\n');
 fs.writeFileSync(path.join(output,'listening-samples.json'),JSON.stringify({version,samples},null,2)+'\n');
 fs.writeFileSync(path.join(output,'index.html'),`<!doctype html>
@@ -49,12 +65,12 @@ fs.writeFileSync(path.join(output,'index.html'),`<!doctype html>
 :root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf3ee;background:#122a23;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;padding:36px 20px 48px}main{max-width:920px;margin:auto}h1{font-size:30px;margin:12px 0}p{line-height:1.75;color:#bcd0c6;margin:10px 0 20px}.eyebrow{font-size:13px;letter-spacing:2px;color:#c3d991}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#1b382e;border:1px solid #3d584b;border-radius:16px;padding:22px}.card h2{font-size:20px;margin:0 0 10px}.card p{min-height:56px;font-size:14px;margin:0 0 18px}.tag{display:inline-block;color:#f1d89a;font-size:12px;margin-bottom:14px}audio{width:100%;height:42px}.unavailable{height:42px;display:flex;align-items:center;justify-content:center;border:1px dashed #637864;border-radius:10px;color:#bcd0c6;font-size:14px}.note{margin:24px 0;padding:18px 22px;border-left:3px solid #c3d991;background:#1b382e;border-radius:0 12px 12px 0}.note p{margin:0}a{color:#e3eec3;text-underline-offset:4px}.back{display:inline-block;padding:12px 18px;border:1px solid #637864;border-radius:10px;text-decoration:none}@media(max-width:620px){body{padding:24px 16px}.grid{grid-template-columns:1fr}h1{font-size:25px}.card p{min-height:0}}
 </style><main><div class="eyebrow">单机掼蛋 · 语音试听</div><h1>报牌语音试听对比</h1>
-<p>普通话和四川话男声已分开。新增沪语男女声及四川女声来源小样，点播放即可比较。未通过口音验收的小样不会自动替换游戏语音。</p>
+<p>普通话和四川话男声已分开。沪语采用你已通过的晓彤女声与云哲男声，完整包已接入；四川女声这次仍未通过，继续更换来源。</p>
 <div class="grid">
 <section class="card"><span class="tag">已修正普通话男声</span><h2>普通话男声 · Uncle_Fu</h2><p>你与西家的普通话男声，已换出之前带四川腔的 Eric。游戏中选择“普通话 / 男声”。</p><audio aria-label="普通话男声 Uncle_Fu" controls preload="metadata" src="mandarin-male.mp3"></audio></section>
 <section class="card"><span class="tag">新版 · 等待试听反馈</span><h2>四川男声 · Eric</h2><p>沿用同一男声音色，重新按成都话指令报牌。游戏中选择“四川话 / 男声”。</p><audio aria-label="新版四川男声 Eric" controls preload="metadata" src="sichuan-male-eric.mp3"></audio></section>
 ${auditionCards}
-</div><div class="note"><p>粤语保留你已通过的版本。四川女声、沪语男女声和阜宁话旧素材已撤下，设置偏好继续保存。新来源先验收少量报牌后再制作完整包；阜宁话仍缺合格报牌素材。</p></div>
+</div><div class="note"><p>粤语保留你已通过的版本。沪语采用本轮通过的晓彤与云哲，完整包就绪后显示实际游戏录音。四川女声本轮小样仍未通过；阜宁话仍缺合格报牌素材。设置偏好继续保存。</p></div>
 <a class="back" href="../funing-preview-app/index.html">返回本地游戏 · v${version}</a>
 <p style="font-size:12px;margin-top:24px">小样来源：<a href="https://fuym.cn/" target="_blank" rel="noopener noreferrer">浮云梦配音 · 沪语晓彤 / 云哲</a>、<a href="https://aitts.cc/multi-voice-tts" target="_blank" rel="noopener noreferrer">AITTS · 晓晓方言</a>。逐文件来源、参数和校验值保留在项目中。</p>
 </main><script>

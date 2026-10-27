@@ -9,6 +9,7 @@
 | 普通话男声修正 | 你和西家原来误用四川 Eric，现改为 [Qwen3-TTS CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的中文男声 Uncle_Fu，以标准普通话指令重新生成全部 72 条报牌及试听。原西家 Eric 音频完整归档，四川男声继续明确使用 Eric。 |
 | 粤语女、粤语男、东北女 | 微软区域声线 HiuGaai、WanLung、Xiaobei；开发时使用 edge-tts 获取，逐段验证。 |
 | 四川男 | 新试音使用 [Qwen3-TTS 1.7B CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的 Eric，官方将其标为成都男声／四川话。沿用原西家说话人，以独立成都话指令重新生成 72 条，原西家文件保持不变。公开模型 Apache-2.0，使用 MLX 4bit 转换并核对官方 LFS 文件哈希。 |
+| 沪语女/男 | 微软专用沪语声线晓彤 `wuu-CN-XiaotongNeural`、云哲 `wuu-CN-YunzheNeural`。2026-10-27 用户通过五句来源小样后，通过 [fuym.cn](https://fuym.cn/) 的正常公开网页生成两段完整母带，按显式停顿拆分 72 条并拼接各自试听；原母带哈希、片段范围、来源小样通过记录均保留。 |
 | 河南女/男、东北男 | [VoxCPM2-4bit](https://huggingface.co/mlx-community/VoxCPM2-4bit) 本地生成。模型来自 [OpenBMB VoxCPM](https://github.com/OpenBMB/VoxCPM)，按 [Apache-2.0](https://github.com/OpenBMB/VoxCPM/blob/main/LICENSE)发布；[MLX Audio](https://github.com/Blaizzy/mlx-audio)采用 MIT。原创合成角色以自身合成参考音固定音色，不克隆真人。 |
 
 各包的实际引擎、来源 URL、合成指令/种子或原始长音频哈希均记录在 `audio/voice/dialect-manifest.json`；`js/voice-packs.js` 只登记校验完毕的包。模型权重、Python 环境和生成缓存不随游戏发布。
@@ -17,13 +18,13 @@
 
 旧四川男声使用 `zh-CN-sichuan-YunxiNeural`，由 [fuym.cn](https://fuym.cn/) 的公开网页生成；网站说明核心功能免费且生成配音可商用，导出后按 71 个显式停顿分割 72 条。用户认为可用但更喜欢原西家 Eric，因此本轮更换，旧版本压缩包保留。
 
-沪语 VoxCPM2 男女声已经用户否定（声调、腔调均不对），已撤下并禁用生成配置。[微软目录](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts)明确提供原生 `wuu-CN-XiaotongNeural` 女声和 `wuu-CN-YunzheNeural` 男声。2026-10-27 在 [fuym.cn](https://fuym.cn/) 正常选择「中文（上海话）」及对应声线，分别导出五句报牌，女声 12.852 秒、男声 12.672 秒（均含四处 700ms 句间停顿）。已核对表单实际声线 ID，全部音频可解码；尚未获用户口音验收，未安装完整包。网站的[常见问题](https://fuym.cn/faq.html)允许生成音频商用。另有服务的公开 API 返回 401 后即停止，没有搜寻密钥或绕过授权。
+沪语 VoxCPM2 男女声已经用户否定（声调、腔调均不对），已撤下并禁用生成配置。[微软目录](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts)明确提供原生 `wuu-CN-XiaotongNeural` 女声和 `wuu-CN-YunzheNeural` 男声。2026-10-27 在 [fuym.cn](https://fuym.cn/) 正常选择「中文（上海话）」及对应声线，分别导出五句报牌，女声 12.852 秒、男声 12.672 秒（均含四处 700ms 句间停顿）。用户随后确认晓彤女声 A 可用，云哲男声可继续制作完整包。完整母带女声 265.140 秒、男声 262.008 秒，均包含 72 条报牌和 71 个两秒显式停顿；导入器完整拆分、逐条验证后安装，登记为来源小样通过。网站的[常见问题](https://fuym.cn/faq.html)允许生成音频商用。另有服务的公开 API 返回 401 后即停止，没有搜寻密钥或绕过授权。
 
 另在 [AITTS 多角色配音](https://aitts.cc/multi-voice-tts) 明确设置「晓晓 方言 / 中文（上海话，简体）」后导出 6.192 秒女声报牌小样，使用 `zh-CN-XiaoxiaoDialectsNeural` 的 `wuu-CN` 模式，语速与音调均为默认。该平台的[说明](https://aitts.cc/blog/free-tts-guide)允许免费商用生成音频。小样只进入独立对比页，未安装完整包、未声称口音通过；此前未能确认生效声线的另一段导出未用于对比页。
 
-四川女声的两版 VoxCPM2 试音均被用户否定。第二版改动了表演语气和尾音时长，仍「不对味」，说明本轮方法没有解决地道发音，已归档并禁用配置。此次更换来源，在同一公开工具明确选择「晓晓 方言 / 中文（四川话，简体）」，以 `zh-CN-sichuan` 模式导出 3.852 秒小样，仅含「三带二、四张炸弹、我还剩两张」，未制作整包、未安装到游戏，也未标为口音通过。
+四川女声的两版 VoxCPM2 试音均被用户否定。第二版改动了表演语气和尾音时长，仍「不对味」，已归档并禁用配置。此次换用「晓晓 方言 / 中文（四川话，简体）」的 `zh-CN-sichuan` 模式，导出 3.852 秒小样，仅含「三带二、四张炸弹、我还剩两张」；2026-10-27 用户仍未通过，已记录拒绝及哈希，对比页停止播放该版本，没有制作整包。
 
-上述四段新来源小样保存于 `test/fixtures/voice-auditions/2026-10-27/`，`samples.json` 包含来源、区域、台词、参数、时长、SHA-256 及未验收状态，随代码推送以便复现试听；它们不进入离线游戏发行包。运行 `node tools/build-voice-review.cjs` 可生成同一套六卡对比页（另含实际普通话 / 四川男声报牌）。
+上述四段新来源小样保存于 `test/fixtures/voice-auditions/2026-10-27/`，`samples.json` 包含来源、区域、台词、参数、时长、SHA-256 及各自验收结果，随代码推送以便复现试听；小样本身不进入离线游戏发行包，已通过来源另行制作的完整沪语包随游戏发行。运行 `node tools/build-voice-review.cjs` 可生成六卡对比页（另含实际普通话 / 四川男声报牌），拒绝的四川女声不再提供播放，沪语采用完整包录音。
 
 ## 阜宁真人素材与试音
 

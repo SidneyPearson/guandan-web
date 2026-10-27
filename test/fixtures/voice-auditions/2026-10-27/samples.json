@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-10-27",
-  "status": "Source auditions only; no user accent approval. These files are excluded from the game package.",
+  "status": "Source audition outcomes recorded individually. Approved Shanghai sources now have separate complete game packs. Audition files themselves are excluded from the game package.",
   "samples": [
     {
       "file": "shanghai-female-xiaotong.mp3",
@@ -29,8 +29,10 @@
       "rate": 1,
       "pitch": 0,
       "volume": 75,
-      "reviewStatus": "unreviewed",
-      "installed": false
+      "reviewStatus": "accepted",
+      "installed": false,
+      "reviewedOn": "2026-10-27",
+      "userFeedback": "User approved this source audition and requested a complete pack."
     },
     {
       "file": "shanghai-male-yunzhe.mp3",
@@ -58,8 +60,10 @@
       "rate": 1,
       "pitch": 0,
       "volume": 75,
-      "reviewStatus": "unreviewed",
-      "installed": false
+      "reviewStatus": "accepted",
+      "installed": false,
+      "reviewedOn": "2026-10-27",
+      "userFeedback": "User approved this source audition and requested a complete pack."
     },
     {
       "id": "sichuan-female-xiaoxiao-dialects",
@@ -80,8 +84,10 @@
       "durationSeconds": 3.852,
       "bytes": 15408,
       "sha256": "579fea3de2d3e06ef0e7a1518b3127b7c1a99855eba127bfd230db3c055cf59e",
-      "reviewStatus": "unreviewed",
-      "installed": false
+      "reviewStatus": "rejected",
+      "installed": false,
+      "reviewedOn": "2026-10-27",
+      "userFeedback": "User rejected the new Sichuan female sample; keep this speaker out of the game."
     },
     {
       "id": "shanghai-female-xiaoxiao-dialects",

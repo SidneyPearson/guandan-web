@@ -34,6 +34,7 @@ function build(requestFile,master){
   }
   records.preview={parts:pack.makePreview(directory)};
   pack.install(directory,{language:request.language,gender:request.gender,voice:request.voice,
+    locale:request.locale,reviewStatus:request.reviewStatus||'unreviewed',reviewEvidence:request.reviewEvidence,
     engine:request.engine||'Microsoft Azure neural speech',sourceUrl:request.sourceUrl||'https://fuym.cn/',
     licenseUrl:request.licenseUrl||'https://fuym.cn/faq.html',delivery:'AI-generated',generationScriptSha256:pack.sha256(requestFile)},records);
 }
