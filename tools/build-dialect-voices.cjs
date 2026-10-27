@@ -26,10 +26,12 @@ function cantonese(){
   return lines;
 }
 function build(){
+  const enabled=Object.entries(configs).filter(([,config])=>config.enabled!==false);
+  if(!enabled.length)throw Error('No enabled stock dialect voices; rejected sources must not be regenerated.');
   const cache=process.env.GUANDAN_DIALECT_CACHE||path.join(os.tmpdir(),'guandan-dialect-cache');fs.mkdirSync(cache,{recursive:true});
   const staging=fs.mkdtempSync(path.join(os.tmpdir(),'guandan-dialect-pack-')),jobs=[];
   const ids=Object.keys(GD.VOICE_LINES),packs={};
-  for(const [profile,config]of Object.entries(configs)){
+  for(const [profile,config]of enabled){
     if(!GD.voicePreferences.languages.some(v=>v.id===config.language)||!['male','female'].includes(config.gender)||profile!==config.language+'-'+config.gender)
       throw Error('Invalid dialect configuration: '+profile);
     const lines=config.language==='cantonese'?cantonese():{...GD.VOICE_LINES};
@@ -69,7 +71,7 @@ function build(){
   }
   // Rendering/validation failures above leave all installed packs untouched.
   const shared=require('./voice-pack-utils.cjs');
-  for(const [profile,config]of Object.entries(configs)){
+  for(const [profile,config]of enabled){
     const records=Object.fromEntries(ids.map(id=>[id,manifest.clips[profile+'/'+id]]));
     shared.install(path.join(staging,profile),{...config,engine:manifest.engine,sourceUrl,delivery:'AI-generated'},records);
   }

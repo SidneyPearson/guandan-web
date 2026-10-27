@@ -33,10 +33,14 @@
     "gender": "female",
     "voice": "zh-CN-liaoning-XiaobeiNeural",
     "locale": "zh-CN-liaoning",
-    "ready": true,
-    "clipCount": 73,
+    "ready": false,
+    "clipCount": 0,
     "engine": "Microsoft stock neural speech",
-    "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts"
+    "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts",
+    "reviewStatus": "rejected",
+    "reviewedOn": "2026-10-27",
+    "rejection": "2026-10-27：用户确认河南话、东北话男女声均不太对；撤下此版本，换来源先做报牌小样。",
+    "clipSetSha256": "6ce0344ab26b265d7ceec5f3d59e4e54c09b6dd788a1a39c6defa806b1e00982"
   },
   "sichuan-male": {
     "reviewStatus": "unreviewed",
@@ -130,20 +134,44 @@
     "masterSourceUrl": "https://fuym.cn/storage/generated/mp3/953685997_1793066806.mp3"
   },
   "henan-female": {
+    "reviewStatus": "sample-approved",
     "language": "henan",
     "gender": "female",
-    "voice": "VoxCPM2-original-23321",
-    "engine": "VoxCPM2-4bit",
+    "voice": "zh-CN-XiaoxiaoDialectsNeural",
+    "locale": "zh-CN-henan",
+    "engine": "Microsoft Azure neural speech, dialect mode",
+    "sourceUrl": "https://aitts.cc/multi-voice-tts",
+    "licenseUrl": "https://aitts.cc/blog/free-tts-guide",
+    "reviewEvidence": {
+      "date": "2026-10-27",
+      "sample": "test/fixtures/voice-auditions/henan-dongbei-2026-10-27/henan-female-xiaoxiao-dialects.mp3",
+      "sampleSha256": "7b44efa136ae87af0a00c4284a37f5f3c3b164576d4e4613b5faa89d6ae38335",
+      "scope": "User approved five-phrase Henan female audition and authorized the complete pack."
+    },
     "delivery": "AI-generated",
-    "sourceUrl": "https://huggingface.co/mlx-community/VoxCPM2-4bit",
-    "licenseUrl": "https://github.com/OpenBMB/VoxCPM/blob/main/LICENSE",
-    "seed": 23321,
-    "instruct": "河南话，郑州方言，中青年女性，清亮自然的女声，像棋牌玩家报牌，语速自然，吐字清晰，声音有精神。全程使用河南话，郑州方言的本地方言发音。",
-    "generationInstruction": "河南话，女声",
-    "generationRevision": 2,
-    "syntheticReferenceSha256": "967c130a9e4f4090e13db1b82fcf9fd7d2cda4e899235bb67b0164bfbdab12e1",
+    "generationScriptSha256": "458fb0a0e107c9bf953fcbc12649da0a54eb45c27f7f6e7c914bf22609d672a9",
+    "masterSources": [
+      {
+        "part": 1,
+        "sha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+        "durationSeconds": 37.332,
+        "reports": 36,
+        "internalGaps": 35
+      },
+      {
+        "part": 2,
+        "sha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+        "durationSeconds": 36.216,
+        "reports": 36,
+        "internalGaps": 35
+      }
+    ],
+    "splitMinimumSilenceSeconds": 0.25,
+    "requestedPauseSeconds": 2,
+    "exportedPauseNote": "Public provider exported natural phrase gaps around 0.4 seconds. Exactly 35 internal gaps verified for each 36-report master before splitting.",
     "ready": true,
-    "clipCount": 73
+    "clipCount": 73,
+    "clipSetSha256": "5b248b0d56c4a52e1d163d3d340be3c17ad3cb71f2099ff4ae8a7e2038e9e4c4"
   },
   "henan-male": {
     "language": "henan",
@@ -158,8 +186,12 @@
     "generationInstruction": "河南话，男声",
     "generationRevision": 2,
     "syntheticReferenceSha256": "87387937a19be5badbfb87691e60954836e8d1f2bd5bbee096f53459c544065c",
-    "ready": true,
-    "clipCount": 73
+    "ready": false,
+    "clipCount": 0,
+    "reviewStatus": "rejected",
+    "reviewedOn": "2026-10-27",
+    "rejection": "2026-10-27：用户确认河南话、东北话男女声均不太对；撤下此版本，换来源先做报牌小样。",
+    "clipSetSha256": "082d929cbe47b993084af9970a9645268fc3139033cb646a2f50f0cabed65086"
   },
   "dongbei-male": {
     "language": "dongbei",
@@ -174,8 +206,12 @@
     "generationInstruction": "东北话，男声",
     "generationRevision": 2,
     "syntheticReferenceSha256": "a24a6b8df0b285da71a32ee9e1d433794da6a89928aab581db4d07c715a03108",
-    "ready": true,
-    "clipCount": 73
+    "ready": false,
+    "clipCount": 0,
+    "reviewStatus": "rejected",
+    "reviewedOn": "2026-10-27",
+    "rejection": "2026-10-27：用户确认河南话、东北话男女声均不太对；撤下此版本，换来源先做报牌小样。",
+    "clipSetSha256": "126238fe30c5ae0660175a42c30587d160e67d338786d9d7727e2d87b1882e7c"
   },
   "funing-male": {
     "language": "funing",

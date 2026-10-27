@@ -112,4 +112,29 @@ check('rejected generations cannot be restored by changing their metadata',()=>{
     assert.throws(()=>shared.assertGenerationAllowed(manifest,profile,review.clipSetSha256),/rejected by the user/);
   shared.assertGenerationAllowed(manifest,'sichuan-female','new-audio-fingerprint');
 });
+check('rejected regional sources stay disabled; only the approved replacement becomes available',()=>{
+  const {GD}=fixture(),manifest=JSON.parse(fs.readFileSync(path.join(root,'audio/voice/dialect-manifest.json')));
+  const local=JSON.parse(fs.readFileSync(path.join(root,'tools/local-dialect-voices.json')));
+  const stock=JSON.parse(fs.readFileSync(path.join(root,'tools/dialect-voices.json')));
+  for(const language of ['henan','dongbei'])for(const gender of ['male','female']){
+    const profile=language+'-'+gender,pack=manifest.packs[profile];
+    assert.equal((local[profile]||stock[profile]).enabled,false);
+    const replaced=profile==='henan-female';
+    assert.equal(pack.ready,replaced);
+    if(replaced){
+      const source=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/voice-auditions/henan-dongbei-2026-10-27/samples.json'))).samples.find(s=>s.language==='henan');
+      assert.equal(pack.voice,'zh-CN-XiaoxiaoDialectsNeural');assert.equal(pack.locale,'zh-CN-henan');
+      assert.equal(source.reviewStatus,'accepted');assert.equal(pack.reviewStatus,'sample-approved');
+      assert.equal(pack.reviewEvidence.sampleSha256,source.sha256);
+      assert(manifest.rejectedPacks[profile].every(review=>review.clipSetSha256!==pack.clipSetSha256));
+    }else{
+      assert.equal(pack.reviewStatus,'rejected');
+      assert(manifest.rejectedPacks[profile].some(review=>review.clipSetSha256===pack.clipSetSha256));
+    }
+    for(let seat=0;seat<4;seat++){
+      const route=GD.voicePreferences.resolve(seat,{language,gender});
+      assert.equal(route.ready,replaced);assert.equal(route.language,language);assert.equal(route.gender,gender);
+    }
+  }
+});
 console.log(passed+' voice preference checks passed.');

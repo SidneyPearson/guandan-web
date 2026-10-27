@@ -7,12 +7,16 @@
 | 语音包 | 来源及方式 |
 | --- | --- |
 | 普通话男声修正 | 你和西家原来误用四川 Eric，现改为 [Qwen3-TTS CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的中文男声 Uncle_Fu，以标准普通话指令重新生成全部 72 条报牌及试听。原西家 Eric 音频完整归档，四川男声继续明确使用 Eric。 |
-| 粤语女、粤语男、东北女 | 微软区域声线 HiuGaai、WanLung、Xiaobei；开发时使用 edge-tts 获取，逐段验证。 |
+| 粤语女、粤语男 | 微软区域声线 HiuGaai、WanLung；开发时使用 edge-tts 获取，逐段验证。 |
 | 四川男 | 新试音使用 [Qwen3-TTS 1.7B CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的 Eric，官方将其标为成都男声／四川话。沿用原西家说话人，以独立成都话指令重新生成 72 条，原西家文件保持不变。公开模型 Apache-2.0，使用 MLX 4bit 转换并核对官方 LFS 文件哈希。 |
 | 沪语女/男 | 微软专用沪语声线晓彤 `wuu-CN-XiaotongNeural`、云哲 `wuu-CN-YunzheNeural`。2026-10-27 用户通过五句来源小样后，通过 [fuym.cn](https://fuym.cn/) 的正常公开网页生成两段完整母带，按显式停顿拆分 72 条并拼接各自试听；原母带哈希、片段范围、来源小样通过记录均保留。 |
-| 河南女/男、东北男 | [VoxCPM2-4bit](https://huggingface.co/mlx-community/VoxCPM2-4bit) 本地生成。模型来自 [OpenBMB VoxCPM](https://github.com/OpenBMB/VoxCPM)，按 [Apache-2.0](https://github.com/OpenBMB/VoxCPM/blob/main/LICENSE)发布；[MLX Audio](https://github.com/Blaizzy/mlx-audio)采用 MIT。原创合成角色以自身合成参考音固定音色，不克隆真人。 |
+| 新河南女声 | 用户通过 [AITTS 多角色配音](https://aitts.cc/multi-voice-tts)「晓晓 方言 / 中文（河南话，简体）」五句小样后，使用同一声线及模式生成两段各 36 条母带，检查 35 个内部静音边界后拆分。来源目录将其标为 `zh-CN-XiaoxiaoDialectsNeural` 的 `zh-CN-henan` 模式。实际声音以此次用户验收为准，未仅凭目录宣称原生河南说话人。 |
 
 各包的实际引擎、来源 URL、合成指令/种子或原始长音频哈希均记录在 `audio/voice/dialect-manifest.json`；`js/voice-packs.js` 只登记校验完毕的包。模型权重、Python 环境和生成缓存不随游戏发布。
+
+2026-10-27 用户确认河南、东北男女声均不太对，四套 292 段录音已归档撤下，拒绝指纹及旧来源信息保留。河南男女声、东北男声原为 [VoxCPM2-4bit](https://huggingface.co/mlx-community/VoxCPM2-4bit) 原创生成角色，模型 [OpenBMB VoxCPM](https://github.com/OpenBMB/VoxCPM) 为 Apache-2.0、[MLX Audio](https://github.com/Blaizzy/mlx-audio) 为 MIT；东北女声原为微软 `zh-CN-liaoning-XiaobeiNeural`，同样未通过。原生目录标签不能替代用户的口音判断。旧配置均禁用，新来源先做少量报牌试听。
+
+河南女声换源小样已获用户通过并制作完整包。新晓晓东北模式导出与旧沪语备选的解码波形几乎一致（24kHz 单声道，零位移相关系数约 0.9994），已暂停该来源试听，不将不同页面标签或 MP3 哈希当成区域切换成功。原始导出、检测依据及实际采样状态记录于 `test/fixtures/voice-auditions/henan-dongbei-2026-10-27/`。专用河南男声云登、东北男声云彪在微软目录中存在，但前一公开导出渠道达到当日额度后已停止；另一站点的目录链接未使实际合成界面切换到目标男声，未使用其结果冒充。
 
 微软 Azure 目录与免费 Edge 声线目录并不相同：公开 Edge 入口实际只验证通过上述三套，不能通过填写未公开的 Azure 声线 ID 获得其余声音。2026-10-26 的 fuym.cn 沪语生成遇到每日额度后即停止；次日通过正常网页操作取得下述小样，没有绕过额度。
 

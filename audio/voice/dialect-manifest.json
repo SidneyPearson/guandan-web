@@ -33,10 +33,14 @@
       "gender": "female",
       "voice": "zh-CN-liaoning-XiaobeiNeural",
       "locale": "zh-CN-liaoning",
-      "ready": true,
-      "clipCount": 73,
+      "ready": false,
+      "clipCount": 0,
       "engine": "Microsoft stock neural speech",
-      "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts"
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts",
+      "reviewStatus": "rejected",
+      "reviewedOn": "2026-10-27",
+      "rejection": "2026-10-27：用户确认河南话、东北话男女声均不太对；撤下此版本，换来源先做报牌小样。",
+      "clipSetSha256": "6ce0344ab26b265d7ceec5f3d59e4e54c09b6dd788a1a39c6defa806b1e00982"
     },
     "sichuan-male": {
       "reviewStatus": "unreviewed",
@@ -130,20 +134,44 @@
       "masterSourceUrl": "https://fuym.cn/storage/generated/mp3/953685997_1793066806.mp3"
     },
     "henan-female": {
+      "reviewStatus": "sample-approved",
       "language": "henan",
       "gender": "female",
-      "voice": "VoxCPM2-original-23321",
-      "engine": "VoxCPM2-4bit",
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "locale": "zh-CN-henan",
+      "engine": "Microsoft Azure neural speech, dialect mode",
+      "sourceUrl": "https://aitts.cc/multi-voice-tts",
+      "licenseUrl": "https://aitts.cc/blog/free-tts-guide",
+      "reviewEvidence": {
+        "date": "2026-10-27",
+        "sample": "test/fixtures/voice-auditions/henan-dongbei-2026-10-27/henan-female-xiaoxiao-dialects.mp3",
+        "sampleSha256": "7b44efa136ae87af0a00c4284a37f5f3c3b164576d4e4613b5faa89d6ae38335",
+        "scope": "User approved five-phrase Henan female audition and authorized the complete pack."
+      },
       "delivery": "AI-generated",
-      "sourceUrl": "https://huggingface.co/mlx-community/VoxCPM2-4bit",
-      "licenseUrl": "https://github.com/OpenBMB/VoxCPM/blob/main/LICENSE",
-      "seed": 23321,
-      "instruct": "河南话，郑州方言，中青年女性，清亮自然的女声，像棋牌玩家报牌，语速自然，吐字清晰，声音有精神。全程使用河南话，郑州方言的本地方言发音。",
-      "generationInstruction": "河南话，女声",
-      "generationRevision": 2,
-      "syntheticReferenceSha256": "967c130a9e4f4090e13db1b82fcf9fd7d2cda4e899235bb67b0164bfbdab12e1",
+      "generationScriptSha256": "458fb0a0e107c9bf953fcbc12649da0a54eb45c27f7f6e7c914bf22609d672a9",
+      "masterSources": [
+        {
+          "part": 1,
+          "sha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+          "durationSeconds": 37.332,
+          "reports": 36,
+          "internalGaps": 35
+        },
+        {
+          "part": 2,
+          "sha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+          "durationSeconds": 36.216,
+          "reports": 36,
+          "internalGaps": 35
+        }
+      ],
+      "splitMinimumSilenceSeconds": 0.25,
+      "requestedPauseSeconds": 2,
+      "exportedPauseNote": "Public provider exported natural phrase gaps around 0.4 seconds. Exactly 35 internal gaps verified for each 36-report master before splitting.",
       "ready": true,
-      "clipCount": 73
+      "clipCount": 73,
+      "clipSetSha256": "5b248b0d56c4a52e1d163d3d340be3c17ad3cb71f2099ff4ae8a7e2038e9e4c4"
     },
     "henan-male": {
       "language": "henan",
@@ -158,8 +186,12 @@
       "generationInstruction": "河南话，男声",
       "generationRevision": 2,
       "syntheticReferenceSha256": "87387937a19be5badbfb87691e60954836e8d1f2bd5bbee096f53459c544065c",
-      "ready": true,
-      "clipCount": 73
+      "ready": false,
+      "clipCount": 0,
+      "reviewStatus": "rejected",
+      "reviewedOn": "2026-10-27",
+      "rejection": "2026-10-27：用户确认河南话、东北话男女声均不太对；撤下此版本，换来源先做报牌小样。",
+      "clipSetSha256": "082d929cbe47b993084af9970a9645268fc3139033cb646a2f50f0cabed65086"
     },
     "dongbei-male": {
       "language": "dongbei",
@@ -174,8 +206,12 @@
       "generationInstruction": "东北话，男声",
       "generationRevision": 2,
       "syntheticReferenceSha256": "a24a6b8df0b285da71a32ee9e1d433794da6a89928aab581db4d07c715a03108",
-      "ready": true,
-      "clipCount": 73
+      "ready": false,
+      "clipCount": 0,
+      "reviewStatus": "rejected",
+      "reviewedOn": "2026-10-27",
+      "rejection": "2026-10-27：用户确认河南话、东北话男女声均不太对；撤下此版本，换来源先做报牌小样。",
+      "clipSetSha256": "126238fe30c5ae0660175a42c30587d160e67d338786d9d7727e2d87b1882e7c"
     },
     "funing-male": {
       "language": "funing",
@@ -1366,595 +1402,6 @@
       "durationMs": 2784,
       "sha256": "e25504e9c3ffd4a0229aa900995cfda50babbc538d27e0524f947728bd6790b2"
     },
-    "dongbei-female/straight": {
-      "text": "顺子！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 550,
-      "sha256": "ecbef89147139abe8a40029a13f76a90ddb3d6bfd6201e6d0818ab74566136f5"
-    },
-    "dongbei-female/dpairs": {
-      "text": "三连对！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 746,
-      "sha256": "68b7a5e560246dab6899239213c8eed9eb38c8f30a9e46b5b2b45c0b829d5c49"
-    },
-    "dongbei-female/steel": {
-      "text": "钢板！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 411,
-      "sha256": "488dfeb437ca4d90688d323b23a86cb6e77084a27b2b28fb96b13eeb4d0bb30e"
-    },
-    "dongbei-female/fullhouse": {
-      "text": "三带二！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 669,
-      "sha256": "d636bedce2f3f9641894e690d457c3176fb3ad6277973b7bee8d43037269e2d6"
-    },
-    "dongbei-female/sflush": {
-      "text": "同花顺！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 652,
-      "sha256": "8e93615bb71022df637d1691c8094d4ecdc0d6bbcd34fdeee98e2e795112417f"
-    },
-    "dongbei-female/jokers": {
-      "text": "四大天王！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 922,
-      "sha256": "ab05f643f4dfcbf66afa55f5bc1085166b430cc33d937d1e15f5d658b2d56f59"
-    },
-    "dongbei-female/jiefeng": {
-      "text": "对家接风！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 862,
-      "sha256": "d60c04f83020553aa77ecff09ebfb4e9f09d4ebd190a88fe2a0942cf064e6236"
-    },
-    "dongbei-female/jiefeng-handoff": {
-      "text": "队友，交给你！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1300,
-      "sha256": "d80f783f6129ffeda508e8179166d8ec917c3c1b36105be8994baace31bf463f"
-    },
-    "dongbei-female/jiefeng-reply": {
-      "text": "接风，看我的！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1540,
-      "sha256": "d288cadf32078f848d3b1bbfd4f9d8e2cbbae5f6e7157df62210fdc24309353e"
-    },
-    "dongbei-female/pass-0": {
-      "text": "不要。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 388,
-      "sha256": "bc8ce97bcaf67a55e2471e00d32a2e886dc1b24e0d742f7d78408d563ec1d811"
-    },
-    "dongbei-female/pass-1": {
-      "text": "过。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 260,
-      "sha256": "b42003e4b38a59ac698eaa47e73d2aa1d1947d33aee1d7314a4089c49ed77bb5"
-    },
-    "dongbei-female/pass-2": {
-      "text": "这手先过！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 938,
-      "sha256": "f48b32676962fe9ec143733520623c50f6d4e879d15de977e5944c34ee92d056"
-    },
-    "dongbei-female/pass-3": {
-      "text": "你们先出！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 836,
-      "sha256": "d289227486333745c60835647576e5a8bbabbb38f2e7fa95d898e3f842089364"
-    },
-    "dongbei-female/pass-4": {
-      "text": "这轮先过！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 931,
-      "sha256": "7bc834c36c679ac016a39d6cedb8a4657094724f11ac04414607d1c745663afc"
-    },
-    "dongbei-female/pass-5": {
-      "text": "先歇一手！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 840,
-      "sha256": "f224ad2a924d1e15a8ee23f8ca291e2b697e34674f0006863498fa33afa17dfa"
-    },
-    "dongbei-female/pass-unable-0": {
-      "text": "要不起！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 672,
-      "sha256": "ccac515c26ce6647a25dbea5a7371ae8b6f6f2e7b60d1e78d182a3c25ccf5ce5"
-    },
-    "dongbei-female/pass-unable-1": {
-      "text": "这牌要不起！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1001,
-      "sha256": "89a412e1769fc9b7ebc037a4ceadb31b8eed1cf671772b1ea34c4d904b4c78c2"
-    },
-    "dongbei-female/beat-0": {
-      "text": "大你！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 420,
-      "sha256": "6b21467d8357a369be48404e8b2990d85e2c62ce064985ec78ec63a0b43d3fad"
-    },
-    "dongbei-female/beat-1": {
-      "text": "压上！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 390,
-      "sha256": "ec73407a150ce4547237b4df27b2f28bc61704f072decf3fef98d3d762fe39c4"
-    },
-    "dongbei-female/beat-2": {
-      "text": "管上！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 494,
-      "sha256": "7793d05ba59339ef92c1e130d70e008ac6d8aed5053a26580526a14515cd1eb6"
-    },
-    "dongbei-female/last1": {
-      "text": "我还剩一张！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 812,
-      "sha256": "4f8710cbc7df7e9a2a1af593355c93f385e52f08ba98d4723104fbc68c3656ff"
-    },
-    "dongbei-female/last2": {
-      "text": "我还剩两张！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 933,
-      "sha256": "1cc844a8856d1a0fe693a13daa825a674f79b0df0d01e558e1800644fcf08eda"
-    },
-    "dongbei-female/single-2": {
-      "text": "二。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 257,
-      "sha256": "e40b33530ca1244bac09283ddd8410b908fb47b125ad850b6df345c13033d80d"
-    },
-    "dongbei-female/pair-2": {
-      "text": "一对二。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 542,
-      "sha256": "9f7841e234f5e37ed35bea0a3d8e674908c29d49a561a89a634511ae6971625b"
-    },
-    "dongbei-female/triple-2": {
-      "text": "三个二。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 644,
-      "sha256": "b7c150c2cc47b6b24b323a673ded6d5b859784b8175ed7c02118e849d8e672a8"
-    },
-    "dongbei-female/single-3": {
-      "text": "三。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 318,
-      "sha256": "d8b1555a79670682c95fba250ad2056264973b33fbd9c7039a4756e431b7818f"
-    },
-    "dongbei-female/pair-3": {
-      "text": "一对三。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 705,
-      "sha256": "3bc1409886e3efd4f8e29016105380ec5ae7070974feeece2f90f2828c5e8793"
-    },
-    "dongbei-female/triple-3": {
-      "text": "三个三。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 760,
-      "sha256": "ec62e63da3332b7256dc22dd75b50d8c4d078b584b448067ade0d0ab2665c10c"
-    },
-    "dongbei-female/single-4": {
-      "text": "四。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 305,
-      "sha256": "f5e228cc86c9bc8e473f940093c8499a5ac772c74e1f318f10f0c399622b361d"
-    },
-    "dongbei-female/pair-4": {
-      "text": "一对四。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 686,
-      "sha256": "25a2be6773700bf0e0e697079bd469802959c3a2816688c11ef7b5abf6264840"
-    },
-    "dongbei-female/triple-4": {
-      "text": "三个四。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 636,
-      "sha256": "bff7c948a2c98b6425670b72c73d91c61c265cae18f5da2b37de8196e5abd1e1"
-    },
-    "dongbei-female/single-5": {
-      "text": "五。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 268,
-      "sha256": "c9c3b4773c6eb700b0922bbddb430f3efdbf9b2c246d6b5bcc103db3759a30bc"
-    },
-    "dongbei-female/pair-5": {
-      "text": "一对五。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 638,
-      "sha256": "388874ccbac3869fe0682b64a5efeb32ce3ef88d3552dd625dfa3d38da233d69"
-    },
-    "dongbei-female/triple-5": {
-      "text": "三个五。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 735,
-      "sha256": "fb1efae9416c400590d83be28d99ad2d83ae83b8b355977094925b3b35e0d4c9"
-    },
-    "dongbei-female/single-6": {
-      "text": "六。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 241,
-      "sha256": "86b667fda241023ccfc869e1fb99c71aa6a988370f25b08bda43dfb539c97468"
-    },
-    "dongbei-female/pair-6": {
-      "text": "一对六。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 631,
-      "sha256": "0e30399a94827e37cca359a22ac9ee08668ee2529e93d8cb6461e17f5ad8c3b7"
-    },
-    "dongbei-female/triple-6": {
-      "text": "三个六。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 660,
-      "sha256": "0253d80b97f8eca28a47e35b1ad64fcfba8ae810356fe966c2b458023b557216"
-    },
-    "dongbei-female/single-7": {
-      "text": "七。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 406,
-      "sha256": "906211bf6274de291e1165393c76bf98043cd155b8cb93a95e030758655019fd"
-    },
-    "dongbei-female/pair-7": {
-      "text": "一对七。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 872,
-      "sha256": "533542f34a5252ab52d460fa9025bb7c89961b504a0af621508a8eedb3d1e683"
-    },
-    "dongbei-female/triple-7": {
-      "text": "三个七。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 883,
-      "sha256": "1c980e235ced952ad6627d4cfa26ff5d041bc4ebc5e0b0b71197d3cdfb8b1b92"
-    },
-    "dongbei-female/single-8": {
-      "text": "八。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 294,
-      "sha256": "b87831da695ff2e3625e6af6c26f7286e614835c4baa6fb5582013bda7dbd3d5"
-    },
-    "dongbei-female/pair-8": {
-      "text": "一对八。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 643,
-      "sha256": "e476713ab2d9f5a0a92045fcb45eebb392d954407208843cd32054d47702ebf1"
-    },
-    "dongbei-female/triple-8": {
-      "text": "三个八。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 691,
-      "sha256": "d7aa2e76ea57b130d505d5c447d2f928f898e4a7ae38949a219261666d278226"
-    },
-    "dongbei-female/single-9": {
-      "text": "九。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 294,
-      "sha256": "63d270b34056e8e1e0b138f1002c840509b482d545df74d53ce2eac0a2ea1d06"
-    },
-    "dongbei-female/pair-9": {
-      "text": "一对九。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 656,
-      "sha256": "07cce0531a287384cef7bd264a2bccf1dbc01684242339d6d555608827c7a083"
-    },
-    "dongbei-female/triple-9": {
-      "text": "三个九。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 646,
-      "sha256": "7adad0ffaa93c731a009bc67a6c3be1e2bd10797e35cfd0886e4587d54f2d188"
-    },
-    "dongbei-female/single-10": {
-      "text": "十。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 456,
-      "sha256": "7b0b6eb93d3548c2c4ccf9cbe0c2ab2bcf731f0ee3e3fe10289f73ff11891c87"
-    },
-    "dongbei-female/pair-10": {
-      "text": "一对十。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 802,
-      "sha256": "1228b072b1f15047adfa982374360df10d5409d838e2432c58719eb07ccbeef8"
-    },
-    "dongbei-female/triple-10": {
-      "text": "三个十。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 824,
-      "sha256": "252c7c1b5f5cc21cafb1642f26dabe997bae479ff9482fb4d5661c83ae518452"
-    },
-    "dongbei-female/single-11": {
-      "text": "勾。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 221,
-      "sha256": "de3c5ae603195d8864eb9e1916572fab09418335cc95b43eea8c71e0f243fa01"
-    },
-    "dongbei-female/pair-11": {
-      "text": "一对勾。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 678,
-      "sha256": "c83fceebbeb0bc703e4b36ec5b0cad973b7b5c5ab765b9e9c8e6df077772a412"
-    },
-    "dongbei-female/triple-11": {
-      "text": "三个勾。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 726,
-      "sha256": "a0689d92871ff1d566c393687ffdd99ee9bbf1b8fa24ea693e80b74194836e2e"
-    },
-    "dongbei-female/single-12": {
-      "text": "圈。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 248,
-      "sha256": "9b7757a8e8e57ee4247643b598dbc0865806466fdb4903b2523d145e1f57d905"
-    },
-    "dongbei-female/pair-12": {
-      "text": "一对圈。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 722,
-      "sha256": "783a3a4a30484f7940994e5db302a5e31c584264e12c08d2967698baf9fb0b45"
-    },
-    "dongbei-female/triple-12": {
-      "text": "三个圈。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 766,
-      "sha256": "8b4c96457b7349535a5a1917f767c3c995515f3ff6b908f3ac21a19bc6bcbd1b"
-    },
-    "dongbei-female/single-13": {
-      "text": "凯。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 275,
-      "sha256": "0759df51bd0f674fc31145323abfac7ada881c598f346f5c37cb345ae573b245"
-    },
-    "dongbei-female/pair-13": {
-      "text": "一对凯。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 611,
-      "sha256": "dc1345346ef01f5edd3fb6efff7d5490f45008becdd0cc028e6929471e853830"
-    },
-    "dongbei-female/triple-13": {
-      "text": "三个凯。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 603,
-      "sha256": "9f7f1bb045c946909ebbc95cb864868a4dc4e12196e798351298a4b1d51e3411"
-    },
-    "dongbei-female/single-14": {
-      "text": "尖。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 311,
-      "sha256": "a2f05b6b4758fc33a6ff48612613a25a2b880d118ca1708e8222b58045651af2"
-    },
-    "dongbei-female/pair-14": {
-      "text": "一对尖。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 702,
-      "sha256": "88bee847701b7f4cb9cc6c1d6fce6fc8a63347e113c9c27444f9da938297fae6"
-    },
-    "dongbei-female/triple-14": {
-      "text": "三个尖。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 718,
-      "sha256": "6bec2fe69b7e4045adfb1ed1abf1b52d6708d78187be3d004b4778579df3c3d2"
-    },
-    "dongbei-female/single-16": {
-      "text": "小王。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 517,
-      "sha256": "99dcfbf7aea4163659006a40997b6298fb78234eb21d9201a4c5c617d723a0fb"
-    },
-    "dongbei-female/pair-16": {
-      "text": "一对小王。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 834,
-      "sha256": "fef543105dd54de756def78ad12291ef53edf811fd6a42d18dad6670c42a5325"
-    },
-    "dongbei-female/single-17": {
-      "text": "大王。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 438,
-      "sha256": "9e583b57e1d6f6b0f44dc462cb8b022f494aae1a3c1a1ff155d401f6a1fefc1e"
-    },
-    "dongbei-female/pair-17": {
-      "text": "一对大王。",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 947,
-      "sha256": "ae9e9b8cac940432b29968a23540f9b071fe743caca2137fbec8c1a8425656b6"
-    },
-    "dongbei-female/bomb-4": {
-      "text": "四张炸弹！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 913,
-      "sha256": "7f5793800c8776e71192c707f95ae9bb168f810d17ac424d89a5556c079eda9e"
-    },
-    "dongbei-female/bomb-5": {
-      "text": "五张炸弹！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 794,
-      "sha256": "4c4ae14ceae2f412176342bbb5bdd0c120eababb6d82f98492639dfcab52efe8"
-    },
-    "dongbei-female/bomb-6": {
-      "text": "六张炸弹！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 796,
-      "sha256": "38ba759c6a668c8b4169027d46523ab49235486f5097b91146f86ff7d3477e37"
-    },
-    "dongbei-female/bomb-7": {
-      "text": "七张炸弹！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 999,
-      "sha256": "9adec707170439bf59ef07533e2b0e5f9918bfbb37bc3c0c326b99fe30870fef"
-    },
-    "dongbei-female/bomb-8": {
-      "text": "八张炸弹！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 778,
-      "sha256": "48bff44cfec5dede9a6cb990557cb541cfb1a41d8a5dcf9ac411972884883a15"
-    },
-    "dongbei-female/bomb-9": {
-      "text": "九张炸弹！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 853,
-      "sha256": "8c6bfb3d8c4c33b8b194bc0ac04f27cdc06d92419fd3891d6cfd7d46ae10cd5a"
-    },
-    "dongbei-female/bomb-10": {
-      "text": "十张炸弹！",
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 920,
-      "sha256": "d9fc1da60fe2b2fb562adffc49e49a5b931f81fe7d7d889e3b6f631eda8a9904"
-    },
-    "dongbei-female/preview": {
-      "parts": [
-        "pass-unable-0",
-        "beat-0",
-        "straight",
-        "jokers"
-      ],
-      "voice": "zh-CN-liaoning-XiaobeiNeural",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 2563,
-      "sha256": "5a07a3c50966c39cec7a22be1fa1bfed411d8772711b70175825cabb77924537"
-    },
     "sichuan-male/straight": {
       "text": "顺子。",
       "speaker": "Eric",
@@ -2977,1989 +2424,6 @@
       "voice": "Eric",
       "rate": 1,
       "pitchHz": 0
-    },
-    "henan-female/straight": {
-      "text": "顺子！",
-      "sourceSha256": "b1a8d595cf487e92d3b6bd881bca3fb595ab2388298595f9f856df279463715c",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1070,
-      "sha256": "b55bc31b7e2bd4aeaab21c6fc65a36784de398a5c2937501c67d33d8931db44a"
-    },
-    "henan-female/dpairs": {
-      "text": "三连对！",
-      "sourceSha256": "ddeb88a0bf5430fb992fc605532fd6d6cc6ce46661ad463dec5daeeb31914a03",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 790,
-      "sha256": "31568270052b3dfb408b25904365a208bca0a28b630e5239186d4cb52ec65e03"
-    },
-    "henan-female/steel": {
-      "text": "钢板！",
-      "sourceSha256": "f507f77069ec340f96b2f58694f53d767aaf5eb178d03c002130a55c2ff68604",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 842,
-      "sha256": "b8f773bba730e3c82586a20804dd1ea895ae6f080f86fb4bc6ed6337a3d1955e"
-    },
-    "henan-female/fullhouse": {
-      "text": "三带二！",
-      "sourceSha256": "23e946ebbd68e2d67d1315be95443f600bc87b16b2b5ea2077e9a70b7442597e",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 825,
-      "sha256": "9b55771d14b533d3dfb5959c53ae63a2a1b9e6ed98094fab18c6071fe908c8df"
-    },
-    "henan-female/sflush": {
-      "text": "同花顺！",
-      "sourceSha256": "b77013f73989c434200870803b889f95ec45ade24fb6ed9f9b49311d9a739512",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1151,
-      "sha256": "fe952615a3db086452c3004a600be946929d567be4b3fdc0b9f275a8b1778c1a"
-    },
-    "henan-female/jokers": {
-      "text": "四大天王！",
-      "sourceSha256": "079c76c9b5e075be7962aa101646bc9dc70cb2bd967963ade1e499de47b9a50d",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1310,
-      "sha256": "af252293b4e7933378873d10604d641581a363b91a8f69cb9d20ac1c9398b8c0"
-    },
-    "henan-female/jiefeng": {
-      "text": "对家接风！",
-      "sourceSha256": "9bb3918fc9b54056bcbd0237b25298b827b3554d22f2fe9254ce71cc7e0acd43",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1298,
-      "sha256": "09c86ab258b4ae5f83d49529555519c0943da35a3d91b374f31647a4a601fdbc"
-    },
-    "henan-female/jiefeng-handoff": {
-      "text": "队友，交给你！",
-      "sourceSha256": "a2fc921e3c71a6da393bd20320868cf9434f65426e3c07502eeb3178d597ccdc",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1664,
-      "sha256": "85d485bfa7cb6f05223784d3fbf9a64bca2a2b0a7f218e6d67ebc9e86c8665a2"
-    },
-    "henan-female/jiefeng-reply": {
-      "text": "接风，看我的！",
-      "sourceSha256": "174b65ed057dc6f4c30c68c945fdf5c123a1f1d7e43e590ea99ff6e1e22fe14b",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1128,
-      "sha256": "c0b88571bae0fe1e1ea722294b5b5ffd9569369593fa8fd1d5f670f4820baee5"
-    },
-    "henan-female/pass-0": {
-      "text": "不要！",
-      "sourceSha256": "f72827973c17ae8b527b6c6f80a2677dd8be57c04cd541b3f93aee4917353e5c",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 255,
-      "sha256": "0eabcb35051523eec72a798e8501146d62cef814cf9b70d766fe853168b1e863"
-    },
-    "henan-female/pass-1": {
-      "text": "过！",
-      "sourceSha256": "7e08b8f6d4e092689a426d0b8d902f0a8f7248d2c03d2c09bb4f85b319d769ef",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 624,
-      "sha256": "18e0ae25cad62373fd4ae6d277905d4534617b178802a29a50cd9af7e976c096"
-    },
-    "henan-female/pass-2": {
-      "text": "这手先过！",
-      "sourceSha256": "0bccdd32c29915b36a7b6f49d8596fafdca81dcf5cf489405ac5f477f773645a",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 990,
-      "sha256": "597e061eedf0240ba6d5e8ca9bb82608aac96cc756f8aa0e0139f8ddc43ac4bd"
-    },
-    "henan-female/pass-3": {
-      "text": "你们先出！",
-      "sourceSha256": "e9e0a658654d2f6ac80420d7fc107eef12277fc2b07f947811d5c77492e85acc",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 798,
-      "sha256": "795e120a761c5d26d8f8f092168e3f628ccca82d4e55accb2cbc32fb1cfc621d"
-    },
-    "henan-female/pass-4": {
-      "text": "这轮先过！",
-      "sourceSha256": "3ece5de72a77f52cf1222cb2f217c76fee77ce00780824b18091757a2d5ee89c",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 850,
-      "sha256": "4162fd653ced66470b4dc985f8f2f4460b9e36adaef2ea888244e1d3b899e4af"
-    },
-    "henan-female/pass-5": {
-      "text": "先歇一手！",
-      "sourceSha256": "813faf083a0ca7a5a5e863c7f3941fb48031094a2bf2d38a0b6207cf1e4c8f66",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 989,
-      "sha256": "e528a4c46ef03c8d725f9abe354561f219080607307c2230110a1186d11efcd9"
-    },
-    "henan-female/pass-unable-0": {
-      "text": "要不起！",
-      "sourceSha256": "ac56e24a77fec2a81f60c6eb22ac82f64246ffe2b6db2d2d847c2ae106dffc8c",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 603,
-      "sha256": "89678e6cbe90fb541e731c95cd23205679212e43206a72941a04421d42be17b8"
-    },
-    "henan-female/pass-unable-1": {
-      "text": "这牌要不起！",
-      "sourceSha256": "352686d7e4c142a292baa276c93ac7c5fbb21111963b937b2f38f46fc0e6060c",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1152,
-      "sha256": "552e5f5e482d82d6ce781e937af3058bb6931951149157077451dbcb52a64993"
-    },
-    "henan-female/beat-0": {
-      "text": "大你！",
-      "sourceSha256": "abfa3609fb014a02eaee5b9b8b342a28b162e93171f55cb1aa867949cbc8770a",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 784,
-      "sha256": "43644d47edd798cba4743009de214dc5e55c5d0e45c76f4197ddb4ab2aa3d917"
-    },
-    "henan-female/beat-1": {
-      "text": "压上！",
-      "sourceSha256": "fe83fdab10b4c2227012a60621c53abd56f2c29a86f7621ae82d82c07cddaf6f",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1278,
-      "sha256": "8dc08f43c497639a56e6a057160da2301addc2e77c363a7b8d0a5cb653c844a0"
-    },
-    "henan-female/beat-2": {
-      "text": "管上！",
-      "sourceSha256": "3573e7aaf6e334bffabcd48426fb4a5593a20a5141a0da278fcef127bd59092c",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 915,
-      "sha256": "89384b5fde429f382f2148986e51dd91506b81820933bcd0a945b427fc8ea7bb"
-    },
-    "henan-female/last1": {
-      "text": "我还剩一张！",
-      "sourceSha256": "0a3e6baf86af2c2a9a4dfa8aff658ae586606a703d8b61af8e697dcf796f9a9a",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 949,
-      "sha256": "2448376bb7f3f702ea3020cc2146c668c19e8e5e8027ea7180532cb84eb42fe8"
-    },
-    "henan-female/last2": {
-      "text": "我还剩两张！",
-      "sourceSha256": "ca35884563a1863c2c8c32b1af4c21c2e96afbfcad875e42c0ca43517264d427",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 964,
-      "sha256": "90357803fa70722d169faca2446ffaceecc7af821559975e82e7e29eca36f112"
-    },
-    "henan-female/preview": {
-      "parts": [
-        "pass-unable-0",
-        "beat-0",
-        "straight",
-        "jokers"
-      ],
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 3767,
-      "sha256": "2fa6cce25ee189d53235230213c0179ea70b0d835ad5db3ed3785da4142f50ba"
-    },
-    "henan-female/single-2": {
-      "text": "二！",
-      "sourceSha256": "97eb894e14f21f38dba9396464decfac92bb8b0f64a777e3179f75a3962568ec",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 597,
-      "sha256": "a48c2201254e45e8969d2030aa9784c81021ac34e500047baa993e9b5efca1aa"
-    },
-    "henan-female/pair-2": {
-      "text": "一对二！",
-      "sourceSha256": "b549b17d09c926575d8d0bba9fb07ffb16a2bc580af36a6f2952617a0da5dd13",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 3109,
-      "sha256": "76ef09783ae40b6f9c92f43342a059eb8d11a32411fb9c93c63f9e72d77557f5"
-    },
-    "henan-female/triple-2": {
-      "text": "三个二！",
-      "sourceSha256": "bc330fcdf9925213451e8050837ab8a5f4c5d643093f13255b6db9ea3f837bc6",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 605,
-      "sha256": "79f815d1b1b255ff3ac99cdd2cb16ada75f4353776835eeb4e577eee44860f9a"
-    },
-    "henan-female/single-3": {
-      "text": "三！",
-      "sourceSha256": "d5be59d0080abb44702935f113bdca3e71a0e396c80ea88107806b97eb2ba298",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 384,
-      "sha256": "9ffbab420e2ba7fd5390ec782a7f3fbc11c121cee3677bcb857beb65609f7514"
-    },
-    "henan-female/pair-3": {
-      "text": "一对三！",
-      "sourceSha256": "8b0decd0cdd8776a3885cea9e5fe7ffef1899b8cf0e54350b8d296c551634bfa",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 745,
-      "sha256": "ef24b22bc28dde8c94ba3e41bf2ee0c08201988361ceffe769ef44412041f0d9"
-    },
-    "henan-female/triple-3": {
-      "text": "三个三！",
-      "sourceSha256": "5a155c79a63a4703e53df031af21c46f54b11677e7b5dce191e6baf7a57f31a1",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 670,
-      "sha256": "8b5bae250d14fb3ddd15d14aade3fd9f41d7e0f5533ad19d4ea4a882b933dcbd"
-    },
-    "henan-female/single-4": {
-      "text": "四！",
-      "sourceSha256": "8523bf54199e5e6716aed706b6401c443a89526d0aeec393d718f6cbca9ff046",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 396,
-      "sha256": "274f0c81c774398b3f2ac6eaa73ba67e79d37e345e052967860cb0ed346957d6"
-    },
-    "henan-female/pair-4": {
-      "text": "一对四！",
-      "sourceSha256": "df211b2eaea1ccfc49c311c0d36873c99c3fdc5297d2043bf27a3ca38548b85d",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1150,
-      "sha256": "aaaa9365906bd370c64f557e2d6fbb8c43617a8b38a8c073e1f6c19916bbd15d"
-    },
-    "henan-female/triple-4": {
-      "text": "三个四！",
-      "sourceSha256": "b5581f58f4b833a794810aec8ccb1929adf4023a21eec21de7d712f8599e295d",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 888,
-      "sha256": "e7f23c7b194ee64408fc40c114001e6f6f4e1647780e0c1b97e66d9ff49d508e"
-    },
-    "henan-female/single-5": {
-      "text": "五！",
-      "sourceSha256": "c7a69bc7292427df9d6f13337f4abb12bb97a173ccccb3cbd7c6d4a624ff0a29",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 884,
-      "sha256": "d25f70887b0de2b1dadcc514bb43b408871c73914749c20baf312e7e1ce736b8"
-    },
-    "henan-female/pair-5": {
-      "text": "一对五！",
-      "sourceSha256": "26796a64f3fc85ad116b0ccd6f1f4f473a8b6c9bff3af19bb674e473dc160b78",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 652,
-      "sha256": "f11c62015548d088d4ece955005df5d149c6d5369964c5c325af42a2ebaff551"
-    },
-    "henan-female/triple-5": {
-      "text": "三个五！",
-      "sourceSha256": "0f92b7dfb28921092071d1d385cda0bf3f326b25182392eb92b85293cbd4561b",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1070,
-      "sha256": "bf47f566f9a0af7fc76607ee3193134f481ba6eeed36215155e5d0e338b3b829"
-    },
-    "henan-female/single-6": {
-      "text": "六！",
-      "sourceSha256": "922d199c6c91b7409bb9b0d9ca3c61a6a4b15acfeda4b86eefeb5bda27032612",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 339,
-      "sha256": "c98047badfa1494a447464e2a54b8ee8451afc5ef5e4b6763608e631cb31bc2c"
-    },
-    "henan-female/pair-6": {
-      "text": "一对六！",
-      "sourceSha256": "8a93a377aeaa2e22d4a7644f828413b1a2cbd4a01b1a72b227ccbdbbeac9568d",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 538,
-      "sha256": "cc8b782b91c916b9f9491dc57d397d5804dc7a2cc3aa617b091a8bf6ae375683"
-    },
-    "henan-female/triple-6": {
-      "text": "三个六！",
-      "sourceSha256": "035dbae76cfd0ed8677e52f35e6fdffef8954151ed5e1f874c72b05ca7f9acee",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1007,
-      "sha256": "ad603943659012138e454fbf8e569a6a051cc48f80add5a707f7c6f3e18584f1"
-    },
-    "henan-female/single-7": {
-      "text": "七！",
-      "sourceSha256": "4d12259571cce15afc09083fb6ea72a6d4cbcff074ecca01ce31127f766cfdff",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 608,
-      "sha256": "34b97284fa854ebfa515b2417fb7478f37fbe8a4301e437dec682b53d0d05a13"
-    },
-    "henan-female/pair-7": {
-      "text": "一对七！",
-      "sourceSha256": "7a1dfa01514cac51389e216adf1f261b798abe938062279c925883f45963f70d",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1975,
-      "sha256": "6bc9a2251c1f202352fec6b50d6e8bb4a8e3e18d9c11a243f719ded9508419a0"
-    },
-    "henan-female/triple-7": {
-      "text": "三个七！",
-      "sourceSha256": "4d6a08eada49c9a651d68e027096a17c9159e85658659afc916dc0334b71955e",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1122,
-      "sha256": "20e76f8433cf0b195f626112c6cd0f99227fedf8010473b637a79ad40530c34f"
-    },
-    "henan-female/single-8": {
-      "text": "八！",
-      "sourceSha256": "aa86664436216399ccfa4340af86878586fffd21b58287188103b90946f7d574",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 835,
-      "sha256": "9e753525912f34a16cfacaac8be49e74e9b6a02e30afeb7e9a4d71681fdbbad1"
-    },
-    "henan-female/pair-8": {
-      "text": "一对八！",
-      "sourceSha256": "53261d9c7fee58907ed43daa1e6fb71e7ccec489a8a4c3004c7ffb68bfab3d80",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 881,
-      "sha256": "6cab3635b0930cd7c56546a215068c80feb6c6e542c87314273f4ca6e0629add"
-    },
-    "henan-female/triple-8": {
-      "text": "三个八！",
-      "sourceSha256": "aeb57bc4bbb56721dd4e65425a2514f8f71db2f7160220240d5305b4a12051e6",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 990,
-      "sha256": "2d15801ee6824881863a91460ab902f01acbe9184b84b1968759966eded47936"
-    },
-    "henan-female/single-9": {
-      "text": "九！",
-      "sourceSha256": "00388ddcae8edc1fdbf9499f42b44a8a1a3c8aa05ca31cfe6f135cae90bf7b17",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 505,
-      "sha256": "184e7e9ac269cab81f032ebbbcdfbb8e37c820cd7e7ee1c5c7f627f309853566"
-    },
-    "henan-female/pair-9": {
-      "text": "一对九！",
-      "sourceSha256": "caa171c2efd2341f6738813c9119f96a225c55d697a91743d3eb55426ef28de5",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 849,
-      "sha256": "3565766c405f558ce46d0663ddd40027dd2e6217a7017fcd66bde6ca944ab543"
-    },
-    "henan-female/triple-9": {
-      "text": "三个九！",
-      "sourceSha256": "cec1f0acf3e65b1cd700cafb4fba688975f26764b4f8adc4b707fc795939268b",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 685,
-      "sha256": "20b35ffb6cd8ef68aa379195f706e01a1b55ba00f417e0b74de3fa5bc4c62672"
-    },
-    "henan-female/single-10": {
-      "text": "十！",
-      "sourceSha256": "9aec9b6d5b65fed7be7d045d18ae4ba64fcabdcdb7306b9d873cd5b269a8297b",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1258,
-      "sha256": "f5bc5417805d0f34cbed08f3e25841c77d1d10f3ae476881bd781b0c15ad4d47"
-    },
-    "henan-female/pair-10": {
-      "text": "一对十！",
-      "sourceSha256": "577516f705175b7f386ee605d7d4bfc0f6664aec73a790d92361fe2a80070527",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 805,
-      "sha256": "72fd9e7bd2f62dfcba0886a8c21bf1bbcf9cb1d1b974ee47c8de8248c3f5e964"
-    },
-    "henan-female/triple-10": {
-      "text": "三个十！",
-      "sourceSha256": "fd59a7fc3bff21dd3227ba4e1b6eb754cdbb47e754b5209040b1a73183e9a268",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1131,
-      "sha256": "42eed01dcb911cc91240dec09b2769260cd8016ebd3c261826a0aa996b09af90"
-    },
-    "henan-female/single-11": {
-      "text": "勾！",
-      "sourceSha256": "e7cd168cec3242ec1c8db32418a94906d8dc999b9bcfe6d2bc43d68be7c2e6dd",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 386,
-      "sha256": "01abb6a41e55a16284e3bdca1fcac916c42c983db05ca67113cf38736ac112c3"
-    },
-    "henan-female/pair-11": {
-      "text": "一对勾！",
-      "sourceSha256": "a7bab334be6165c79b3f825cf7adaa166343ffcef16d5603f82821d375a47bc9",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 839,
-      "sha256": "2f0d1f79e34b4de638e9a131dd74e31b775fae3541402c33f78ea007e4527a42"
-    },
-    "henan-female/triple-11": {
-      "text": "三个勾！",
-      "sourceSha256": "f5007e11d47f75dbe8ec3f2fa22cc8d7d645885358162961dad9fc9e7b47a83e",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 821,
-      "sha256": "40eba97f09d1d48bb083ab1bbf35bc33a7aefa6b286f82f8e6e70e2d5c444a8b"
-    },
-    "henan-female/single-12": {
-      "text": "圈！",
-      "sourceSha256": "65184c2369cf71149de51336747a8d43d54adfeb0b1fd007f0cbafbbb3097702",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 861,
-      "sha256": "779fe9b42409d5da44e4e97de2a8b9c317414a33045a4fae240e42bc2253cb39"
-    },
-    "henan-female/pair-12": {
-      "text": "一对圈！",
-      "sourceSha256": "a81f658b51401432b70a00ec2eaeb15a2e930823bc1a7120c730b1f96209fb20",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 720,
-      "sha256": "e3c9c746158c3d3ff0b3521a5d73a80adbc8870f40b00e2e1b5183f0b8aad427"
-    },
-    "henan-female/triple-12": {
-      "text": "三个圈！",
-      "sourceSha256": "4641b14e6eedf02ec4b7295c4a59cdfa1202a5a7f0a4b5444bc6403a5b9c288b",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 697,
-      "sha256": "80a27676f31b3412c6142a14204cbd6c06ecf78ab5f3d5ba2e8d3c18c90c219b"
-    },
-    "henan-female/single-13": {
-      "text": "凯！",
-      "sourceSha256": "4b67ce7db11a44eef6f439df8dfb144a40c8a7fa89bb6998b5e6f6ed1f1a67fd",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 497,
-      "sha256": "594e00dd765c1b21e53bdc2476e25458fd7762efbb1a780689c3ac74f336ea42"
-    },
-    "henan-female/pair-13": {
-      "text": "一对凯！",
-      "sourceSha256": "33338a2ffa91583109d99336838f2ed1ba0eb543ec6277429c80c81e7c655618",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 795,
-      "sha256": "860ec7bb29fb7c28456e0f4ad907012381c5c19340b2f0df50824c13a087c1d0"
-    },
-    "henan-female/triple-13": {
-      "text": "三个凯！",
-      "sourceSha256": "31fa70a42bf4c1bdd197dcafd589f1618a27d6703776933d7248ceea14d4504c",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 882,
-      "sha256": "45749b77cb25ec36144400a72a8e84fb659799f25dfb4cb6c80aff22dde9d7bd"
-    },
-    "henan-female/single-14": {
-      "text": "尖！",
-      "sourceSha256": "7b748518f325e47353c1a0b864bd18e4a6604527e08d2843bae78577299f80c8",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 276,
-      "sha256": "f9ab15df92e7bc5c49610740f2b8b0fb0e712bbc310fa017caacc702b5eb5378"
-    },
-    "henan-female/pair-14": {
-      "text": "一对尖！",
-      "sourceSha256": "d4d63a715973c29cf938a759ff129831c68346e2a9527b3103c5d1f68a855c73",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 761,
-      "sha256": "bb6bed9440205b072787ea1869bafeaf7f04cc5d10dc66d9f9f8e6b3340253f7"
-    },
-    "henan-female/triple-14": {
-      "text": "三个尖！",
-      "sourceSha256": "c031dbc27faa80b7fa5a8d2ba9084213c3014535a7d88d6d6868f01fc5299572",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 887,
-      "sha256": "c3ecc117f4abe27a03c9b24139e51789799bffe3ac39c4f6b5222ab64d5ea3ad"
-    },
-    "henan-female/single-16": {
-      "text": "小王！",
-      "sourceSha256": "f5196ba21ccc08b49f42d2b9563a8525e9101496de296968f86726c88359e9fd",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 885,
-      "sha256": "9980a4c64b1c01553219c653852392ea1960e05008983655a2f21eeed95bb923"
-    },
-    "henan-female/pair-16": {
-      "text": "一对小王！",
-      "sourceSha256": "e08f5e644f2a38f80b7e3d6e9e03f57a0d5da24b965300891c135ab1527223cd",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1372,
-      "sha256": "09f4da12aead33c1dc1b988aecb18f8057f4a4aaa85648e6a63e56b600b18f08"
-    },
-    "henan-female/single-17": {
-      "text": "大王！",
-      "sourceSha256": "12537a8169d79e28cb38284b8402aad404cddfd94766fec3b9afaf359f3d04a1",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 778,
-      "sha256": "18da126e419937ce8163b57b15ff1155c9019be353c7b94eaac50ffc9f864d1f"
-    },
-    "henan-female/pair-17": {
-      "text": "一对大王！",
-      "sourceSha256": "a99a27400c18ed50fd112c7649af0256e4154014f6c4413f20e2383fa055c22a",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 829,
-      "sha256": "76fe35a32a49cb58139153352b85d6622ad310ce9b3cc25a47acea51c48c3814"
-    },
-    "henan-female/bomb-4": {
-      "text": "四张炸弹！",
-      "sourceSha256": "ff888781dc597e00d131815232b468a5350002fd59cbb2417cfb6d0826e8ff9d",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 897,
-      "sha256": "cecad8c12923c63ce9a5fd8041973f17394569e9bcb33252ec641cfda164aabc"
-    },
-    "henan-female/bomb-5": {
-      "text": "五张炸弹！",
-      "sourceSha256": "b0f220b57019a8e620c5c32fcd35ae8ae0643027baa51a8982e2708e0f9b1665",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1338,
-      "sha256": "3758de63a0cd62e7024d25f6e59155cd058017ea1e4b65841c92fd5eea965ba3"
-    },
-    "henan-female/bomb-6": {
-      "text": "六张炸弹！",
-      "sourceSha256": "d3646f5aa448295366f8dcc082297e1fc263812a6934732939f2af4a20d30062",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 769,
-      "sha256": "ba648c41b6bdf0700d1253bf98fac94b2d891994104bba1f93705130438cf5a6"
-    },
-    "henan-female/bomb-7": {
-      "text": "七张炸弹！",
-      "sourceSha256": "b2b432eb52c9859a403a91a8b62aae28c5bd1bc2eefae75f62ab8c4070164596",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1920,
-      "sha256": "41eec3f0df09f2a073cd77aa01e8eebe1366bc3a09c39082b741d7a877b6ebb3"
-    },
-    "henan-female/bomb-8": {
-      "text": "八张炸弹！",
-      "sourceSha256": "4d9bcd9621039bbf66c016d81e149421cdef3921b2a45c54f8e7105dd584465b",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 920,
-      "sha256": "b3c2be14efc800f1b56eee29a59d3d7dd636487821b3311c4ad1691b595d61ff"
-    },
-    "henan-female/bomb-9": {
-      "text": "九张炸弹！",
-      "sourceSha256": "3aee0dc129fe6b336ab4f7fc85392bdd08b2f4b86aaf3c34a6bdb1ed89823891",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 901,
-      "sha256": "2506011d0a7e030a03e08bb56e447c007117ff5af1843f46021f45e1fe565bb1"
-    },
-    "henan-female/bomb-10": {
-      "text": "十张炸弹！",
-      "sourceSha256": "e5c89f5b4117ea67442339911b1c8660888754a0f9dc3268608ac8d0bf4aa426",
-      "voice": "VoxCPM2-original-23321",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1027,
-      "sha256": "83ec8fcfd067a425ba38979a4010d256a9b785d51ae9944449c6a4d56bde9e9a"
-    },
-    "henan-male/straight": {
-      "text": "顺子！",
-      "sourceSha256": "0baf0de9d4f87a4e11717d2e4e34562b65dea24b5ea3e509a6eb797d570fb581",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1310,
-      "sha256": "38445e397d855d9b5bf36a5b2ca4813eb3f4b4daf0141ffc07e527830d40b8d6"
-    },
-    "henan-male/dpairs": {
-      "text": "三连对！",
-      "sourceSha256": "176e696baa3caa8d813ec3b076dbb49f47e0f98e222e83f50a5e800689e4b170",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 790,
-      "sha256": "249c8abb07ee1c69d4b8ad4cc19c415d388571db99a64f59b9ebbf094cf30d80"
-    },
-    "henan-male/steel": {
-      "text": "钢板！",
-      "sourceSha256": "5fd5fdf383679d1a196fba36648baa353fa6d91ebe4f30a00c05dcfddaca7e88",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 620,
-      "sha256": "4388a4cea41f3ee970f183c78c8fbd583d54de7ab87488431dc5f917a28166ae"
-    },
-    "henan-male/fullhouse": {
-      "text": "三带二！",
-      "sourceSha256": "6a837db9013d56e87d73dca370d39089ee47593eb767f5868e5106cf4e3d9182",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 2026,
-      "sha256": "b004cd2b9f8624920b43d7d11afc8215be9cba0f58b9444e99e16b5da09dd842"
-    },
-    "henan-male/sflush": {
-      "text": "同花顺！",
-      "sourceSha256": "9fc68d67628ed3babdd85928cd3b5a89008517d77759c645aaf5b0f6ebb7d5e5",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1162,
-      "sha256": "f3f6b7ecde16441c2d7401539f316998d49fa0e44e3e1842176ffaac8e151eb0"
-    },
-    "henan-male/jokers": {
-      "text": "四大天王！",
-      "sourceSha256": "87a052e86842e2660c6ef75835250e9462d3309143760046b88e1771b1b333ff",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 844,
-      "sha256": "abe1a1009e59084e2a8e49f85c30f64ae273a74aab0520d6334231cc463a03f8"
-    },
-    "henan-male/jiefeng": {
-      "text": "对家接风！",
-      "sourceSha256": "1b4bd1dab14ea4c75f67ef244953ef12c3d639219b1029a151a5cf54c6cfb709",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1289,
-      "sha256": "d4df5f35e273c1e78ca8c7a83babf18573188edd7263d76dadefa8a81a393be3"
-    },
-    "henan-male/jiefeng-handoff": {
-      "text": "队友，交给你！",
-      "sourceSha256": "145d62ef4783bdf25ad98443d9ee6fd51bf6b2e9b7d84e52c550e6f7e09cfd0a",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1309,
-      "sha256": "ef7d9e96de6be367871f5bf5129f3c23d89515038770ed6dd92f6614fa8f62cf"
-    },
-    "henan-male/jiefeng-reply": {
-      "text": "接风，看我的！",
-      "sourceSha256": "c97293e3869222e7a116afd5ff3299140463650ea007e549ffb54f1a2464e211",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1330,
-      "sha256": "16cd1a0c1d7cf73c6b0a9a1129886e5c57d03814c4d64591098b530c10275367"
-    },
-    "henan-male/pass-0": {
-      "text": "不要！",
-      "sourceSha256": "36d10c90132579fa872fcbbdb733d58064a2ab4e398f2b26df0812d1676d3d7e",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 604,
-      "sha256": "5d8d48bf7bae5ba645e9c10f28c944170d29a6c57e534a5d591b6dbaf700a0bd"
-    },
-    "henan-male/pass-1": {
-      "text": "过！",
-      "sourceSha256": "b61d902b0fd901d026a323e9d97e9a1f3ea98f1e49d3b2a30a1ff85a2f9219a2",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 790,
-      "sha256": "1079aa061803090288246784efe20d464e5069e1b482b1883ffb80172ee22555"
-    },
-    "henan-male/pass-2": {
-      "text": "这手先过！",
-      "sourceSha256": "2cee6c2612d4c6eb7091c1da0cb08ad7ba3b84f049d76a4b98e6035d82819eba",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1131,
-      "sha256": "4508056a7c28bd6c95304a619a82a0d4a7ca7ac7107810ba8730f75be8de60c1"
-    },
-    "henan-male/pass-3": {
-      "text": "你们先出！",
-      "sourceSha256": "ab456115847ff9074a41b1832901d88c623e5761bb87185cbcdc6f21ceea9168",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1081,
-      "sha256": "ff68dcedb95529fa9c357301a2a2f434f380d15756addec5fe869a2be7c1dcfe"
-    },
-    "henan-male/pass-4": {
-      "text": "这轮先过！",
-      "sourceSha256": "3dca89816f8e7a82edf1faec51a8476e0a60fd5a3248dda4e1ec891fdd8bb9bb",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1130,
-      "sha256": "eb299f32b0cdef67a2c780c27931f2767d90526c89ff04025e6a6a4c6e16c017"
-    },
-    "henan-male/pass-5": {
-      "text": "先歇一手！",
-      "sourceSha256": "2ed2673e5a954dad9f2d4b5761fc40fda8569b54c1313c8f52991897530c6a7c",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1150,
-      "sha256": "e8cf44d13cde666e3e90fae6198f2acc9a409f8ae59cd15f6ccb1304e16cbef9"
-    },
-    "henan-male/pass-unable-0": {
-      "text": "要不起！",
-      "sourceSha256": "096fefcb58b32345c017aafa71ea217672dfb2b8a03d376580d4c9aca2732b8c",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 690,
-      "sha256": "a2dcb4ef47c0a18d59d3d894ae0e28f38dcb0ee495ed25a24aa005c401e03fd3"
-    },
-    "henan-male/pass-unable-1": {
-      "text": "这牌要不起！",
-      "sourceSha256": "b5a4cda3a2331939f7478ae8dc868abdf04540f0131904166fb43085734debe3",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1572,
-      "sha256": "38d4fcadc9870cc071c7178363758f8968f5475408ec7dd04c27370acfe06bb4"
-    },
-    "henan-male/beat-0": {
-      "text": "大你！",
-      "sourceSha256": "2b61cd0f43724d8553a83b357fd5d674030d7eb3cc77e11adf7d0fcd67158020",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1495,
-      "sha256": "2125ad9349c66f26c112ad091f3b9eadc2348a5b89d8ef9727208d8491ec1d3a"
-    },
-    "henan-male/beat-1": {
-      "text": "压上！",
-      "sourceSha256": "4b1060be6183afc7f0689c142f2e35fafe188b3961f98d4961d20aaabbe27c88",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 740,
-      "sha256": "0f75342953ae36da9cf3cf8294a88da6b177d8c8376e201c0db8c8c585fda459"
-    },
-    "henan-male/beat-2": {
-      "text": "管上！",
-      "sourceSha256": "cf503d8f2b0cde01663fc8c832b220ef7b45f91248304ee321981129cbbed954",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 541,
-      "sha256": "713e955abaab87d7cc83aa98159bf72e8bb6b6fc8f2764264e580fb3a58f7f1c"
-    },
-    "henan-male/last1": {
-      "text": "我还剩一张！",
-      "sourceSha256": "ba8ebf0ee1b7bcffc8c9b2f3d6385d47cbc0ccb3b4b8f8c05ddd3ee334732f38",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1065,
-      "sha256": "490cded78889ffbcf29bcf546655fb078fe261126a7d070a42a5f3ec774f0097"
-    },
-    "henan-male/last2": {
-      "text": "我还剩两张！",
-      "sourceSha256": "b770f48cb1d3cc9d4495bce4c9cef31c1d0ef11e1e95657e789b05d39d552985",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1228,
-      "sha256": "26d77988538b92ece475bf4f9197dfd537ea012de4b39a5a7c370681f05a524e"
-    },
-    "henan-male/preview": {
-      "parts": [
-        "pass-unable-0",
-        "beat-0",
-        "straight",
-        "jokers"
-      ],
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 4339,
-      "sha256": "ee62f29a723816d5506d6ebe52aaade469395160617bdbe473bc4dc2cb649c0c"
-    },
-    "henan-male/single-2": {
-      "text": "二！",
-      "sourceSha256": "6519026cc62bfc5e2378c3e9938ac3da5b10dbe8b057aa609506f3d8c1ed6d44",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1198,
-      "sha256": "7e2ecc73c235ec63c2b514c8d61a1708007cf703871d231ef3dff07bfd46a1dc"
-    },
-    "henan-male/pair-2": {
-      "text": "一对二！",
-      "sourceSha256": "db2e0d00d1d800f2429401c37f2cbf513dc88142b58060b1e3106c1ac05601ea",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1179,
-      "sha256": "0b728befb14930d31fc5f8f03c4a85553681280b46a0e0117a6d36249992a12d"
-    },
-    "henan-male/triple-2": {
-      "text": "三个二！",
-      "sourceSha256": "8fb45e9a2e3078bbf2f0aa9f8c9ba0793f41a70c0b41b4745758a1f756f51767",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 669,
-      "sha256": "1e0b68e977baa7c95bdcc71e5e04379fc205ddad9a87b2d22c949aee9f3b6e32"
-    },
-    "henan-male/single-3": {
-      "text": "三！",
-      "sourceSha256": "4e708f03d3bb39a67fc05ab9e49221b93cc76b4f24a96388625cc9e8169feb06",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 600,
-      "sha256": "b55549ada8698dfe93a8d3647d42bf2ccbc46349c6a7d777c4475832b264426a"
-    },
-    "henan-male/pair-3": {
-      "text": "一对三！",
-      "sourceSha256": "ebad87ad537ba454af5d9c2ce3de6e7b2a85561d5dbc3db7d0bb8a65a93e7111",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 829,
-      "sha256": "9fc196951532f7473a7918e156caecd0969df2f02c19bd1c0bcd7c8d087f285f"
-    },
-    "henan-male/triple-3": {
-      "text": "三个三！",
-      "sourceSha256": "e3781568dccb19e7d3cfa4b85b9e53486ec8ca58b340281ce9948c49bc6e378d",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 669,
-      "sha256": "6bc4c179ae5332c6ec4879f4d6aa8064159e1e946d52e60e9a2198854911080f"
-    },
-    "henan-male/single-4": {
-      "text": "四！",
-      "sourceSha256": "bc0940194ff2ae188b1bfd698acefa2c26cbfd6682021efe7856d3c80058059a",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 670,
-      "sha256": "042a5f5fde067f3579e4121a61bc1e2d67d39aec1911a60b7646f1f57136818e"
-    },
-    "henan-male/pair-4": {
-      "text": "一对四！",
-      "sourceSha256": "79342d5921ddeaa44fdd7e79943f3aaf5d834938a796c9ab82cb2630e3577ae4",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 803,
-      "sha256": "159828ebdb6a956058600c6990522f2b058dd45a1fe80dc68c141643ad574a24"
-    },
-    "henan-male/triple-4": {
-      "text": "三个四！",
-      "sourceSha256": "9de1497e77578f6558f40381a56453804a9ae4c30f670cb5ef3b9ce59e574289",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1124,
-      "sha256": "c99b9da19ae4513b0e7d2bf5969150a84227c007a18433ab4da83ec6c966bcc4"
-    },
-    "henan-male/single-5": {
-      "text": "五！",
-      "sourceSha256": "27c4d7a5a76fe32fd9e9e81dd98a4f30663f07d902b5235ca8bfc81fb1a34915",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 605,
-      "sha256": "c02fc13d9c548aa0c324c1d865b94461a7f883a24f3378dc76a3a40a25acd0e4"
-    },
-    "henan-male/pair-5": {
-      "text": "一对五！",
-      "sourceSha256": "f02420cd67c7113777b81b92268122e171ad2823d726766ec2da9f0ceb0bd82d",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1441,
-      "sha256": "83c036ea810941930435de66097d70fea843bd224bddfd92fa14960341d17e24"
-    },
-    "henan-male/triple-5": {
-      "text": "三个五！",
-      "sourceSha256": "92fcb18d0c90ba0302afe0f2c4211463d9ee46c38e5ca4badb283edf5929aa04",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 830,
-      "sha256": "1dad5af9b58e3ba5b450d49414ba5b8df878c939751e4c197db9c5c5e5887b98"
-    },
-    "henan-male/single-6": {
-      "text": "六！",
-      "sourceSha256": "0fdf3aef56e2a9b6d13e5ea7b74e83c7343fbe7dceb14fdf5dd89cedba2dea3e",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 629,
-      "sha256": "140840c411b222707a2ef8a774ec35a6a46b6ab76209552662598efd6c8b4b8b"
-    },
-    "henan-male/pair-6": {
-      "text": "一对六！",
-      "sourceSha256": "057b92937156ee7c4c2cea25fd36f988f9984b7e24c8724ea4a079c27685e386",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 735,
-      "sha256": "8a8a16af686c85b8f5e0911f904450bf3092dd0ca50f2653f584e13497a6b4a3"
-    },
-    "henan-male/triple-6": {
-      "text": "三个六！",
-      "sourceSha256": "3779f469bda9700159f86b7faf834ff324f2027b7f4af8315254218e14cae58b",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 636,
-      "sha256": "0bde598411b29574ae090da5f37c736a595bb886d6a4ba22fa51c76586c0f162"
-    },
-    "henan-male/single-7": {
-      "text": "七！",
-      "sourceSha256": "fa6f60fd3668a30a9eb999f30309a9b44459ca960ad2a6fb5a9fd232d981bcdf",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 680,
-      "sha256": "d699b1d118c4342cd3cdde19ed2825e0b3f33292b79cc657497610fcea923857"
-    },
-    "henan-male/pair-7": {
-      "text": "一对七！",
-      "sourceSha256": "11a170539273151815065485714ffa87da67b0a7aeb6090fb6f0cb235a980178",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 746,
-      "sha256": "150fbf61118810dd7942af901583b26577f3620bf929fa65605659b8bfe79543"
-    },
-    "henan-male/triple-7": {
-      "text": "三个七！",
-      "sourceSha256": "83a27a01f8f2a7bb365b4ebd1ccd40af8af85dfa01ac8bcf97ad439fc27eb653",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1943,
-      "sha256": "0b7c3bd6f02b40a0d96d32369c7d853682453520531c0fd739fd03957f467f84"
-    },
-    "henan-male/single-8": {
-      "text": "八！",
-      "sourceSha256": "1e68de3892a30aba16738d1275fc55cdabe9ee366210f1333d6cb3e10cd1994a",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 670,
-      "sha256": "644102c67c6a37e177176df2ffd5f4cb6f51543bcaee628aa3c5c473318c3ea6"
-    },
-    "henan-male/pair-8": {
-      "text": "一对八！",
-      "sourceSha256": "14641e02f600fa3a742f0df7ca6f61b278ee330f802565576f5367964d89d1d6",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 789,
-      "sha256": "5ec7789d3d7f79dcdc704bd16f5906f971f2466ec83ccf3b99fe603fb495515f"
-    },
-    "henan-male/triple-8": {
-      "text": "三个八！",
-      "sourceSha256": "c72634a457cce14ad03b6cddaf70f45211a104a7afec82c1a097d74673878aed",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 809,
-      "sha256": "ce7a4e15494ea09950493af894e685a4769a6510663a7c28b9917b12d82efcfe"
-    },
-    "henan-male/single-9": {
-      "text": "九！",
-      "sourceSha256": "fd2b02ff412a3055f3c180d6e01b1a17d849524ca6ab008bafeed6814f84fb4d",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 524,
-      "sha256": "eea46290e2b523249c11d355f170ce7c5e513c5c0d5c486ed7d0bfa472988b30"
-    },
-    "henan-male/pair-9": {
-      "text": "一对九！",
-      "sourceSha256": "67c1ed7ceecb18c9a46cd77a86b06e14a4c06003b72a4268654c6a28f73bf237",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 725,
-      "sha256": "9db350f59fc69f158574c738265ca6f47d40f621873ab935d1cafbfd68f10461"
-    },
-    "henan-male/triple-9": {
-      "text": "三个九！",
-      "sourceSha256": "5361eceed3a8dc99d3279ee0e91e0c5da5dd7daf07362757175152432e87995d",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 783,
-      "sha256": "e38a58b696220cfeff01265a52857b5a73da35aa11fc2a17184122b61a7efe58"
-    },
-    "henan-male/single-10": {
-      "text": "十！",
-      "sourceSha256": "20adf7535da0808062c20abc93b4b08cbfefd8f81336a1f50ec0d6e042352a25",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 482,
-      "sha256": "2e86e9c0da1899e473c35159c1c83beeddff74a1f3e4f0c6ccce98c759cbe39a"
-    },
-    "henan-male/pair-10": {
-      "text": "一对十！",
-      "sourceSha256": "776e26925288f93704bcec5357303d21fb93ee4520a47f76a6c27fc491631f01",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1114,
-      "sha256": "9f223afaddb895ddecdf088d7b9decd071e005ec719c41cb7cbd76b5ae9845f2"
-    },
-    "henan-male/triple-10": {
-      "text": "三个十！",
-      "sourceSha256": "5beb0c5082fa60392a5d95fcf5e8923c71824fda9577994b9dd2451c0f55cd6f",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 885,
-      "sha256": "a6dc2ec847ca82bf012090a23693d1ca3d0cdc407e5a26b45994daa1def0a206"
-    },
-    "henan-male/single-11": {
-      "text": "勾！",
-      "sourceSha256": "8652a7466dac95f629725c52a4bc85c20ee93e40958ead04b19b8b59fee4e808",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 306,
-      "sha256": "d71d67dc1b773fbef20308bf4a422cbecc656fd12d8e6dfae1cd43304688b7ea"
-    },
-    "henan-male/pair-11": {
-      "text": "一对勾！",
-      "sourceSha256": "3fd4e67953910550dedd899c049639cb6ad310ec245300429b9a8a11ceba5466",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 682,
-      "sha256": "649a5c2f53abad0fb44e1ca4d0cdd13b329e8ac9031a09c87c9cebd97ac2cf32"
-    },
-    "henan-male/triple-11": {
-      "text": "三个勾！",
-      "sourceSha256": "306c57bc1ace483645dbdb2602e3461dfe223644f11a2f788a84248f2fa350f8",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1030,
-      "sha256": "d72d0317ffb59539bd0b3664d0cc75c4de2a3793b57d0937719cbae52eaf3d25"
-    },
-    "henan-male/single-12": {
-      "text": "圈！",
-      "sourceSha256": "5b424c07bec4e9e4495d8be703252e8ba600523d09274104c1414c743b72e703",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 946,
-      "sha256": "aa304f7727da04540da0974ed72d7273aec16ed9f4ed430b4fdbae4c12d0bf6a"
-    },
-    "henan-male/pair-12": {
-      "text": "一对圈！",
-      "sourceSha256": "42c69850c7aeca8c8dbc20fe9a7df762bf12b2dad9c0ee4b006cee492829d62b",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 990,
-      "sha256": "a385c752b9919a08fb7ad0bf2666f03bfebff04711ed4d58499f98de54f3864b"
-    },
-    "henan-male/triple-12": {
-      "text": "三个圈！",
-      "sourceSha256": "e3fd9b6a1c75c9edd640a176a0c7dd43698c587312cec6ff2ac35992902936d7",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 761,
-      "sha256": "a46dffafe8db5b3cad99223ea4e92d64d019cbe690a0b39575d65a54d981b511"
-    },
-    "henan-male/single-13": {
-      "text": "凯！",
-      "sourceSha256": "93c613ee6085355028188f2ede87d5ba6da50410e43e6d9a380fb9085252cba0",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 522,
-      "sha256": "b9723accb5f51e2dcfbd3f02dbaba78be2cd5e294734547eb9ca1aa351d9b7fb"
-    },
-    "henan-male/pair-13": {
-      "text": "一对凯！",
-      "sourceSha256": "344b70ad882c35faf7ba6264e2456e4a7fd3408dc515372f2aed9d15b843c776",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 990,
-      "sha256": "0ad3ea5d39621143788ea6408903a5c72617b9cd1a64c3974b761bc4ba79b87f"
-    },
-    "henan-male/triple-13": {
-      "text": "三个凯！",
-      "sourceSha256": "bfe38c372dd34139d721567b98c17732548f90f6c442e3fb8bf94a3ad420f5e3",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 870,
-      "sha256": "a8f2c3c5c1b2be26d6cf7256251dbbcca2348bf44cdbaa50f91dca90ce0bf921"
-    },
-    "henan-male/single-14": {
-      "text": "尖！",
-      "sourceSha256": "59021948bd7f5d6c6a17bbdd6caf5418f33063a1c94b641c4043ec9812138160",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 469,
-      "sha256": "6057ccddf5f543fa7038e4d6dddff589cc6f715916368d3f5515abffabccb541"
-    },
-    "henan-male/pair-14": {
-      "text": "一对尖！",
-      "sourceSha256": "52ea757246138290541ea22ba18eaa6700c6b89a441b9faecaa0ea34ddeafaec",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1150,
-      "sha256": "a7ffedbcc4d698a9b3a78999e557f1df7f7da6715becfdf33368b5f740305b8e"
-    },
-    "henan-male/triple-14": {
-      "text": "三个尖！",
-      "sourceSha256": "64ce405823aa6da3763769401b10c9f073538f129dbe3cbe69620f5a6af9c7b4",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 864,
-      "sha256": "40114973f98381e09125a80c3ad0d1d152a322f5046d07597ce63cee2b8b3c37"
-    },
-    "henan-male/single-16": {
-      "text": "小王！",
-      "sourceSha256": "cb8fbca24be61ada638287787ee5366163543a02aafc3f1555b443dbde827156",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 753,
-      "sha256": "fbb59f24416bc38f41ce9a9cfc29ff2db1e54008fe257680d001e259263aa8b5"
-    },
-    "henan-male/pair-16": {
-      "text": "一对小王！",
-      "sourceSha256": "75df9be51e760f73e20d6961d38ab737872245e9a962cd63497c67f0196be295",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1052,
-      "sha256": "0792918159badcab0c8559977738ee0080d4baae06f3e8b5cdd2f25e2bf8f0ef"
-    },
-    "henan-male/single-17": {
-      "text": "大王！",
-      "sourceSha256": "924b4c931f5adea7902b8025cb4f5fcacd2777ea5af0057845588dbcd535e9f0",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 2541,
-      "sha256": "477e8880dd5b3ea54e56d286c9bd2d7396fe17727d11ecf217a481713a2bb176"
-    },
-    "henan-male/pair-17": {
-      "text": "一对大王！",
-      "sourceSha256": "ae4177174579e2fa002a8fbf7a998c00b3627a2389061480bdb85a08da9ded26",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 990,
-      "sha256": "ec979b2a80edb959edad0539f3f3f9ed90653654a0ec5bf5b86aaf5faf0d932f"
-    },
-    "henan-male/bomb-4": {
-      "text": "四张炸弹！",
-      "sourceSha256": "812ba11d961f5a37f5291f3476bbe320251e593b3ab100374653dcff167a715e",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 949,
-      "sha256": "0bbdb7541f85244aaa3ba344a6aec6b52042d91ab44b532629bf6d18477ac4fd"
-    },
-    "henan-male/bomb-5": {
-      "text": "五张炸弹！",
-      "sourceSha256": "b494b3a9976d165612273debdfdb29747463871d2871d8fac478c7690ff7a4f1",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 807,
-      "sha256": "892ab230a8d742dee1dd4ee01e641f371b3012777975bd0411c0f43af166df03"
-    },
-    "henan-male/bomb-6": {
-      "text": "六张炸弹！",
-      "sourceSha256": "244b2dd036d549513b356f6e0a98ea9920b214f7f99cf91399e93f69f2830905",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 888,
-      "sha256": "5fadf0c276fd99d51537ab8ec2443e59ea2c08e8b9abf4e34597b04e12cfcc2e"
-    },
-    "henan-male/bomb-7": {
-      "text": "七张炸弹！",
-      "sourceSha256": "52278e98f470b888117499d6544a31163038bbe8dc51f2c271f9a81db790c1da",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1108,
-      "sha256": "278dd93c05e56f7273c56015775285347443827fc390ed875217d79d0bf6549f"
-    },
-    "henan-male/bomb-8": {
-      "text": "八张炸弹！",
-      "sourceSha256": "413291eb578733a420c5a75aad93b41cb57a4b8a5af550b970d0481527ecf41a",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 940,
-      "sha256": "1df722951dc3c441d399b6b4d8ed2a3c75682ec52dd2358f9aa899043e6c2292"
-    },
-    "henan-male/bomb-9": {
-      "text": "九张炸弹！",
-      "sourceSha256": "b84f100ce8b034849bc878a8ebe256a8a9e59fdfbf974f0438ef4b53ff719d35",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1150,
-      "sha256": "033f99ec5d3e9473461412146cfe3070718fcffb3ddc4e6b112c60fdc21523da"
-    },
-    "henan-male/bomb-10": {
-      "text": "十张炸弹！",
-      "sourceSha256": "f0df7928869aa3c5d649afb366c92d64f204e465e59f7bcccd99404bbde9f6ab",
-      "voice": "VoxCPM2-original-23428",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 824,
-      "sha256": "4413d8818958a5d37e1bd856d3645f4ffb6e3dd1e1036f7514d0aa9ac4b8e6a0"
-    },
-    "dongbei-male/straight": {
-      "text": "顺子！",
-      "sourceSha256": "0f9d1078d607be44251fbb3dbb3aa46274feea76c222600eaa293f09ab62ee37",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 694,
-      "sha256": "4fa791157df86eb3448ea4fb72691de05dbc749e357ba58e7d2bafd8c6e932e4"
-    },
-    "dongbei-male/dpairs": {
-      "text": "三连对！",
-      "sourceSha256": "2aa9cc72c0cfdb92ed59a42152c1f31cf70833c1101947ac24c89a29316391a5",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 929,
-      "sha256": "96a9c86c000ae02f9032d31c7d53154239e100e6af430635fbaddb68803368c0"
-    },
-    "dongbei-male/steel": {
-      "text": "钢板！",
-      "sourceSha256": "2c70562c49675aef8702a80cf474f315ac58fddd84c02befa35f63557969e465",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 3109,
-      "sha256": "c51c0005b881d97808249f591072b385cacd0be08cfaad59f722c719220a9e27"
-    },
-    "dongbei-male/fullhouse": {
-      "text": "三带二！",
-      "sourceSha256": "950cdb39047504e7a76e75d97c9f427711f441ff23529d182dfca46a62ced88c",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 710,
-      "sha256": "bbf7e8e025e92dc257c37843c71d8fdf6ee424dfbd015aa124d8601d835502ba"
-    },
-    "dongbei-male/sflush": {
-      "text": "同花顺！",
-      "sourceSha256": "c8a264ce0567dc6509c054f3d3a4cafea1776d384e9276bff5af65a1fb3ec8f0",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 963,
-      "sha256": "f8a322c03cfea255c9358f7560fa84ad795fce12985b7f05a76cf33b9d648f82"
-    },
-    "dongbei-male/jokers": {
-      "text": "四大天王！",
-      "sourceSha256": "c27b814b5b9a3420593e1387e44526aae30d8d183a01c0238a75adf4bed5bafa",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 929,
-      "sha256": "b12fb4dcc0a176b4a9fc15ce97d2f8487f2ce3cb7bda46901bcd999030d70d19"
-    },
-    "dongbei-male/jiefeng": {
-      "text": "对家接风！",
-      "sourceSha256": "c21d36145ecfdf672979ccc88c41b2c58d4c37e971ef15bad9722ee1c4f45283",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1569,
-      "sha256": "993ab1c776c0a246e2cb4605d66196d48d38cc9056efdc1677c82dc36ed35851"
-    },
-    "dongbei-male/jiefeng-handoff": {
-      "text": "队友，交给你！",
-      "sourceSha256": "1a5b2abc8965a8497d1d72dec45a3b94532fd0576930ef5e40f3f3248844d36d",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1269,
-      "sha256": "743a99e97bf46f46d31be80ea1b25b47a66292780b18de4280bbe7130d98f55e"
-    },
-    "dongbei-male/jiefeng-reply": {
-      "text": "接风，看我的！",
-      "sourceSha256": "69cad45f285737040ef76b25d767cd3dfceca3f9f3e66a22e02cdcfb5be1fbc4",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1569,
-      "sha256": "d77c2be673936df1c848432f73f7a60ef3d4afd1697e27d8335c2840fa558735"
-    },
-    "dongbei-male/pass-0": {
-      "text": "不要！",
-      "sourceSha256": "0c32ccb2d4d241f241a610f32e06917dce90742fa451bb130b31184abd8e047d",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 529,
-      "sha256": "b69b42fa3fcd513640ac17394169c6c99397cb45356f82d33c28f01c722568e9"
-    },
-    "dongbei-male/pass-1": {
-      "text": "过！",
-      "sourceSha256": "418c4a1262153a0403c7d8b5e221fe387d151708a6682824c0e21aea8680ea3d",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 272,
-      "sha256": "38340d35e592ee38c3600c0bb23c9f5cc1b6231de285892deca27b10fd230ff1"
-    },
-    "dongbei-male/pass-2": {
-      "text": "这手先过！",
-      "sourceSha256": "dae9ffcab12d37c052e0f0a60b590962d8a30e598da3bb9f4f640f2a4cc5d48a",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 919,
-      "sha256": "3076d79150ca6c5f27def706e2b069a81493f8b35368fbaf9538f4a39b905236"
-    },
-    "dongbei-male/pass-3": {
-      "text": "你们先出！",
-      "sourceSha256": "b4898a55d871a9186df2e15acde873d794d1344e71d708297712dd959f7712c8",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1028,
-      "sha256": "130e3565cb2114d24fa3f96afd60d5386361cbfcd7c5be58db6051413d23865a"
-    },
-    "dongbei-male/pass-4": {
-      "text": "这轮先过！",
-      "sourceSha256": "ee436033f294f263edc1dc325e5ab998f98913024128a449de0cd1e60d0e7dd6",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 3229,
-      "sha256": "84b1170f305e764493d4c75faf699a8862ea75e60cb481882f4092555e1de7c2"
-    },
-    "dongbei-male/pass-5": {
-      "text": "先歇一手！",
-      "sourceSha256": "f33b6b1f2c0c135264d10c389eb97e6d2f2471c21b79cb866641961c16ec2977",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 2891,
-      "sha256": "a793621307491ddef66b4293c973dea3b6d81d7c9b6c1fba37659914f2e5f437"
-    },
-    "dongbei-male/pass-unable-0": {
-      "text": "要不起！",
-      "sourceSha256": "c4cf1d272cc6949fdb08ac7d2ef28c3cff2eb813990fefec31d21ab4f39e0658",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 3186,
-      "sha256": "77f26bc630fd97b1208c127f73148fdf870325167a8f7dc6d4f55531c544e21b"
-    },
-    "dongbei-male/pass-unable-1": {
-      "text": "这牌要不起！",
-      "sourceSha256": "b5991b7596b75b5aa69285bf6cde9719c9ea8a04acca3ce5993f469ae43e5c36",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1027,
-      "sha256": "0bfbdd40f2eb7bf679c7b5657776a492fa14ab0f710e1a2b2effb5777842a525"
-    },
-    "dongbei-male/beat-0": {
-      "text": "大你！",
-      "sourceSha256": "ba24fbbdb87844017841c1306b5de96b4310cac56a7ee5028ab54c6773f2724b",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 609,
-      "sha256": "840d95be111614c6e8165fa4484302aa356f83c730698c7a01db6e6e06fd8d1f"
-    },
-    "dongbei-male/beat-1": {
-      "text": "压上！",
-      "sourceSha256": "62def3d78a6cb085250991c730c7dc3aa7c231d5723826a087b60f68f0e43b15",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1433,
-      "sha256": "3c470998e45db6ca98c175548f97af197ae8d59572c9a320985f3e028715d64d"
-    },
-    "dongbei-male/beat-2": {
-      "text": "管上！",
-      "sourceSha256": "81368271f1b351ec6a7a299a6c0be00290e35c0339cf75713c573a969bef07bf",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1290,
-      "sha256": "5250a8821ab18113898ee59adbc5a691eb45dee7a29bb7196f0dddfedec7f523"
-    },
-    "dongbei-male/last1": {
-      "text": "我还剩一张！",
-      "sourceSha256": "8d6f9af9adf35a32ebc93b8b322c0b00bc83c5fef486f11c2e0841f57c0b57b3",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1629,
-      "sha256": "dedf7e4af246aee50816d2a9cf5641e1f3718ba4addc00f5c4158182df2672fc"
-    },
-    "dongbei-male/last2": {
-      "text": "我还剩两张！",
-      "sourceSha256": "17fd4bc9a799cf2b2d747e735d576acd60aa43d0566355e84f761511ad5ecde0",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 3469,
-      "sha256": "6544300f24f978cc8627931c1f54976df5471aceec66be925743c98951da6789"
-    },
-    "dongbei-male/preview": {
-      "parts": [
-        "pass-unable-0",
-        "beat-0",
-        "straight",
-        "jokers"
-      ],
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 5419,
-      "sha256": "4167172322b7a7198bf6c2ae60a89a9d422230c48eac741dbf66f4d967009387"
-    },
-    "dongbei-male/single-2": {
-      "text": "二！",
-      "sourceSha256": "a6622c680e6e87802e5016023d8b7aa5dd30027c4fb6b0d2a265e522631fb0b4",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 590,
-      "sha256": "9e35e8fe19d403e5c206deb7883df8531c4e9bb69017ceadf36a63667a193542"
-    },
-    "dongbei-male/pair-2": {
-      "text": "一对二！",
-      "sourceSha256": "3e991dfa71bbd0092f95cb0c7089024fcbe547d17d4723d1f3b4e67dbd491552",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1429,
-      "sha256": "7de8eda9a5bf3c14680ea6856e08762e18d176993b672966bcc48ba2367ecb9d"
-    },
-    "dongbei-male/triple-2": {
-      "text": "三个二！",
-      "sourceSha256": "01d48c34baff76acf0e3b7d30dfc3a64decca9adb8178aee40bbbadeac6ced1b",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1150,
-      "sha256": "bc207c26239fc2029145d0e51130b488d99e255d53f76f8ee434f67dfcfcb5c2"
-    },
-    "dongbei-male/single-3": {
-      "text": "三！",
-      "sourceSha256": "64e2eda7a02b396283c157fa3eade0458a633b51db8309b343ca85b4545ebb02",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 529,
-      "sha256": "c074e79a7f6e420f213cc651e39e5cd46abefe874675071403bd308c15b9bbb5"
-    },
-    "dongbei-male/pair-3": {
-      "text": "一对三！",
-      "sourceSha256": "fe4e816da1408d7e50e2fe8ce312d674fc91707dfd1914590afacccff3cbe37f",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 725,
-      "sha256": "2c384d61e163155b4356dd255a8e6bb40f926b900f92fef748265e3ba598b944"
-    },
-    "dongbei-male/triple-3": {
-      "text": "三个三！",
-      "sourceSha256": "663b41d3698ff8e6b10a5806d73935accfafc2c178f00e4eaae2a9d8caac1fa9",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 628,
-      "sha256": "a31593728165ffc07eac0f398d03d5038bba68c65994f6b09184c1b8e4f047e7"
-    },
-    "dongbei-male/single-4": {
-      "text": "四！",
-      "sourceSha256": "276de53e5a05369e67e1a6077d8062529eaad67d79212117ed68616cb3a0be93",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 469,
-      "sha256": "21137b3c15cf5fa31821837be4d9d2f724dd0358af8ae027416ad47a7b526342"
-    },
-    "dongbei-male/pair-4": {
-      "text": "一对四！",
-      "sourceSha256": "2cae70046482bd093f8e540bff16e84d392a30054b623d19f27cc08d344a277b",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1679,
-      "sha256": "6b85d6c892776db2f94a7bc760d3e68dbb95dcf333f0771c4ac5235c4344b8ac"
-    },
-    "dongbei-male/triple-4": {
-      "text": "三个四！",
-      "sourceSha256": "d303ee03ccf4c22f580d630a480b5c4fff8aee132d121f2f35a1506f60bb579c",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1529,
-      "sha256": "fe8db1a337be90e3709a9160233de499006132093b08dd18e29c2b3cf7949373"
-    },
-    "dongbei-male/single-5": {
-      "text": "五！",
-      "sourceSha256": "e39fe424dab555f8bbb4fa59514e1bf60d05daab07d494992f47abdde7fee33c",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 621,
-      "sha256": "ebe3c5d391eb689e4fa9dd7724562d7dab67606e72078b6b619fc157c8092a24"
-    },
-    "dongbei-male/pair-5": {
-      "text": "一对五！",
-      "sourceSha256": "d2c4152b94b411a6ee867acd6bbc458172fccb4223eaa4dcc260a4ac32fef7a9",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 858,
-      "sha256": "bdb7f6d4377135a1960fda18ac07480c1c652c3cda397bbcd02fabf0251f1662"
-    },
-    "dongbei-male/triple-5": {
-      "text": "三个五！",
-      "sourceSha256": "3628d574226e70ca73fd5d8e3a2ad0b9375426c847861bf2b6e21c466a53dfd6",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 830,
-      "sha256": "c3a97edf1471ddc2f618303f228b912da8be13bd9a075850fdfa35916cfd3c48"
-    },
-    "dongbei-male/single-6": {
-      "text": "六！",
-      "sourceSha256": "06c781b80e578aa0e549860ee2f6917a6b29f9a71d42d624e0504048fbbb36a5",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 527,
-      "sha256": "e2ca7e2f90f6d087fc20024494b2762ba2b228f41391e4ac8ddc93db8dc9076c"
-    },
-    "dongbei-male/pair-6": {
-      "text": "一对六！",
-      "sourceSha256": "4fe9535313b97dbe8225939c48f3e30074025ae6db120b91006853845134909d",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 802,
-      "sha256": "1480603b0fc317cdaebe0c1d8ab895ee1d73c4c49da26e89256e5c3a7d547f7a"
-    },
-    "dongbei-male/triple-6": {
-      "text": "三个六！",
-      "sourceSha256": "08f8de494d25279a4ae7154021a15a59ee6d599816ac0942a9c2083e3c39c80a",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 788,
-      "sha256": "7701a29fb28d70953630c0d7dc9cdb73db99f6f00f8221551219e72a77782185"
-    },
-    "dongbei-male/single-7": {
-      "text": "七！",
-      "sourceSha256": "5f2df3990e11d0bbd54e05a69ed6f519091dc3997498ac6bdfdb1b62ba2cd2ea",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 628,
-      "sha256": "4ef7108ca0e038223717f5009fc298ba1455c48ccbe4e923dd6cacf7a4a5f0ac"
-    },
-    "dongbei-male/pair-7": {
-      "text": "一对七！",
-      "sourceSha256": "f6f9e9a04e6a078b763ce31d603a01918fd19cbf3c4cca7a82ec2b13dfbf19d4",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1758,
-      "sha256": "8ab63ba30bbbd52327fff34ff609ae9a469bc0b7529f9aaef3e755c35681eaba"
-    },
-    "dongbei-male/triple-7": {
-      "text": "三个七！",
-      "sourceSha256": "2b045d60bf27eeb4115349fe54143e5dc5367482eec4538092a7e37db90c8136",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 800,
-      "sha256": "9b5192feb744210dcfbb8182d0dbbdb4796de7073b6d9bd144e4af180f7e910b"
-    },
-    "dongbei-male/single-8": {
-      "text": "八！",
-      "sourceSha256": "f3114c1d910d84f923e33d76c0f6c290e2a8934d708371ae3d7e30b15aac05bd",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 389,
-      "sha256": "8b8454f6507991ed9e1f44bcf06255e01cf00c01cd2cc315c028a65f03074364"
-    },
-    "dongbei-male/pair-8": {
-      "text": "一对八！",
-      "sourceSha256": "c629e92753d330e15d0bf239d211be88a2fb0f98bac17b4e45c3932070545b48",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 889,
-      "sha256": "278e7ef4d5a023975cb6b5bfa30bba5ba0f8ee84e37c043888921b5fd04b87b6"
-    },
-    "dongbei-male/triple-8": {
-      "text": "三个八！",
-      "sourceSha256": "252588cb883d68446b5d1f88b3a5b55799c56b55a077ff0a4e2516ba9b521a83",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 810,
-      "sha256": "fca14b0f85103a1fe7a0c68ab1c593545f304f76f19a47186e49145d04dd099e"
-    },
-    "dongbei-male/single-9": {
-      "text": "九！",
-      "sourceSha256": "cc15a8c17875ef2aa1d72cff43a0055ea953a418c5f1fe3f408e96d47fba950a",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 557,
-      "sha256": "ffb47de7634654859694702b9353029cba2be5356d59f12ce9ae2008b24d4d80"
-    },
-    "dongbei-male/pair-9": {
-      "text": "一对九！",
-      "sourceSha256": "de0207fb6c6e7741cae2f916b183975efcbb4fbc5f9824a186423893a759d294",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1064,
-      "sha256": "5bc1a494c085eecc08bb12f125ab44092d80c5c6628619103f178333e1b9ae63"
-    },
-    "dongbei-male/triple-9": {
-      "text": "三个九！",
-      "sourceSha256": "2a0b69badb541a82649756ce2888fadd2932e684c5cdfa3a91368a16115ecbda",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 797,
-      "sha256": "c9b944ec10caca2b3ade61a15cd6914c681ca7eeea7db374223f9a04e1b9e5d4"
-    },
-    "dongbei-male/single-10": {
-      "text": "十！",
-      "sourceSha256": "0ecacb49cf2b007f355e97a254de398b099f705b827a2db185b8ee49448ecc00",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 845,
-      "sha256": "3b132380638437e02f81ccc7f4a7c99cb54bf58d06f9db8ec22cc6290b1445cd"
-    },
-    "dongbei-male/pair-10": {
-      "text": "一对十！",
-      "sourceSha256": "1924434f11267a73c5e9b5558125c4b61fb3b5383399e7ddbbdaf77c6bb82c13",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 942,
-      "sha256": "be135da58092b4f24b6ab18e7d139344083f61e52ccf2bf4987f455c8d31cc64"
-    },
-    "dongbei-male/triple-10": {
-      "text": "三个十！",
-      "sourceSha256": "c12a8949cd0f98afd30027cf029be71f5a1b09d470404d409000244390b949a0",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 804,
-      "sha256": "23e340356f763793636203ec7c11a0d3731bc72f0f7eac74309a078147116725"
-    },
-    "dongbei-male/single-11": {
-      "text": "勾！",
-      "sourceSha256": "47efe48091f97136564921722d40e6712a2c0715b157a029cabec881a9c6207e",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 350,
-      "sha256": "44a7ed6349933ab5e90e1ba1f00222d109eb97c8d979130742000cb951e685f5"
-    },
-    "dongbei-male/pair-11": {
-      "text": "一对勾！",
-      "sourceSha256": "613cbdb68a54dd1deed2034105f935388a8c9eee8cca6e78015c6f9984058208",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 618,
-      "sha256": "423c482fe933489a50cb109e47d50effe8422202b01c9029e3946dd39a8a2880"
-    },
-    "dongbei-male/triple-11": {
-      "text": "三个勾！",
-      "sourceSha256": "e97da64b74fd2d858ce56a648778199fc4b555a1bdd7e2347ad6224ba19f2760",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 3386,
-      "sha256": "dceda1e600c9eccdc3b8d2b15c3264a8f2f80615818faec5866b49bbdbbff793"
-    },
-    "dongbei-male/single-12": {
-      "text": "圈！",
-      "sourceSha256": "c24642b33aaa7741e5cdeb39c8436337939b7f30433405197759737afd1a8af5",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 750,
-      "sha256": "58dee3ca5740814897ea8a0d7cc2078cf6c52236b9eb9f4dd81c38a506a2810b"
-    },
-    "dongbei-male/pair-12": {
-      "text": "一对圈！",
-      "sourceSha256": "9b215ed15ea245288a4a59e40abc3b07b6f985d7b7f6cbc1045ff5504c971a09",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 790,
-      "sha256": "3e63488926edda1f927c35bdf484f21910bf1f6a0f7bc2ffdec162b00a9d313c"
-    },
-    "dongbei-male/triple-12": {
-      "text": "三个圈！",
-      "sourceSha256": "ba6c7bfe4cd6966fb0496b27b6b838672d4929f0cfe264b159ce01ee22c59167",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 848,
-      "sha256": "d3dddd657d45419561d7a80a24e255286ec745181e186b2d7c4f33335e2a2bdc"
-    },
-    "dongbei-male/single-13": {
-      "text": "凯！",
-      "sourceSha256": "79e25ad135974ad9f51f3f2042ce350326ad77e31083a1ade8f9693112a69854",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 388,
-      "sha256": "fbc18ea45160437b65f19d1f627056a51e47bb735cb6e7242b242d4792201e4f"
-    },
-    "dongbei-male/pair-13": {
-      "text": "一对凯！",
-      "sourceSha256": "3081f31b2072d78ac52c9f20d2a67db1fcd69df167ce7377b419fdb7086fd36e",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 990,
-      "sha256": "b077fb72bcfee699f0d0d3e9b4b14abe293ef8fa52dd2f167a2df2dc452eb0a8"
-    },
-    "dongbei-male/triple-13": {
-      "text": "三个凯！",
-      "sourceSha256": "0dbbbbd0c8957f03361cc86caeecad9e2da33dbc5af940218eb4b0f39b4ad1af",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 829,
-      "sha256": "06ca1971a2ab68463ac359ccbfdd3782da34ed5b7a75683f342381e3d61abe4c"
-    },
-    "dongbei-male/single-14": {
-      "text": "尖！",
-      "sourceSha256": "72a8ef27caaa200f56bd3587bc2bb86249af15d8df78a5b507f48f49a119e73d",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 408,
-      "sha256": "47c34d917acce3f36789fc380cd1d53259db0bf7ec2984470722462ce5df507a"
-    },
-    "dongbei-male/pair-14": {
-      "text": "一对尖！",
-      "sourceSha256": "3dfee1b4050fdddb03410cb887bd4f4bdf974f7c080b605913d8cd3a58ac26aa",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1068,
-      "sha256": "cb853fa5ae1152923260a6b42eac9aa6e9bf8601ebfad67a7ebfa874c1daf669"
-    },
-    "dongbei-male/triple-14": {
-      "text": "三个尖！",
-      "sourceSha256": "f3ad32f6b35d6c6ba1df067d47a7b829b4d39b605cd29b32d2a83b6253fbaeae",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 702,
-      "sha256": "6081b00b7e28b29f79fe59ddc654fc63effc72e7670f73c3756256f7f12f7202"
-    },
-    "dongbei-male/single-16": {
-      "text": "小王！",
-      "sourceSha256": "b44a86dfa85d02103d700f9d3c870a5d4d93a57dfed5f2eedb2efb16c4b10dd5",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1150,
-      "sha256": "431179917e7abf5e696e887ba9f4030c0371c5fe51000107ebc1421bfbf27492"
-    },
-    "dongbei-male/pair-16": {
-      "text": "一对小王！",
-      "sourceSha256": "5d0ce61ff376ce05ca9c61eebca4126ea55dec8bdd13abbf795be383407e30fa",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1089,
-      "sha256": "bcb332cb545b2e1fcc518502260bad71bfcb1bc7ee76448363083a1bd1c17a08"
-    },
-    "dongbei-male/single-17": {
-      "text": "大王！",
-      "sourceSha256": "828a023eb7ad7d358b790f892dc5d91420c51ee4e00c30982c7f71f79b434db0",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 830,
-      "sha256": "bd4c378eb0f5da12d3f008b585def0a0a150543e3e364b91fb98ed2cca7e2d86"
-    },
-    "dongbei-male/pair-17": {
-      "text": "一对大王！",
-      "sourceSha256": "2561c4040533307add5f30ce5a4c5a8a320b7fec395d23d9b3ad45488ba6bb2d",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 941,
-      "sha256": "9433c6056f0e69aec4a2b7650e802f40ca02f9562324c5db2fd73f9c80143829"
-    },
-    "dongbei-male/bomb-4": {
-      "text": "四张炸弹！",
-      "sourceSha256": "4f3d666b088a43a9433597260a4a474ffb5bfb5cc562f7bdb8c59e20f0983c28",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1150,
-      "sha256": "86b042e185f29e3559f4419456b9ce63d5c78cf15d8f0f41d85fac6d31499416"
-    },
-    "dongbei-male/bomb-5": {
-      "text": "五张炸弹！",
-      "sourceSha256": "8c6747561f21e4c7a7c61518f1eaeb989f04c2cd01543e201577f072448deffd",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 814,
-      "sha256": "dfc01c9fd026026d41933db6de17541559c1e6c84bdc0986b08ef7f0eb041d35"
-    },
-    "dongbei-male/bomb-6": {
-      "text": "六张炸弹！",
-      "sourceSha256": "3d4936f9195d1f7b53cc39c936ba9a5e6fd274abe9d421628355e6f996e19022",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1470,
-      "sha256": "b744e534809cffed19309aa4bcd94052d7895e0d5cba881d41d825ea9f359842"
-    },
-    "dongbei-male/bomb-7": {
-      "text": "七张炸弹！",
-      "sourceSha256": "9248c676aeff13fa0204eb6c4c781c2112c3bd83d49e5fe1c083cae49c2fba60",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 1788,
-      "sha256": "e1e16564c34da9b13e18d9b2ea86fb8563d98b63a193ed0d0a9b70b9d858995f"
-    },
-    "dongbei-male/bomb-8": {
-      "text": "八张炸弹！",
-      "sourceSha256": "7e801c66797a4ea513333a1697d66390d3621f73fe2d31b2a09d6f4893ca787a",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 2890,
-      "sha256": "0445a92ea2d3a0762b1dfac3c6dc62b75726998b86e087c981e4300e1ad18c9c"
-    },
-    "dongbei-male/bomb-9": {
-      "text": "九张炸弹！",
-      "sourceSha256": "ba72ed500e62b11c16a8d42b1b33d8d1c799d77e2655497f1ea327fc2e70c1ea",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 969,
-      "sha256": "b5f3270a8f209d25267cd21ebd528a4d237316ebdbcbac3c71ec489e915c0838"
-    },
-    "dongbei-male/bomb-10": {
-      "text": "十张炸弹！",
-      "sourceSha256": "ce4efc428ef7de07af3a04ee77459b9534ffcb77a5542b7a18718cb404540dcc",
-      "voice": "VoxCPM2-original-23535",
-      "rate": 1,
-      "pitchHz": 0,
-      "durationMs": 931,
-      "sha256": "63979065978716aa8abb69ffbae1fdcbeefdf3fcff6808cade5483bb2c3d0178"
     },
     "shanghai-male/straight": {
       "text": "顺子！",
@@ -6570,6 +4034,955 @@
       "pitchHz": 0,
       "durationMs": 1046,
       "sha256": "a773514945f98d099fc9b7df7717fbdbfc55a0d3df823433ea9d3abf9dcc35f9"
+    },
+    "henan-female/straight": {
+      "text": "顺子。",
+      "durationMs": 429,
+      "sha256": "12b381ed581aa3d0bf313ebdba4b7c8a78c7a63788b61d665babfb622fd1e7f2",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        0,
+        0.8569685
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/dpairs": {
+      "text": "三连对。",
+      "durationMs": 645,
+      "sha256": "0ef8491e12d835d969cc1f28a1a4cfd71c96adc0d16cf5623e019c412436be1d",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        0.8569685,
+        1.9800315
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/steel": {
+      "text": "钢板。",
+      "durationMs": 436,
+      "sha256": "4beea2a9c6d895f53ec959e411396f1c1406c98f1cf697917ad4526144916eb0",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        1.9800315,
+        2.8531874999999998
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/fullhouse": {
+      "text": "三带二。",
+      "durationMs": 622,
+      "sha256": "bfa6dcaad67236a3716ea677c6148316faebed36b90b80a4d7dcfbfe70d31d76",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        2.8531874999999998,
+        3.955063
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/sflush": {
+      "text": "同花顺。",
+      "durationMs": 639,
+      "sha256": "a407b8db7d4e8df73b0a26ee17177c372f00c495d8086219448baef8ca5c42ef",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        3.955063,
+        5.0172185
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/jokers": {
+      "text": "四大天王。",
+      "durationMs": 801,
+      "sha256": "9e6fd01620f2ae126c9571ad7e570ee8403be8a5d3a4e1257ca53a37dc49f8e2",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        5.0172185,
+        6.2448440000000005
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/jiefeng": {
+      "text": "对家接风。",
+      "durationMs": 759,
+      "sha256": "438aca800b173d1161c5f80269d03151acd5e927198eed9254b7214931272dee",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        6.2448440000000005,
+        7.427656499999999
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/jiefeng-handoff": {
+      "text": "队友，交给你。",
+      "durationMs": 1099,
+      "sha256": "5c71a08e5386b932210713466dadeb940d9e798f9ccdb0458c29ab9c0c060ba7",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        7.427656499999999,
+        8.959749500000001
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/jiefeng-reply": {
+      "text": "接风，看我的。",
+      "durationMs": 1260,
+      "sha256": "74331cfea1db64cf4435257bde5a0367ebbff52c1949d324adeae264ae7fa834",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        8.959749500000001,
+        10.6494995
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pass-0": {
+      "text": "不要。",
+      "durationMs": 352,
+      "sha256": "2d8bfa93a3a17ecf9b51dbaf5c0fd0507b87490beb6b884a76dfd4940cf93c1b",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        10.6494995,
+        11.4381875
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pass-1": {
+      "text": "过。",
+      "durationMs": 243,
+      "sha256": "0099f40c1cd54cc7255731204790ea7556ef2a0014c2bcac7c2d69f0701363af",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        11.4381875,
+        12.1067815
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pass-2": {
+      "text": "这手先过。",
+      "durationMs": 806,
+      "sha256": "5cd15faa6db43a092b1469c8fca29124a90f8b4403f46822b03b6d40d8d98f70",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        12.1067815,
+        13.3449685
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pass-3": {
+      "text": "你们先出。",
+      "durationMs": 706,
+      "sha256": "3427736dfaae4586c492a36329a90ba708210adfcadf96e97613248259da23c3",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        13.3449685,
+        14.4754685
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pass-4": {
+      "text": "这轮先过。",
+      "durationMs": 776,
+      "sha256": "bb84b2784365bd56588093fbc51b95f2b67c287d6b894e22bec72be0ccca9aef",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        14.4754685,
+        15.679281
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pass-5": {
+      "text": "先歇一手。",
+      "durationMs": 833,
+      "sha256": "e1aa87fa726d9b75433dea658871cdf925f538a746abbb2db5e23d69d3299b1f",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        15.679281,
+        16.94025
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pass-unable-0": {
+      "text": "要不起。",
+      "durationMs": 566,
+      "sha256": "f32ea3387d05ab7bdc4fa93207cead6da721c73f222bda1282420ccbb63703e7",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        16.94025,
+        17.9444685
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pass-unable-1": {
+      "text": "这牌要不起。",
+      "durationMs": 852,
+      "sha256": "ac419ffc8fb1b9d4aca13dba2aac3d2aa6a9cdacac988cc8a7cdcd2ccef0a344",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        17.9444685,
+        19.2386875
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/beat-0": {
+      "text": "大你。",
+      "durationMs": 391,
+      "sha256": "43d6c43b64292d84c3f3daa137d80c870fe89bf96dcd0bcdb63d7dc190145fc8",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        19.2386875,
+        20.0550315
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/beat-1": {
+      "text": "压上。",
+      "durationMs": 400,
+      "sha256": "a58ee91cc613d09741f9188775d07d9b557ddd416463d1f47c52035c2c02a97f",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        20.0550315,
+        20.8744065
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/beat-2": {
+      "text": "管上。",
+      "durationMs": 432,
+      "sha256": "c015d5421835bd0c32aa2d665daf45cd5aec3abfa5cb7d8c5e5ee768d3c392af",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        20.8744065,
+        21.736
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/last1": {
+      "text": "我还剩一张。",
+      "durationMs": 842,
+      "sha256": "8825243fb1f452cadf7c9593da638e8d4c119918e2fc1979dc43d27091303943",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        21.736,
+        23.024813
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/last2": {
+      "text": "我还剩两张。",
+      "durationMs": 895,
+      "sha256": "6adb9be14c5951e23041a8f45c45b4f92bf941b55e48c026ee324842ebe2ce2b",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        23.024813,
+        24.386530999999998
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/preview": {
+      "parts": [
+        "pass-unable-0",
+        "beat-0",
+        "straight",
+        "jokers"
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0,
+      "durationMs": 2187,
+      "sha256": "d59d1a57aaa1f1dc3d8a6c0b2a1d9c40883bf08eb79c96aeab03f56aca091b66"
+    },
+    "henan-female/single-2": {
+      "text": "二。",
+      "durationMs": 224,
+      "sha256": "1fa82abac8165b191b31a79749ee3e5c17aadb1581eec814d23c235cf4ec8bd9",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        24.386530999999998,
+        25.069906500000002
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pair-2": {
+      "text": "一对二。",
+      "durationMs": 504,
+      "sha256": "ebd7c1ea130a85e38a7629ec591b5b821c133845dbaf59d96e42c534f5b171ba",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        25.069906500000002,
+        26.0142185
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/triple-2": {
+      "text": "三个二。",
+      "durationMs": 527,
+      "sha256": "a715e4a816cacf04cc3fadfa8df277ee14a9fc918553151c71e1de699beab628",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        26.0142185,
+        27.0232815
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/single-3": {
+      "text": "三。",
+      "durationMs": 374,
+      "sha256": "0d82cb496d8f2ca33c608c557ddf60cb98893bfbdec83443ae24c00320368cc1",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        27.0232815,
+        27.8371255
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pair-3": {
+      "text": "一对三。",
+      "durationMs": 566,
+      "sha256": "9bbdf724d58a7a332051716bf194a6fe9648a1f7764c3b0ed2fc3e0e4957b2a4",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        27.8371255,
+        28.844438
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/triple-3": {
+      "text": "三个三。",
+      "durationMs": 594,
+      "sha256": "3be98aa48594daf4439a267fb1518267b5ed00f1b94cfbc3984754028c834720",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        28.844438,
+        29.9120935
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/single-4": {
+      "text": "四。",
+      "durationMs": 257,
+      "sha256": "3b75f7ec767be9d47fc59dba17cfb45b03a03293cac75b375ab764ae4f3ccead",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        29.9120935,
+        30.606875000000002
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pair-4": {
+      "text": "一对四。",
+      "durationMs": 594,
+      "sha256": "b366212cd51c430920792642dc7a3efbcd8782acc63771525ba494a1ec636c7e",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        30.606875000000002,
+        31.6216255
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/triple-4": {
+      "text": "三个四。",
+      "durationMs": 614,
+      "sha256": "7c852117ff7fd424d0aa6067c0bfff6d618cfc2fef64c1315dad7c9d1605c9bf",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        31.6216255,
+        32.688281
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/single-5": {
+      "text": "五。",
+      "durationMs": 237,
+      "sha256": "a675fb272d0d0aabd88cefff5943773a3e69d3722b9a452be173088526906d14",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        32.688281,
+        33.362874500000004
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pair-5": {
+      "text": "一对五。",
+      "durationMs": 584,
+      "sha256": "29a452451e6bac8c9ae0469e3a6a61d26989685b92ce316798c08eb0d23236ff",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        33.362874500000004,
+        34.374125
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/triple-5": {
+      "text": "三个五。",
+      "durationMs": 557,
+      "sha256": "9a1b0a1d593815ddd7359abca9c2fe963cc1c0fd54fed4db2df3ad02dafb23a2",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        34.374125,
+        35.435656
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/single-6": {
+      "text": "六。",
+      "durationMs": 255,
+      "sha256": "b7cbc1ed4e6fe3301a8a0356f7d64deed8e19563bd340e7cf8a5feb8ac31bb18",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        35.435656,
+        36.142406
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pair-6": {
+      "text": "一对六。",
+      "durationMs": 570,
+      "sha256": "42fb9daa73d8bd744956de22d371799d13f201d1eeb183c6a89ac4b0bd232be1",
+      "masterSha256": "908a305e5824eda2f58e2db0781be453d4e9de84069e71c47970ad4149fb02e6",
+      "rangeSeconds": [
+        36.142406,
+        37.332
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/triple-6": {
+      "text": "三个六。",
+      "durationMs": 551,
+      "sha256": "cab0f913b82e609772910b1ed4f37814a981da2cfbbeae9b89ccd9c95fffb81d",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        0,
+        1.045969
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/single-7": {
+      "text": "七。",
+      "durationMs": 282,
+      "sha256": "713d629912089469caf84e3a7856190ea605fb725879604800a7804c4248f7e2",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        1.045969,
+        1.75775
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pair-7": {
+      "text": "一对七。",
+      "durationMs": 588,
+      "sha256": "083e364f8d678ad11c562412b67dbde9b17ce48c5f7efa40ce08e140dfce8c59",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        1.75775,
+        2.776438
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/triple-7": {
+      "text": "三个七。",
+      "durationMs": 617,
+      "sha256": "677683ea3203e3362000e12261887c4e86b931c16056cc291de79112bf12c05d",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        2.776438,
+        3.876125
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/single-8": {
+      "text": "八。",
+      "durationMs": 203,
+      "sha256": "e253e94367654c7ec4f85bc0dca54cffe57fd04c58dea51154ada449b8c0b572",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        3.876125,
+        4.4976875
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pair-8": {
+      "text": "一对八。",
+      "durationMs": 521,
+      "sha256": "4b19846c7afea2296fea221f7f80f6ab749f4a78e2108f62d93350a646139f1a",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        4.4976875,
+        5.4472815
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/triple-8": {
+      "text": "三个八。",
+      "durationMs": 519,
+      "sha256": "ab18814a9374c93bf6dd4101ea0733fccd7b0d5e32adbfd9aab31b0324a40dd6",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        5.4472815,
+        6.4423435
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/single-9": {
+      "text": "九。",
+      "durationMs": 237,
+      "sha256": "98974bdc8cbd8315876cc364f75fccd1f48bfca67bd599080b2569a7b3f0efb7",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        6.4423435,
+        7.1059375
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pair-9": {
+      "text": "一对九。",
+      "durationMs": 532,
+      "sha256": "7b06914008e527f770889691859d14278d5bd118a2c333317676481acfb9d7fc",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        7.1059375,
+        8.0550935
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/triple-9": {
+      "text": "三个九。",
+      "durationMs": 562,
+      "sha256": "010815d0b90df417e05532bfa97a03e0eba3c22bf462f2432244027b725860d8",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        8.0550935,
+        9.0954995
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/single-10": {
+      "text": "十。",
+      "durationMs": 303,
+      "sha256": "16637588575b01b5275886742380f8b545fc71ca40a33bc58453044d81339f45",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        9.0954995,
+        9.82125
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pair-10": {
+      "text": "一对十。",
+      "durationMs": 637,
+      "sha256": "277d32570df8b9ea950686a25919184d9294d91370eb51d05c7196eca304ef6f",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        9.82125,
+        10.8725935
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/triple-10": {
+      "text": "三个十。",
+      "durationMs": 658,
+      "sha256": "a666c834427070f28fe15629f2e3e5ef1e617b48036ba3190315f70931ee7719",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        10.8725935,
+        11.960594
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/single-11": {
+      "text": "勾。",
+      "durationMs": 284,
+      "sha256": "e64cf8c82f99e9c2de3b4fbf8ca9c72e81398dcc4f3c71b76ce67312060b0024",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        11.960594,
+        12.661312500000001
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pair-11": {
+      "text": "一对勾。",
+      "durationMs": 561,
+      "sha256": "7f75ed564c9b165b64e5346baf90f62f53a165ca9d26efffca8b7932898800bf",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        12.661312500000001,
+        13.6525935
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/triple-11": {
+      "text": "三个勾。",
+      "durationMs": 604,
+      "sha256": "2befd8996180128d6d30afede4868834f59fb301d2f78029e1e7c32bc478b170",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        13.6525935,
+        14.7309065
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/single-12": {
+      "text": "圈。",
+      "durationMs": 296,
+      "sha256": "a8721b1345c1bd154869ee859575f75cd8a4e7d3ffa1ff863838ddb6d702d96a",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        14.7309065,
+        15.450844
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pair-12": {
+      "text": "一对圈。",
+      "durationMs": 556,
+      "sha256": "c6a4df12246356a0b54d49e719d30a3739ee313da9b1a31081f3f9846f0ccf93",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        15.450844,
+        16.4495625
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/triple-12": {
+      "text": "三个圈。",
+      "durationMs": 590,
+      "sha256": "8224d9829bd7c24742ade3704b8a732227e017ad841fe97383be0e065c0c0b59",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        16.4495625,
+        17.527562500000002
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/single-13": {
+      "text": "凯。",
+      "durationMs": 304,
+      "sha256": "10d5f3d9f4e8f8e3eed58f121e8a0af611e5cc7e351d9879a145e24029f46812",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        17.527562500000002,
+        18.278000499999997
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pair-13": {
+      "text": "一对凯。",
+      "durationMs": 577,
+      "sha256": "e5ffc28ede739f3f88dc45fd4efda45f7bfb4031677f98d482c52a43cd47019d",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        18.278000499999997,
+        19.3113125
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/triple-13": {
+      "text": "三个凯。",
+      "durationMs": 642,
+      "sha256": "6a72c45c4fcb5730c514806d41c7d718df232e7b9584d10d0ca91f334c751581",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        19.3113125,
+        20.4030315
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/single-14": {
+      "text": "尖。",
+      "durationMs": 261,
+      "sha256": "eac26839644bd6a4e00982118a0b9a3b662397a84d1dbc160d17bd8360af1cf4",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        20.4030315,
+        21.09075
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pair-14": {
+      "text": "一对尖。",
+      "durationMs": 554,
+      "sha256": "ed3ed2282a8ec4080fbb927d10f223a537e9260b3774991260bcaaac29c11490",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        21.09075,
+        22.078843499999998
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/triple-14": {
+      "text": "三个尖。",
+      "durationMs": 580,
+      "sha256": "771822c5b9ae6963c97e7b422e3690d5b6d6c5b855279cd0df1e65d84040e186",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        22.078843499999998,
+        23.1348125
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/single-16": {
+      "text": "小王。",
+      "durationMs": 523,
+      "sha256": "a2bebc1861749ff75400e756ca4c4fff1919ff0d2dfd4912477ae220d53c2708",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        23.1348125,
+        24.0806245
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pair-16": {
+      "text": "一对小王。",
+      "durationMs": 783,
+      "sha256": "a71c943ddf1dc79de79a005c86f24461df0c99c85b4bf4d2c1053f46b531d0f4",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        24.0806245,
+        25.262999999999998
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/single-17": {
+      "text": "大王。",
+      "durationMs": 453,
+      "sha256": "c405005031d5f35dceb3ddc94c47eb45b768741ea667da77f351ef86b613660d",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        25.262999999999998,
+        26.119688
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/pair-17": {
+      "text": "一对大王。",
+      "durationMs": 795,
+      "sha256": "39d51dfd64b10acafab766676833255bdb777e80a6152c61e23a9eeac5aa1742",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        26.119688,
+        27.316812
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/bomb-4": {
+      "text": "四张炸弹。",
+      "durationMs": 807,
+      "sha256": "49df583a482f6ef180089e95479656993d3c265ccdc878508c960a839d145d38",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        27.316812,
+        28.5531565
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/bomb-5": {
+      "text": "五张炸弹。",
+      "durationMs": 774,
+      "sha256": "99d41b4a03945b007fed8e76dc8b81d16344209c263a83a52391d19cc1939f9b",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        28.5531565,
+        29.774
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/bomb-6": {
+      "text": "六张炸弹。",
+      "durationMs": 788,
+      "sha256": "19d3e059ef0b05665eae9cd0206236c96015a01414db8d31866a61b2897f8128",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        29.774,
+        31.002625000000002
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/bomb-7": {
+      "text": "七张炸弹。",
+      "durationMs": 876,
+      "sha256": "88389efab136dcf442765a7d6f463f996bb5fa12061fb1ff4e1606e27c64c01c",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        31.002625000000002,
+        32.3071875
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/bomb-8": {
+      "text": "八张炸弹。",
+      "durationMs": 816,
+      "sha256": "52c69bdce5239c71b58757c349632f5e4fcee5e3bacfa9e1c02708dd90334323",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        32.3071875,
+        33.545030999999994
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/bomb-9": {
+      "text": "九张炸弹。",
+      "durationMs": 811,
+      "sha256": "5d121daba693dfcc7b5a8ed6d5ad80025cb98a4fb3602f7ed9377d1dfdfd0911",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        33.545030999999994,
+        34.777844
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
+    },
+    "henan-female/bomb-10": {
+      "text": "十张炸弹。",
+      "durationMs": 857,
+      "sha256": "37b0c97fbf0ca1ffc4bc36eeed926b9473d134dceae1925496c6ff6a44032d3f",
+      "masterSha256": "18ad518248c5f5c7011156cec14e0e52dcd5b1cb22ea0b6613d941fc73b6ff99",
+      "rangeSeconds": [
+        34.777844,
+        36.216
+      ],
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "rate": 1,
+      "pitchHz": 0
     }
   },
   "rejectedPacks": {
@@ -6604,6 +5017,34 @@
         "reviewedOn": "2026-10-26",
         "clipSetSha256": "309592dd9f0442a0af0332eed2ce9aa7657d0c65d389f34e0b2ac8c85c3ddd35",
         "reason": "声调、腔调均不对，现有参考合成未还原阜宁话"
+      }
+    ],
+    "henan-female": [
+      {
+        "reviewedOn": "2026-10-27",
+        "clipSetSha256": "6271153c880cdb0d7997f53ff569f0f431f70f03571e489bbed23e95b4e6ff18",
+        "reason": "2026-10-27：用户确认河南话、东北话男女声均不太对；撤下此版本，换来源先做报牌小样。"
+      }
+    ],
+    "henan-male": [
+      {
+        "reviewedOn": "2026-10-27",
+        "clipSetSha256": "082d929cbe47b993084af9970a9645268fc3139033cb646a2f50f0cabed65086",
+        "reason": "2026-10-27：用户确认河南话、东北话男女声均不太对；撤下此版本，换来源先做报牌小样。"
+      }
+    ],
+    "dongbei-female": [
+      {
+        "reviewedOn": "2026-10-27",
+        "clipSetSha256": "6ce0344ab26b265d7ceec5f3d59e4e54c09b6dd788a1a39c6defa806b1e00982",
+        "reason": "2026-10-27：用户确认河南话、东北话男女声均不太对；撤下此版本，换来源先做报牌小样。"
+      }
+    ],
+    "dongbei-male": [
+      {
+        "reviewedOn": "2026-10-27",
+        "clipSetSha256": "126238fe30c5ae0660175a42c30587d160e67d338786d9d7727e2d87b1882e7c",
+        "reason": "2026-10-27：用户确认河南话、东北话男女声均不太对；撤下此版本，换来源先做报牌小样。"
       }
     ]
   }

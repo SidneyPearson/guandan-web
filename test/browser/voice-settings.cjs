@@ -44,7 +44,7 @@ async function edition(url,width,height,offline=false){
     check('all '+result.expected+' seat/language/gender combinations save independently',result.ok&&result.count===result.expected);
     await choose(c,'setVoiceStyle','calm');
     check('quick male choice preserves each language',await c.eval('GD.store.loadSettings().seatVoices.every(v=>v.gender==="male"&&v.language==="dongbei")'));
-    for(const [seat,language,gender]of [[0,'yangzhou','female'],[1,'cantonese','female'],[2,'mandarin','male'],[3,'dongbei','female']]){
+    for(const [seat,language,gender]of [[0,'yangzhou','female'],[1,'cantonese','female'],[2,'mandarin','male'],[3,'shanghai','male']]){
       await choose(c,'setVoiceLanguage'+seat,language);await choose(c,'setVoiceGender'+seat,gender);
     }
     await c.eval(`window.__heard=[];const originalPlay=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(this.src.includes('/audio/voice/')){window.__media=this;__heard.push(this.src);}return originalPlay.apply(this,arguments);};`);
@@ -107,7 +107,7 @@ async function edition(url,width,height,offline=false){
     }
     await c.eval('document.querySelector(".settings-panel").scrollTop=0');
     await c.screenshot(path.join(out,width+'x'+height+'-voice-feedback.png'));
-    for(const [seat,language,gender]of [[0,'yangzhou','female'],[1,'cantonese','female'],[2,'mandarin','male'],[3,'dongbei','female']]){
+    for(const [seat,language,gender]of [[0,'yangzhou','female'],[1,'cantonese','female'],[2,'mandarin','male'],[3,'shanghai','male']]){
       await choose(c,'setVoiceLanguage'+seat,language);await choose(c,'setVoiceGender'+seat,gender);
     }
     await c.eval('document.querySelector(".settings-panel").scrollTop=0');
@@ -133,7 +133,7 @@ async function edition(url,width,height,offline=false){
       await c.send('Network.enable');await c.send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
       await c.send('Page.reload');await waitFor(()=>c.eval('document.readyState==="complete"&&!!window.GD?.voicePreferences&&!!navigator.serviceWorker.controller'));
       await openSettings();await c.eval('document.getElementById("btnVoicePreview3").scrollIntoView({block:"center"});window.__media=null;const play=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__media=this;return play.apply(this,arguments);};');
-      await c.click('#btnVoicePreview3');await waitFor(()=>c.eval('window.__media&&__media.src.includes("/dongbei-female/preview.mp3")&&__media.currentTime>.02&&Number.isFinite(__media.duration)'),10000,30);
+      await c.click('#btnVoicePreview3');await waitFor(()=>c.eval('window.__media&&__media.src.includes("/shanghai-male/preview.mp3")&&__media.currentTime>.02&&Number.isFinite(__media.duration)'),10000,30);
       check('mobile reload and dialect playback work with the network disabled',true);
     }
     assert.equal(c.exceptions.length,0,'browser exceptions');assert.equal(c.consoleErrors.length,0,'browser console errors');

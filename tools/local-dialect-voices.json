@@ -1,8 +1,60 @@
 {
-  "sichuan-female":{"language":"sichuan","gender":"female","seed":23681,"dialect":"四川话，成都方言","enabled":false,"rejection":"2026-10-26：用户确认新版四川女声仍然不对味；停用本轮生成方式，先更换来源并验收短句。","revision":3,"ending":"。","instruct":"四川成都本地成年女性，声音自然朴实，中等音高。像平时和朋友打牌一样平静说话，用四川话发音。短句直接说完，收尾干脆，不表演，不撒娇，不拖长尾音。","sampleText":"不要。三带二。四张炸弹。我还剩两张。队友，交给你。","generationInstruction":"四川话，成年女声，平常说话，短促收尾。","durationLimit":{"minimum":1.1,"base":0.6,"perCharacter":0.28}},
-  "shanghai-female":{"language":"shanghai","gender":"female","seed":23107,"dialect":"上海话，沪语","enabled":false,"rejection":"2026-10-26：用户确认声调、腔调均不对，改用原生沪语源。"},
-  "shanghai-male":{"language":"shanghai","gender":"male","seed":23214,"dialect":"上海话，沪语","enabled":false,"rejection":"2026-10-26：用户确认声调、腔调均不对，改用原生沪语源。"},
-  "henan-female":{"language":"henan","gender":"female","seed":23321,"dialect":"河南话，郑州方言"},
-  "henan-male":{"language":"henan","gender":"male","seed":23428,"dialect":"河南话，郑州方言"},
-  "dongbei-male":{"language":"dongbei","gender":"male","seed":23535,"dialect":"东北话，哈尔滨口音"}
+  "sichuan-female": {
+    "language": "sichuan",
+    "gender": "female",
+    "seed": 23681,
+    "dialect": "四川话，成都方言",
+    "enabled": false,
+    "rejection": "2026-10-26：用户确认新版四川女声仍然不对味；停用本轮生成方式，先更换来源并验收短句。",
+    "revision": 3,
+    "ending": "。",
+    "instruct": "四川成都本地成年女性，声音自然朴实，中等音高。像平时和朋友打牌一样平静说话，用四川话发音。短句直接说完，收尾干脆，不表演，不撒娇，不拖长尾音。",
+    "sampleText": "不要。三带二。四张炸弹。我还剩两张。队友，交给你。",
+    "generationInstruction": "四川话，成年女声，平常说话，短促收尾。",
+    "durationLimit": {
+      "minimum": 1.1,
+      "base": 0.6,
+      "perCharacter": 0.28
+    }
+  },
+  "shanghai-female": {
+    "language": "shanghai",
+    "gender": "female",
+    "seed": 23107,
+    "dialect": "上海话，沪语",
+    "enabled": false,
+    "rejection": "2026-10-26：用户确认声调、腔调均不对，改用原生沪语源。"
+  },
+  "shanghai-male": {
+    "language": "shanghai",
+    "gender": "male",
+    "seed": 23214,
+    "dialect": "上海话，沪语",
+    "enabled": false,
+    "rejection": "2026-10-26：用户确认声调、腔调均不对，改用原生沪语源。"
+  },
+  "henan-female": {
+    "language": "henan",
+    "gender": "female",
+    "seed": 23321,
+    "dialect": "河南话，郑州方言",
+    "enabled": false,
+    "rejection": "2026-10-27：本轮口音未通过，禁用旧来源，先验收新来源短句。"
+  },
+  "henan-male": {
+    "language": "henan",
+    "gender": "male",
+    "seed": 23428,
+    "dialect": "河南话，郑州方言",
+    "enabled": false,
+    "rejection": "2026-10-27：本轮口音未通过，禁用旧来源，先验收新来源短句。"
+  },
+  "dongbei-male": {
+    "language": "dongbei",
+    "gender": "male",
+    "seed": 23535,
+    "dialect": "东北话，哈尔滨口音",
+    "enabled": false,
+    "rejection": "2026-10-27：本轮口音未通过，禁用旧来源，先验收新来源短句。"
+  }
 }

@@ -109,7 +109,14 @@
       "bytes": 24768,
       "sha256": "6d5f79d5f9186afb7d171910341436b2c3ee6a097fc1a0da0ee28f743b98a3ae",
       "reviewStatus": "unreviewed",
-      "installed": false
+      "installed": false,
+      "sourceStatus": "excluded-locale-unverified",
+      "sourceVerification": {
+        "date": "2026-10-27",
+        "reference": "test/fixtures/voice-auditions/henan-dongbei-2026-10-27/dongbei-female-xiaoxiao-dialects.mp3",
+        "alignedCorrelation": 0.9993986836755295,
+        "reason": "Near-identical decoded waveform across UI dialect modes; locale effect could not be verified."
+      }
     }
   ]
 }

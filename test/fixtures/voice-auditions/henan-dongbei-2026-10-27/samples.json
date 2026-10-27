@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "date": "2026-10-27",
+  "status": "New sources only; four previous Henan/Dongbei game packs rejected. Auditions are not installed game voices.",
+  "samples": [
+    {
+      "id": "henan-female-xiaoxiao-dialects",
+      "file": "henan-female-xiaoxiao-dialects.mp3",
+      "language": "henan",
+      "gender": "female",
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "locale": "zh-CN-henan",
+      "uiLabel": "晓晓 方言 / 中文(河南话，简体)",
+      "sourceUrl": "https://aitts.cc/multi-voice-tts",
+      "usageStatementUrl": "https://aitts.cc/blog/free-tts-guide",
+      "text": "不要。三带二。四张炸弹。我还剩两张。队友，交给你。",
+      "rate": 1,
+      "pitch": 0,
+      "volume": 75,
+      "reviewStatus": "accepted",
+      "installed": false,
+      "durationSeconds": 6.192,
+      "sha256": "7b44efa136ae87af0a00c4284a37f5f3c3b164576d4e4613b5faa89d6ae38335",
+      "reviewedOn": "2026-10-27",
+      "userFeedback": "可以制作完整包"
+    },
+    {
+      "id": "dongbei-female-xiaoxiao-dialects",
+      "file": "dongbei-female-xiaoxiao-dialects.mp3",
+      "language": "dongbei",
+      "gender": "female",
+      "voice": "zh-CN-XiaoxiaoDialectsNeural",
+      "locale": "zh-CN-liaoning",
+      "uiLabel": "晓晓 方言 / 中文(东北话，简体)",
+      "sourceUrl": "https://aitts.cc/multi-voice-tts",
+      "usageStatementUrl": "https://aitts.cc/blog/free-tts-guide",
+      "text": "不要。三带二。四张炸弹。我还剩两张。队友，交给你。",
+      "rate": 1,
+      "pitch": 0,
+      "volume": 75,
+      "reviewStatus": "unreviewed",
+      "installed": false,
+      "durationSeconds": 6.192,
+      "sha256": "8c7a115a880c130b8e8e165724dbff3af2fa908e4bc5d7490513e50e25ec1929",
+      "sourceStatus": "excluded-identical-waveform",
+      "sourceVerification": {
+        "reference": "test/fixtures/voice-auditions/2026-10-27/shanghai-female-xiaoxiao-dialects.mp3",
+        "alignedCorrelation": 0.9993986836755295,
+        "lagSamples": 0,
+        "sampleRate": 24000,
+        "reason": "Same text, nearly identical decoded waveform despite different UI locale. Cannot verify that the intended dialect was applied; exclude from listening and installation."
+      }
+    }
+  ],
+  "pendingSources": [
+    {
+      "language": "henan",
+      "gender": "male",
+      "voice": "zh-CN-henan-YundengNeural",
+      "status": "not-downloaded",
+      "sourceUrl": "https://fuym.cn/",
+      "blocker": "Public generator daily quota exhausted; stopped. AITTS catalogue link opens a UI whose current voice remains Mandarin Xiaoxiao, so it was not used as a Henan male sample."
+    },
+    {
+      "language": "dongbei",
+      "gender": "male",
+      "voice": "zh-CN-liaoning-YunbiaoNeural",
+      "status": "not-downloaded",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts",
+      "blocker": "Dedicated native voice exists in the official catalogue, but no verified downloadable reporting sample obtained."
+    }
+  ]
+}
