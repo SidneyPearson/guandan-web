@@ -87,7 +87,10 @@
       "reviewStatus": "rejected",
       "installed": false,
       "reviewedOn": "2026-10-27",
-      "userFeedback": "User rejected the new Sichuan female sample; keep this speaker out of the game."
+      "userFeedback": "User rejected the new Sichuan female sample; keep this speaker out of the game.",
+      "fileRetained": false,
+      "removedOn": "2026-10-28",
+      "removalReason": "User requested deletion of unnecessary files from October 26 and 27; rejected or unverifiable audio removed, hashes and findings retained."
     },
     {
       "id": "shanghai-female-xiaoxiao-dialects",
@@ -116,7 +119,10 @@
         "reference": "test/fixtures/voice-auditions/henan-dongbei-2026-10-27/dongbei-female-xiaoxiao-dialects.mp3",
         "alignedCorrelation": 0.9993986836755295,
         "reason": "Near-identical decoded waveform across UI dialect modes; locale effect could not be verified."
-      }
+      },
+      "fileRetained": false,
+      "removedOn": "2026-10-28",
+      "removalReason": "User requested deletion of unnecessary files from October 26 and 27; rejected or unverifiable audio removed, hashes and findings retained."
     }
   ]
 }

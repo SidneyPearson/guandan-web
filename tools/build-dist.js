@@ -25,6 +25,7 @@ if (!VER) {
   process.exit(1);
 }
 const DIST = path.join(ROOT, "dist");
+const COPY_OPTIONS = { recursive: true, filter: source => path.basename(source) !== ".DS_Store" };
 const APP = path.join(DIST, "单机掼蛋");
 // 压缩包名用交付名（1.3.0 → v1.3）；版本号本身仍以 GD.VERSION 单一来源
 const zipVer = VER.replace(/\.0$/, "");
@@ -39,13 +40,13 @@ fs.mkdirSync(APP, { recursive: true });
 
 /* ---------- 复制运行所需文件 ---------- */
 fs.copyFileSync(path.join(ROOT, "index.html"), path.join(APP, "index.html"));
-fs.cpSync(path.join(ROOT, "css"), path.join(APP, "css"), { recursive: true });
-fs.cpSync(path.join(ROOT, "js"), path.join(APP, "js"), { recursive: true });
-fs.cpSync(path.join(ROOT, "audio"), path.join(APP, "audio"), { recursive: true });
-fs.cpSync(path.join(ROOT, "mobile"), path.join(APP, "mobile"), { recursive: true });
+fs.cpSync(path.join(ROOT, "css"), path.join(APP, "css"), COPY_OPTIONS);
+fs.cpSync(path.join(ROOT, "js"), path.join(APP, "js"), COPY_OPTIONS);
+fs.cpSync(path.join(ROOT, "audio"), path.join(APP, "audio"), COPY_OPTIONS);
+fs.cpSync(path.join(ROOT, "mobile"), path.join(APP, "mobile"), COPY_OPTIONS);
 fs.copyFileSync(path.join(ROOT, "sw.js"), path.join(APP, "sw.js"));
 fs.copyFileSync(path.join(ROOT, "README.md"), path.join(APP, "README.md"));
-fs.cpSync(path.join(ROOT,"docs"),path.join(APP,"docs"),{recursive:true});
+fs.cpSync(path.join(ROOT,"docs"),path.join(APP,"docs"),COPY_OPTIONS);
 
 /* ---------- Windows：启动.bat ----------
  * 用 UTF-8 保存并 chcp 65001，保证中文提示不乱码
@@ -115,6 +116,7 @@ function sha256(p) {
 function relFiles(dir, base) {
   const out = [];
   for (const name of fs.readdirSync(dir)) {
+    if (name === ".DS_Store") continue;
     const p = path.join(dir, name);
     const rel = base ? base + "/" + name : name;
     if (fs.statSync(p).isDirectory()) out.push(...relFiles(p, rel));

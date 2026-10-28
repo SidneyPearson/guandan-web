@@ -35,9 +35,12 @@ const directions=[
 const auditionCards=directions.map(([id,title,description])=>{
   const sample=auditions.find(item=>item.id===id);
   if(!sample||!['unreviewed','accepted','rejected'].includes(sample.reviewStatus)||sample.installed!==false)throw Error('Invalid audition status: '+id);
-  const source=path.join(auditionDirectory,sample.file);
-  if(path.basename(sample.file)!==sample.file||shared.sha256(source)!==sample.sha256)throw Error('Invalid audition file: '+id);
-  fs.copyFileSync(source,path.join(output,sample.file));
+  const excluded=sample.sourceStatus?.startsWith('excluded-');
+  const retired=sample.reviewStatus==='rejected'||excluded;
+  if(!retired){
+    const source=path.join(auditionDirectory,sample.file);
+    if(path.basename(sample.file)!==sample.file||shared.sha256(source)!==sample.sha256)throw Error('Invalid audition file: '+id);
+  }
   const profile=sample.language+'-'+sample.gender;
   const installed=sample.reviewStatus==='accepted'&&manifest.packs[profile]?.ready&&manifest.packs[profile].voice===sample.voice;
   let file=sample.file,tag=sample.reviewStatus==='accepted'?'小样已通过 · 正在制作完整包':'备选小样 · 未采用';
@@ -51,9 +54,8 @@ const auditionCards=directions.map(([id,title,description])=>{
     execFileSync(shared.ffmpeg,['-v','error','-y','-f','s16le','-ar','32000','-ac','1','-i','-','-b:a','64k','-map_metadata','-1',path.join(output,file)],{input:Buffer.concat(pcm)});
     tag='已采用 · 完整包已接入游戏';
     description='试听拼接游戏内实际报牌：不要、三带二、四张炸弹、我还剩两张、队友交给你。设置里选择“沪语 / '+(sample.gender==='female'?'女声':'男声')+'”。';
-  }
-  samples.push({...sample,profile,file,installed,sha256:shared.sha256(path.join(output,file)),status:installed?'complete game pack; source audition approved':sample.reviewStatus+' source audition'});
-  const excluded=sample.sourceStatus?.startsWith('excluded-');
+  }else if(!retired)fs.copyFileSync(path.join(auditionDirectory,sample.file),path.join(output,file));
+  samples.push({...sample,profile,file:retired?null:file,installed,sha256:retired?sample.sha256:shared.sha256(path.join(output,file)),status:installed?'complete game pack; source audition approved':sample.reviewStatus+' source audition'});
   const player=sample.reviewStatus==='rejected'||excluded?'<div class="unavailable">'+(excluded?'来源待核验 · 暂停试听':'未通过 · 待补充合格素材')+'</div>':'<audio aria-label="'+escapeHtml(title)+'" controls preload="metadata" src="'+escapeHtml(file)+'"></audio>';
   if(sample.reviewStatus==='rejected')tag='本轮试听未通过 · 已停用';
   if(excluded){tag='区域效果待核验 · 暂不采用';description='与另一方言模式的导出波形几乎一致，暂无法确认区域切换生效，停止提供这段备选试听。';}
@@ -67,6 +69,10 @@ const regionalCards=['henan','dongbei'].flatMap(language=>['female','male'].map(
   const sample=regionalManifest.samples.find(item=>item.language===language&&item.gender===gender);
   if(!sample||sample.sourceStatus?.startsWith('excluded-')){
     const candidate=regionalManifest.sourceCandidates?.find(item=>item.language===language&&item.gender===gender);
+    if(regionalManifest.remainingVoiceWork?.status==='deferred'){
+      if(candidate)candidateCards.push({...candidate,workStatus:'deferred'});
+      return '<section class="card"><span class="tag">本轮暂不继续补充</span><h2>'+name+'</h2><p>原素材未通过口音验收。后续来源的下载、授权和效果仍需核验，本轮保留已有合格声线。</p><div class="unavailable">游戏内保持不可用</div></section>';
+    }
     if(!candidate)return '<section class="card"><span class="tag">旧版未通过 · 新来源待取得</span><h2>'+name+'</h2><p>原完整包已撤下，仍待取得可核验的新来源报牌音频。</p><div class="unavailable">待补充新来源小样</div></section>';
     if(candidate.installed!==false||candidate.reviewStatus!=='unreviewed'||!['live-web','provider-demo'].includes(candidate.auditionType))throw Error('Invalid source candidate: '+candidate.id);
     const source=new URL(candidate.sourceUrl);
@@ -94,7 +100,8 @@ const regionalCards=['henan','dongbei'].flatMap(language=>['female','male'].map(
     execFileSync(shared.ffmpeg,['-v','error','-y','-f','s16le','-ar','32000','-ac','1','-i','-','-b:a','64k','-map_metadata','-1',path.join(output,file)],{input:Buffer.concat(pcm)});
   }else fs.copyFileSync(source,path.join(output,file));
   samples.push({...sample,profile,file,installed,sha256:shared.sha256(path.join(output,file)),status:installed?'complete game pack; source audition approved':'source audition only; not installed'});
-  return '<section class="card"><span class="tag">'+(installed?'已采用 · 完整包已接入游戏':sample.reviewStatus==='accepted'?'来源小样已通过 · 正在制作完整包':'新来源小样 · 待口音验收')+'</span><h2>'+name+' · 晓晓方言</h2><p>'+(installed?'试听来自游戏内实际报牌。设置里选择“河南话 / 女声”。':'当前只提供独立来源小样。')+'</p><audio aria-label="新'+name+'小样" controls preload="metadata" src="'+escapeHtml(file)+'"></audio></section>';
+  const tempo=installed&&manifest.packs[profile]?.postProcessing?.tempo;
+  return '<section class="card"><span class="tag">'+(installed?'已采用 · 完整包已接入游戏':sample.reviewStatus==='accepted'?'来源小样已通过 · 正在制作完整包':'新来源小样 · 待口音验收')+'</span><h2>'+name+' · 晓晓方言</h2><p>'+(installed?'试听来自游戏内实际报牌。'+(tempo?'语速已调到原来的 '+Math.round(tempo*100)+'%，保持音调。':'')+'设置里选择“河南话 / 女声”。':'当前只提供独立来源小样。')+'</p><audio aria-label="新'+name+'小样" controls preload="metadata" src="'+escapeHtml(file)+'"></audio></section>';
 })).join('\n');
 fs.writeFileSync(path.join(output,'listening-samples.json'),JSON.stringify({version,samples,sourceCandidates:candidateCards},null,2)+'\n');
 fs.writeFileSync(path.join(output,'index.html'),`<!doctype html>
@@ -104,14 +111,14 @@ fs.writeFileSync(path.join(output,'index.html'),`<!doctype html>
 :root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf3ee;background:#122a23;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;padding:36px 20px 48px}main{max-width:920px;margin:auto}h1{font-size:30px;margin:12px 0}p{line-height:1.75;color:#bcd0c6;margin:10px 0 20px}.eyebrow{font-size:13px;letter-spacing:2px;color:#c3d991}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#1b382e;border:1px solid #3d584b;border-radius:16px;padding:22px}.card h2{font-size:20px;margin:0 0 10px}.card p{min-height:56px;font-size:14px;margin:0 0 18px}.tag{display:inline-block;color:#f1d89a;font-size:12px;margin-bottom:14px}audio{width:100%;height:42px}.unavailable{height:42px;display:flex;align-items:center;justify-content:center;border:1px dashed #637864;border-radius:10px;color:#bcd0c6;font-size:14px}.note{margin:24px 0;padding:18px 22px;border-left:3px solid #c3d991;background:#1b382e;border-radius:0 12px 12px 0}.note p{margin:0}a{color:#e3eec3;text-underline-offset:4px}.back{display:inline-block;padding:12px 18px;border:1px solid #637864;border-radius:10px;text-decoration:none}@media(max-width:620px){body{padding:24px 16px}.grid{grid-template-columns:1fr}h1{font-size:25px}.card p{min-height:0}}
 </style><main><div class="eyebrow">单机掼蛋 · 语音试听</div><h1>报牌语音试听对比</h1>
-<p>河南女声的新完整包已接入。河南男声“小坤”、东北女声“晓倩”已在官网合成报牌，尚未导出；东北男声“大林”目前只有供应方演示。三者均未接入游戏。</p>
+<p>河南女声已放慢到原语速的 85%，保持音调。已有合格声线继续使用，剩余口音的素材工作本轮暂不继续。</p>
 <div class="grid">${regionalCards}</div>
 <h2 style="margin-top:32px">其他语言与已通过的声线</h2>
 <div class="grid">
 <section class="card"><span class="tag">已修正普通话男声</span><h2>普通话男声 · Uncle_Fu</h2><p>你与西家的普通话男声，已换出之前带四川腔的 Eric。游戏中选择“普通话 / 男声”。</p><audio aria-label="普通话男声 Uncle_Fu" controls preload="metadata" src="mandarin-male.mp3"></audio></section>
 <section class="card"><span class="tag">新版 · 等待试听反馈</span><h2>四川男声 · Eric</h2><p>沿用同一男声音色，重新按成都话指令报牌。游戏中选择“四川话 / 男声”。</p><audio aria-label="新版四川男声 Eric" controls preload="metadata" src="sichuan-male-eric.mp3"></audio></section>
 ${auditionCards}
-</div><div class="note"><p>河南女声已采用新来源完整包，粤语、沪语保留已通过的来源。河南男声、东北男女声、四川女声和阜宁话仍待补充，设置偏好继续保存。</p></div>
+</div><div class="note"><p>本轮收尾：保留已通过的河南女声、粤语和沪语，以及现有四川男声。河南男声、东北男女声、四川女声和阜宁话本轮不再继续补充，设置偏好继续保存。</p></div>
 <a class="back" href="../funing-preview-app/index.html">返回本地游戏 · v${version}</a>
 <p style="font-size:12px;margin-top:24px">小样来源：<a href="https://fuym.cn/" target="_blank" rel="noopener noreferrer">浮云梦配音 · 沪语晓彤 / 云哲</a>、<a href="https://aitts.cc/multi-voice-tts" target="_blank" rel="noopener noreferrer">AITTS · 晓晓方言</a>。逐文件来源、参数和校验值保留在项目中。</p>
 </main><script>

@@ -171,7 +171,18 @@
     "exportedPauseNote": "Public provider exported natural phrase gaps around 0.4 seconds. Exactly 35 internal gaps verified for each 36-report master before splitting.",
     "ready": true,
     "clipCount": 73,
-    "clipSetSha256": "5b248b0d56c4a52e1d163d3d340be3c17ad3cb71f2099ff4ae8a7e2038e9e4c4"
+    "clipSetSha256": "d224bbbc0e6e5cd08ad977a43c990b59c30f164e00fd4948806dafd4a9894239",
+    "postProcessing": {
+      "date": "2026-10-27",
+      "reason": "User requested slower Henan female announcements.",
+      "sourceClipSetSha256": "5b248b0d56c4a52e1d163d3d340be3c17ad3cb71f2099ff4ae8a7e2038e9e4c4",
+      "tempo": 0.85,
+      "preservesPitch": true,
+      "leadingSeconds": 0.04,
+      "trailingSeconds": 0.06,
+      "filter": "atempo=0.85,adelay=40,apad=pad_dur=0.06",
+      "scriptSha256": "b9700a079b84be8ae1747a000b11ab00d4d4bf8fc9d2a15b7ab8baf8ca3e6696"
+    }
   },
   "henan-male": {
     "language": "henan",
