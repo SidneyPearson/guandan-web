@@ -24,7 +24,7 @@ function fixture() {
   s.hands=[own,rest.splice(0,27),rest.splice(0,27),rest];
   GD.game.beginHandPlay(s,0);s.organize=true;
   if(!GD.game.validateState(s))throw Error('Invalid centering fixture');
-  GD.store.save(s);document.getElementById('btnContinue').click();
+  GD.store.save(s);document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();
 }
 function inspect() {
   const rect=e=>e.getBoundingClientRect();

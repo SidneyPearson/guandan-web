@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>四家标准普通话语音试听 · v1.25.14</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px 20px 40px; background: #081a12; color: #e9f0ea;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  h1 { font-size: 22px; color: #ffd968; margin: 0 0 6px; letter-spacing: 1px; }
+  .sub { color: #a9cabb; font-size: 13px; margin: 0 0 22px; line-height: 1.7; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; max-width: 1080px; }
+  .card { background: linear-gradient(170deg, #174332, #0e2c20); border: 1px solid rgba(255,217,104,.22);
+    border-radius: 14px; padding: 18px; }
+  .card.female { border-color: rgba(255,160,190,.35); }
+  .card.male { border-color: rgba(120,190,255,.35); }
+  .name { font-size: 18px; color: #ffd968; margin: 0 0 4px; }
+  .tag { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 10px; margin-bottom: 8px; }
+  .tag.f { background: rgba(255,160,190,.18); color: #ffc2d5; }
+  .tag.m { background: rgba(120,190,255,.18); color: #bfe0ff; }
+  .voice { font-size: 12px; color: #9fbdb0; word-break: break-all; margin: 0 0 12px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { appearance: none; border: 1px solid rgba(255,255,255,.2); border-radius: 18px;
+    background: #29342f; color: #f1ecdd; font-size: 13px; padding: 7px 14px; cursor: pointer; }
+  button.primary { background: linear-gradient(180deg, #e3b64d, #b7832a); border-color: #f3d488; color: #3a2600; font-weight: 700; }
+  button.playing { background: #4c785f; border-color: #9fd7b6; }
+  button:focus-visible { outline: 2px solid #ffd968; outline-offset: 2px; }
+  .status { max-width: 1080px; margin: 22px 0 0; font-size: 13px; color: #a9cabb; line-height: 1.8; }
+  .status b { color: #ffd968; font-weight: 600; }
+  .err { color: #ff9c8a; }
+</style>
+</head>
+<body>
+  <h1>四家标准普通话语音试听</h1>
+  <p class="sub">v1.25.14 · 全部为微软 zh-CN 标准普通话声线，无方言口音；两女两男、四个说话人各不相同。每局随机把四个声线排到「你 / 东家 / 对家 / 西家」。</p>
+  <div class="grid" id="grid"></div>
+  <p class="status" id="status">点任意按钮试听。四个「完整试听」由该声线实际游戏中的四句报牌拼接而成。</p>
+
+<script>
+  const VERSION = "1.25.14";
+  const seats = [
+    { profile: "bright", name: "温和女声", gender: "female", label: "女声", voice: "zh-CN-XiaoxiaoNeural", character: "晓晓" },
+    { profile: "spark",  name: "轻快女声", gender: "female", label: "女声", voice: "zh-CN-XiaoyiNeural",   character: "晓伊" },
+    { profile: "bold",   name: "有力男声", gender: "male",   label: "男声", voice: "zh-CN-YunjianNeural",  character: "云健" },
+    { profile: "calm",   name: "沉稳男声", gender: "male",   label: "男声", voice: "zh-CN-YunyangNeural",  character: "云扬" },
+  ];
+  const clips = [
+    { id: "preview", text: "完整试听", primary: true },
+    { id: "pass-unable-0", text: "要不起" },
+    { id: "straight", text: "顺子" },
+    { id: "jokers", text: "四大天王" },
+    { id: "last1", text: "报单" },
+  ];
+  const status = document.getElementById("status");
+  let current = null;
+  // 8897 本地服务（含局域网真机）走同源相对路径；file:// 或预览面板的独立端口
+  // 则回落到本机服务地址。<audio> 跨源加载媒体不需要 CORS 头。
+  function url(profile, id) {
+    const file = profile + "/" + id + ".mp3?v=" + VERSION;
+    if (location.port === "8897") return "./audio/voice/" + file;
+    return "http://127.0.0.1:8897/audio/voice/" + file;
+  }
+  function stop() {
+    if (current) { current.audio.pause(); current.audio.currentTime = 0; current.btn.classList.remove("playing"); }
+    current = null;
+  }
+  function play(seat, clip, btn) {
+    if (current && current.btn === btn) { stop(); status.textContent = "已停止。"; return; }
+    stop();
+    const audio = new Audio(url(seat.profile, clip.id));
+    current = { audio, btn };
+    btn.classList.add("playing");
+    status.innerHTML = "正在播放：<b>" + seat.name + "（" + seat.character + " / " + seat.voice + "）</b> · " + clip.text;
+    audio.onerror = () => { status.innerHTML = '<span class="err">音频加载失败：' + url(seat.profile, clip.id) + "</span>"; stop(); };
+    audio.onended = () => { btn.classList.remove("playing"); current = null; status.textContent = "播放结束。再点一个继续试听。"; };
+    audio.play().catch(() => { status.innerHTML = '<span class="err">浏览器阻止了自动播放，请再点一次按钮。</span>'; stop(); });
+  }
+  const grid = document.getElementById("grid");
+  for (const seat of seats) {
+    const card = document.createElement("div");
+    card.className = "card " + seat.gender;
+    const h = document.createElement("div"); h.className = "name"; h.textContent = seat.name + " · " + seat.character;
+    const tag = document.createElement("span"); tag.className = "tag " + (seat.gender === "female" ? "f" : "m"); tag.textContent = seat.label;
+    const v = document.createElement("div"); v.className = "voice"; v.textContent = seat.voice + " · locale zh-CN";
+    const btns = document.createElement("div"); btns.className = "btns";
+    for (const clip of clips) {
+      const b = document.createElement("button");
+      b.textContent = clip.text;
+      if (clip.primary) b.className = "primary";
+      b.onclick = () => play(seat, clip, b);
+      btns.appendChild(b);
+    }
+    card.append(h, tag, v, btns);
+    grid.appendChild(card);
+  }
+</script>
+</body>
+</html>

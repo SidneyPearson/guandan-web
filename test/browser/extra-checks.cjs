@@ -42,12 +42,11 @@ function check(name, ok, extra) {
       await sleep(150);
       const home = await cdp.eval(`JSON.stringify([
         (${visCheck})("#btnStart"), (${visCheck})("#btnPractice"),
-        (${visCheck})('input[name=homeDiff][value=hard]')])`);
+        (${visCheck})("#btnOnlineLan")])`);
       const arr = JSON.parse(home);
       check(`首页控件可见可点 @${w}x${h}`, arr.every((x) => x.ok), home);
       // 开局后牌桌控件
-      await cdp.eval(`localStorage.removeItem("gd-save-v3");
-        document.querySelector('input[name=homeDiff][value=normal]').checked=true;`);
+      await cdp.eval(`localStorage.removeItem("gd-save-v3");`);
       await cdp.click("#btnStart");
       await sleep(400);
       const table = await cdp.eval(`JSON.stringify([
@@ -73,18 +72,19 @@ function check(name, ok, extra) {
     await cdp.setMetrics(1366, 768);
     await sleep(150);
 
-    /* ---------- B. 三档难度开局：state.difficulty 与设置一致 ---------- */
-    for (const diff of ["easy", "normal", "hard"]) {
-      await cdp.eval(`localStorage.removeItem("gd-save-v3");`);
+    /* ---------- B. 难度固定为困难：首页无难度选择，开局即最高档 ---------- */
+    for (const mode of ["#btnStart", "#btnPractice"]) {
+      await cdp.eval(`localStorage.removeItem("gd-save-v3");localStorage.removeItem("gd-practice-v1");`);
       await cdp.send("Page.navigate", { url: URL });
       await waitFor(() => cdp.eval("document.readyState").then((s) => s === "complete"));
       await sleep(200);
-      await cdp.eval(`document.querySelector('input[name=homeDiff][value=${diff}]').checked=true;`);
-      await cdp.click("#btnStart");
+      const hasPicker = await cdp.eval(`!!document.querySelector('input[name=homeDiff]')`);
+      check("首页已无电脑难度选择 " + mode, !hasPicker);
+      await cdp.click(mode);
       await sleep(350);
       const saved = await cdp.eval(
-        `JSON.parse(localStorage.getItem("gd-save-v3")).difficulty`);
-      check(`难度 ${diff} 写入对局`, saved === diff, saved);
+        `JSON.parse(localStorage.getItem("${mode === "#btnStart" ? "gd-save-v3" : "gd-practice-v1"}")).difficulty`);
+      check("默认开局难度为困难 " + mode, saved === "hard", saved);
     }
 
     /* ---------- B2. 音效事件到达 Web Audio（仅证明触发，听感由人工验收） ---------- */
@@ -167,23 +167,22 @@ function check(name, ok, extra) {
     check("恢复后牌局继续推进", progressed);
     await cdp.click("#btnAuto"); // 退出托管，便于提示测试
 
-    /* ---------- E. 设置持久化：减效 / 音量 ---------- */
+    /* ---------- E. 设置持久化：音量（报牌/减效开关已移除） ---------- */
     await cdp.click("#btnPause");
     await cdp.click("#btnSettings");
     await sleep(150);
-    await cdp.eval(`const m=document.getElementById("setMotion"); m.checked=true;
-      m.dispatchEvent(new Event("change"));
-      const v=document.getElementById("setVolume"); v.value=0.25;
+    await cdp.eval(`const v=document.getElementById("setVolume"); v.value=0.25;
       v.dispatchEvent(new Event("input")); v.dispatchEvent(new Event("change"));`);
     await cdp.click("#btnSettingsClose");
     await cdp.click("#btnResume");
     await sleep(150);
     const pers = await cdp.eval(`JSON.stringify({
       rm: document.body.classList.contains("reduce-motion"),
+      hasMotion: !!document.getElementById("setMotion"),
       set: JSON.parse(localStorage.getItem("gd-settings-v1"))
     })`);
     const p = JSON.parse(pers);
-    check("减少动效即时生效并持久化", p.rm && p.set.reduceMotion === true, pers);
+    check("动效默认全显示且设置里无减效开关", !p.rm && p.set.reduceMotion === false && !p.hasMotion, pers);
     check("音量持久化", Math.abs(p.set.volume - 0.25) < 1e-9, pers);
 
     /* ---------- F. 提示：可推荐"不要"+真实理由、清选牌、不自动出手、循环合法备选 ----------
@@ -343,9 +342,9 @@ function check(name, ok, extra) {
     await waitFor(() => cdp.eval("document.readyState").then((s) => s === "complete"));
     await sleep(300);
     const canCont = await cdp.eval(
-      `!document.getElementById("btnPracticeContinue").classList.contains("hidden")`);
-    check("练习续玩入口可见", canCont);
-    await cdp.click("#btnPracticeContinue");
+      `!!localStorage.getItem("gd-practice-v1")`);
+    check("练习存档存在（点快速一局会先问是否继续）", canCont);
+    await cdp.click("#btnPractice");await cdp.click("#btnConfirmYes");
     await sleep(150); // 恢复渲染后、首个 AI 动作（fast≥200ms）前
     const oscRestore = await cdp.eval(`window.__osc`);
     check("恢复存档不重播任何音效事件", oscRestore === 0, `osc=${oscRestore}`);
@@ -384,7 +383,7 @@ function check(name, ok, extra) {
     const stats2 = await cdp.eval(`localStorage.getItem("gd-stats-v1")`);
     check("结算后刷新不重复计战绩", stats1 === stats2);
     // 再点"继续练习"回看结算仍不重复
-    await cdp.click("#btnPracticeContinue");
+    await cdp.click("#btnPractice");await cdp.click("#btnConfirmYes");
     await sleep(500);
     const stats3 = await cdp.eval(`localStorage.getItem("gd-stats-v1")`);
     check("回看已结算练习不重复计战绩", stats3 === stats1);
@@ -400,13 +399,13 @@ function check(name, ok, extra) {
     await cdp.click("#btnPauseHome"); // 回首页并保存整场
     await sleep(300);
     const sep = await cdp.eval(`JSON.stringify({
-      matchBtn: !document.getElementById("btnContinue").classList.contains("hidden"),
-      pracBtn: !document.getElementById("btnPracticeContinue").classList.contains("hidden"),
+      matchBtn: !!localStorage.getItem("gd-save-v3"),
+      pracBtn: !!localStorage.getItem("gd-practice-v1"),
       matchMode: GD.store.load() && GD.store.load().mode,
       pracMode: GD.store.loadPractice() && GD.store.loadPractice().mode
     })`);
     const sp = JSON.parse(sep);
-    check("整场/练习续玩入口并存、存档独立不覆盖",
+    check("整场/练习存档并存、独立不覆盖（点对应入口时才询问是否继续）",
       sp.matchBtn && sp.pracBtn && sp.matchMode !== "practice" && sp.pracMode === "practice", sep);
 
     const exc = cdp.exceptions.filter((e) => !/ResizeObserver/.test(e.text || ""));

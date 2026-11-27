@@ -18,7 +18,7 @@ function fixture(kind='large') {
   s.hands=kind==='large' ? [own,pool.splice(0,27),partner,pool.splice(0,27)] : [own,[4,8].map(take),partner,[7,9].map(take)];
   s.pile=pool;GD.game.beginHandPlay(s,0);
   if(!GD.game.validateState(s))throw Error('Invalid spectator scene');
-  GD.store.save(s);document.getElementById('btnContinue').click();
+  GD.store.save(s);document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();
 }
 
 function inspect() {
@@ -90,7 +90,7 @@ async function exercise(url,mobile,dimensions) {
         await c.eval('('+fixture+")('live')");await settle(c);await finish(c);
         await advanceAI(c);await advanceAI(c);
         const live=await capture(name+'-partner-played');live.checks.realPartnerPlayUpdated=live.viewing===2&&live.cards===1;
-        await c.eval('(()=>{const s=GD.store.load();s.autoPilot=true;GD.store.save(s);document.getElementById("btnContinue").click();})()');await settle(c);
+        await c.eval('(()=>{const s=GD.store.load();s.autoPilot=true;GD.store.save(s);document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();})()');await settle(c);
         const gen=await c.eval('GD.store.load().gen');
         live.checks.canCancelEarlierAutopilot=await c.eval('!document.getElementById("btnAuto").disabled');
         await c.click('#btnAuto');await settle(c);
@@ -98,7 +98,7 @@ async function exercise(url,mobile,dimensions) {
         await c.eval('window.__beforeWatchReload=true');
         await c.send('Page.reload',{ignoreCache:true});
         await waitFor(()=>c.eval('!window.__beforeWatchReload&&document.readyState==="complete"&&!!window.GD?.tableView'),30000,100);
-        await c.eval('window.__waiters=[];GD.wait=()=>new Promise(resolve=>__waiters.push(resolve));document.getElementById("btnContinue").click()');await settle(c);
+        await c.eval('window.__waiters=[];GD.wait=()=>new Promise(resolve=>__waiters.push(resolve));document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click()');await settle(c);
         const restored=await capture(name+'-restored');restored.checks.restoresPartnerView=restored.viewing===2&&restored.cards===1;
         await c.eval('('+fixture+")('last')");await settle(c);await finish(c);await advanceAI(c);await advanceAI(c);
         const ended=await capture(name+'-partner-finished');ended.checks.stopsWhenPartnerFinishes=ended.viewing===0&&ended.partnerCards===0&&ended.cards===0;

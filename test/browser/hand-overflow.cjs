@@ -14,7 +14,7 @@ const fixture = `(organized) => {
   const s=GD.game.newMatch('easy',{leader:0});
   s.hands=[own,pool.splice(0,27),pool.splice(0,27),pool]; s.organize=organized;
   if(!GD.game.validateState(s))throw Error('invalid overflow fixture');
-  GD.store.save(s); document.getElementById('btnContinue').click();
+  GD.store.save(s); document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();
 }`;
 const inspect = `() => {
   const box=document.getElementById('handCards'),cards=[...box.children],first=cards[0],last=cards.at(-1);

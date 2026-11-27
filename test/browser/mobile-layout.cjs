@@ -58,7 +58,7 @@ function fixture(kind, turn = 0) {
   s.organize = ['five','reference','nine','eight','round'].includes(kind);
   if (!GD.game.validateState(s)) throw Error('Invalid layout fixture');
   GD.store.save(s);
-  document.getElementById('btnContinue').click();
+  document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();
 }
 
 function inspect() {
@@ -184,7 +184,7 @@ if (require.main === module) (async () => {
     const publicBefore=await c.eval('document.getElementById("play-1").innerHTML');
     await c.eval('new Promise(r=>setTimeout(r,1100))',true);
     const persistent={name:'round-persists-until-closed',checks:{survivesOldPreviewTimeout:await c.eval('document.getElementById("play-1").innerHTML')===publicBefore}};
-    await c.eval(`(()=>{const s=GD.store.load();for(const seat of [0,1])if(!GD.game.act(s,seat,null).ok)throw Error('Cannot close trick');GD.store.save(s);document.getElementById('btnContinue').click();})()`);await settle(c);
+    await c.eval(`(()=>{const s=GD.store.load();for(const seat of [0,1])if(!GD.game.act(s,seat,null).ok)throw Error('Cannot close trick');GD.store.save(s);document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();})()`);await settle(c);
     persistent.checks.nextTrickClearsPublicCards=await c.eval('document.querySelectorAll(".seat-play.has-play,#activePlay .mini-card").length===0');
     report.scenes.push(persistent);
     for (const [name,w,h,left,right,bottom] of sizes.filter(s=>['island','toolbar-small','tablet'].includes(s[0]))) {

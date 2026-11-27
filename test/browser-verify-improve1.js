@@ -286,8 +286,9 @@ async function runProtocol(label, baseUrl, report, mode) {
   // 进入牌桌的判据：homeOverlay 带 hidden 类 + 手牌已真实渲染
   async function continueCrafted() {
     await navigate(baseUrl);
-    await poll("!document.getElementById('btnContinue').classList.contains('hidden')");
-    await realClick("#btnContinue");
+    await poll("!!localStorage.getItem('gd-save-v3')");
+    await realClick("#btnStart");
+    await realClick("#btnConfirmYes");
     await poll("document.getElementById('homeOverlay').classList.contains('hidden')" +
       " && document.querySelectorAll('#handCards .card').length>=20", 30000);
     const entered = await evaluate("document.getElementById('homeOverlay').classList.contains('hidden')" +
@@ -807,15 +808,13 @@ async function runProtocol(label, baseUrl, report, mode) {
         return true;
       })()`);
       await navigate(baseUrl);
-      await realClick("#btnContinue");
-      await poll("!document.getElementById('confirmOverlay').classList.contains('hidden')");
-      const ctext = await evaluate("document.getElementById('confirmText').textContent");
+      await realClick("#btnStart");
+      await poll("document.getElementById('homeOverlay').classList.contains('hidden')");
+      const ctext = await evaluate("document.getElementById('toast').textContent");
       const errs = await pageErrs();
       check("G5 损坏「" + name + "」被拒且不崩溃",
-        /损坏/.test(ctext) && errs.length === 0,
+        /无法继续/.test(ctext) && errs.length === 0,
         ctext.replace(/\s+/g, " ").slice(0, 40));
-      await realClick("#btnConfirmNo");
-      await poll("document.getElementById('confirmOverlay').classList.contains('hidden')");
       await clearPageErrs();
     }
     await shot(P + "-g5-corrupt-saves");

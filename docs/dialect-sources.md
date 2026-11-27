@@ -1,6 +1,6 @@
 # 方言素材来源核查
 
-核查日期：2026-10-27。此文记录实际采用、试听及排除的来源；找到录音不等于完整报牌包已经就绪。游戏只播放本地 MP3，不在运行时调用语音服务。
+核查日期：2026-10-27，2026-11-26 补充四家标准普通话声线重制。此文记录实际采用、试听及排除的来源；找到录音不等于完整报牌包已经就绪。游戏只播放本地 MP3，不在运行时调用语音服务。
 
 2026-10-28 收尾：用户表示剩余音源过于复杂则不继续，评估后结束本轮搜集。按 10 月 26～27 日的清理要求删除失败音频、未采用参考录音、临时模型和重复产物；保留已采用母带、已通过小样、原西家参考录音以及本页来源、许可和拒绝指纹记录。下文描述的历史临时归档不再全部留存，当前完整包的来源校验信息仍在运行清单中。
 
@@ -8,17 +8,19 @@
 
 | 语音包 | 来源及方式 |
 | --- | --- |
-| 普通话男声修正 | 你和西家原来误用四川 Eric，现改为 [Qwen3-TTS CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的中文男声 Uncle_Fu，以标准普通话指令重新生成全部 72 条报牌及试听。原西家 Eric 音频完整归档，四川男声继续明确使用 Eric。 |
+| 四家标准普通话（v1.25.14） | 2026-11-26 用户要求四家语音全部为无口音的标准普通话且 2 男 2 女。使用微软公开的 `zh-CN` 标准声线：晓晓 `zh-CN-XiaoxiaoNeural`、晓伊 `zh-CN-XiaoyiNeural`（女），云健 `zh-CN-YunjianNeural`、云扬 `zh-CN-YunyangNeural`（男）；开发时经 `edge-tts` 逐条生成 4×72 条报牌，静音裁剪与响度归一后拼接各包试听，逐条解码、时长、峰值与 SHA-256 校验后安装（`tools/build-mandarin-voices.cjs`）。四个说话人均无方言 locale，旧 Qwen 角色声线包已移出游戏目录留档。 |
+| 普通话男声修正（历史） | 你和西家原来误用四川 Eric，v1.24.3 曾改为 [Qwen3-TTS CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的中文男声 Uncle_Fu，以标准普通话指令重新生成全部 72 条报牌及试听。原西家 Eric 音频完整归档，四川男声继续明确使用 Eric；2026-11-26 起四家普通话已整体换为上行的标准普通话声线。 |
 | 粤语女、粤语男 | 微软区域声线 HiuGaai、WanLung；开发时使用 edge-tts 获取，逐段验证。 |
 | 四川男 | 新试音使用 [Qwen3-TTS 1.7B CustomVoice](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice) 的 Eric，官方将其标为成都男声／四川话。沿用原西家说话人，以独立成都话指令重新生成 72 条，原西家文件保持不变。公开模型 Apache-2.0，使用 MLX 4bit 转换并核对官方 LFS 文件哈希。 |
 | 沪语女/男 | 微软专用沪语声线晓彤 `wuu-CN-XiaotongNeural`、云哲 `wuu-CN-YunzheNeural`。2026-10-27 用户通过五句来源小样后，通过 [fuym.cn](https://fuym.cn/) 的正常公开网页生成两段完整母带，按显式停顿拆分 72 条并拼接各自试听；原母带哈希、片段范围、来源小样通过记录均保留。 |
 | 新河南女声 | 用户通过 [AITTS 多角色配音](https://aitts.cc/multi-voice-tts)「晓晓 方言 / 中文（河南话，简体）」五句小样后，使用同一声线及模式生成两段各 36 条母带，检查 35 个内部静音边界后拆分。来源目录将其标为 `zh-CN-XiaoxiaoDialectsNeural` 的 `zh-CN-henan` 模式。实际声音以此次用户验收为准，未仅凭目录宣称原生河南说话人。 |
+| 河南男声、东北男声 | 微软专用方言声线云登 `zh-CN-henan-YundengNeural`（`zh-CN-henan`）、云彪 `zh-CN-liaoning-YunbiaoNeural`（`zh-CN-liaoning`）。2026-11-14 用户通过各自的五句报牌小样（两条小样波形零位移相关系数约 0.0267，确为不同声线）；当日 fuym.cn 免费额度用尽，次日（2026-11-15）额度重置后经 [fuym.cn](https://fuym.cn/) 正常公开网页流程各导出一条 72 句母带，确认恰好 71 个句间停顿后拆分安装，逐条校验时长与 SHA-256。小样与母带哈希留档于 `test/fixtures/voice-auditions/2026-11-14/` 与 `test/voice-settings-evidence/henan-dongbei-male-2026-11-14/`。网站的[常见问题](https://fuym.cn/faq.html)允许生成音频商用；全程未登录、未绕过每日额度。 |
 
 各包的实际引擎、来源 URL、合成指令/种子或原始长音频哈希均记录在 `audio/voice/dialect-manifest.json`；`js/voice-packs.js` 只登记校验完毕的包。模型权重、Python 环境和生成缓存不随游戏发布。
 
 2026-10-27 用户确认河南、东北男女声均不太对，四套 292 段录音已归档撤下，拒绝指纹及旧来源信息保留。河南男女声、东北男声原为 [VoxCPM2-4bit](https://huggingface.co/mlx-community/VoxCPM2-4bit) 原创生成角色，模型 [OpenBMB VoxCPM](https://github.com/OpenBMB/VoxCPM) 为 Apache-2.0、[MLX Audio](https://github.com/Blaizzy/mlx-audio) 为 MIT；东北女声原为微软 `zh-CN-liaoning-XiaobeiNeural`，同样未通过。原生目录标签不能替代用户的口音判断。旧配置均禁用，新来源先做少量报牌试听。
 
-河南女声换源小样已获用户通过并制作完整包。新晓晓东北模式导出与旧沪语备选的解码波形几乎一致（24kHz 单声道，零位移相关系数约 0.9994），已暂停该来源试听，不将不同页面标签或 MP3 哈希当成区域切换成功。原始导出、检测依据及实际采样状态记录于 `test/fixtures/voice-auditions/henan-dongbei-2026-10-27/`。专用河南男声云登、东北男声云彪在微软目录中存在，但前一公开导出渠道达到当日额度后已停止；另一站点的目录链接未使实际合成界面切换到目标男声，未使用其结果冒充。
+河南女声换源小样已获用户通过并制作完整包。新晓晓东北模式导出与旧沪语备选的解码波形几乎一致（24kHz 单声道，零位移相关系数约 0.9994），已暂停该来源试听，不将不同页面标签或 MP3 哈希当成区域切换成功。原始导出、检测依据及实际采样状态记录于 `test/fixtures/voice-auditions/henan-dongbei-2026-10-27/`。专用河南男声云登、东北男声云彪曾于公开导出渠道达到当日额度后暂停；2026-11-14 两条五句小样经用户通过，次日额度重置后按正常网页流程生成完整母带并安装（见上表「河南男声、东北男声」）。
 
 微软 Azure 目录与免费 Edge 声线目录并不相同：公开 Edge 入口实际只验证通过上述三套，不能通过填写未公开的 Azure 声线 ID 获得其余声音。2026-10-26 的 fuym.cn 沪语生成遇到每日额度后即停止；次日通过正常网页操作取得下述小样，没有绕过额度。
 

@@ -100,10 +100,12 @@ function app() {
     GD.store.save(state);
     return state;
   }
-  function resume(state) {
+  async function resume(state) {
     context.GD.store.save(state);
-    $(state.mode === "practice" ? "btnPracticeContinue" : "btnContinue").classList.remove("hidden");
-    click(state.mode === "practice" ? "btnPracticeContinue" : "btnContinue");
+    // 首页不再有「继续」按钮：点主入口后确认「继续上次的对局」
+    click(state.mode === "practice" ? "btnPractice" : "btnStart");
+    const yes = $("btnConfirmYes");
+    if (yes && !hidden(yes)) { yes.click(); await Promise.resolve(); await Promise.resolve(); }
   }
   const saved = (mode = "practice") => mode === "practice" ? context.GD.store.loadPractice() : context.GD.store.load();
   return { $, click, key, advance, fixture, resume, saved, memory, errors, document, GD: context.GD };
@@ -112,14 +114,46 @@ function app() {
 (async () => {
   {
     const a = app();
-    check("mode names are consistent and all DOM ids are unique", () => {
+    check("home screen is simplified: no difficulty picker and no continue buttons", () => {
       assert.match(a.$("btnStart").textContent, /^完整对局/);
       assert.match(a.$("btnPractice").textContent, /^快速一局/);
-      assert.match(a.$("btnPracticeContinue").textContent, /^继续快速一局/);
+      assert.equal(a.$("btnContinue"), null);
+      assert.equal(a.$("btnPracticeContinue"), null);
+      assert.equal(a.document.querySelector('input[name="homeDiff"]'), null);
+      assert(!a.document.body.textContent.includes("电脑难度"));
+      assert.equal(a.GD.store.loadSettings().difficulty, "hard"); // 默认最高难度
       assert(!a.document.body.textContent.includes("练习"));
       assert(!a.document.querySelector('input[name="setAuto"]'));
       const ids = [...a.document.querySelectorAll("[id]")].map((el) => el.id);
       assert.equal(new Set(ids).size, ids.length);
+    });
+  }
+  {
+    const a = app();
+    const state = a.fixture([[3, 9], [4, 10], [5, 11], [6, 12]], 0, "practice", "hard");
+    // 有完整对局存档时，点「完整对局」先弹确认
+    a.GD.store.save({ ...state, mode: "match" });
+    a.click("btnStart");
+    check("starting a mode with an unfinished save asks whether to continue it", () => {
+      assert(!a.$("confirmOverlay").classList.contains("hidden"));
+      assert.match(a.$("confirmTitle").textContent, /继续上次的对局/);
+    });
+    a.click("btnConfirmYes"); await a.advance(0);
+    check("confirming the prompt resumes the saved match instead of restarting", () => {
+      assert.equal(a.saved("match").matchId, state.matchId);
+    });
+    // 快速一局同理，且只询问自己的存档
+    a.click("btnPause"); a.click("btnPauseHome"); // 回到首页
+    a.GD.store.save(state);
+    a.click("btnPractice");
+    check("practice entry asks about the unfinished practice only", () => {
+      assert.match(a.$("confirmTitle").textContent, /继续上次的快速一局/);
+    });
+    a.click("btnConfirmNo"); await a.advance(0);
+    check("declining the prompt starts a fresh round at the highest difficulty", () => {
+      assert.notEqual(a.saved().matchId, state.matchId);
+      const s = a.GD.store.loadSettings();
+      assert.equal(s.difficulty, "hard");
     });
   }
   for (const difficulty of ["easy", "normal", "hard"]) {
@@ -133,7 +167,7 @@ function app() {
       requested.push({ seat, tier: result.metrics.tier, override: options?.tier });
       return result;
     };
-    a.resume(state); a.click("btnAuto");
+    await a.resume(state); a.click("btnAuto");
     releases.shift()(); await a.advance(0);
     check(difficulty + ": autopilot ignores legacy strategy and uses the current match difficulty", () => {
       assert.equal(requested[0].seat, 0); assert.equal(requested[0].tier, difficulty);
@@ -154,7 +188,7 @@ function app() {
     const otherKey = other === "match" ? "gd-save-v3" : "gd-practice-v1";
     const untouched = a.memory.get(otherKey);
     const state = a.fixture([[8, 8], [3, 4], [6, 6], [7, 9]], 1, mode);
-    a.resume(state);
+    await a.resume(state);
     check(mode + ": three primary actions, footer tools and top-right menu are available", () => {
       assert.equal(a.document.querySelectorAll(".action-bar button").length, 3);
       assert.equal(a.document.querySelectorAll(".secondary-actions button").length, 3);
@@ -212,7 +246,7 @@ function app() {
   for (const difficulty of ["easy", "normal", "hard"]) {
     const a = app();
     const state = a.fixture([[5, 5, 8, 8, 9, 10], [3, 4, 6], [7, 9, 11], [12, 12, 13]], 0, "practice", difficulty);
-    a.resume(state);
+    await a.resume(state);
     const original = a.GD.ai.recommend;
     let requestedTier, recommendation;
     a.GD.ai.recommend = (obs, options) => {
@@ -243,7 +277,7 @@ function app() {
     const state = a.fixture([[14, 13], [4, 4, 5], seat === 2 ? [17, 6, 7] : [6, 6, 7], [8, 8, 9]], seat);
     assert(a.GD.game.act(state, seat, [state.hands[seat][0]]).ok);
     while (state.awaiting.seat !== 0 && state.trick.target) assert(a.GD.game.act(state, state.awaiting.seat, null).ok);
-    a.resume(state);
+    await a.resume(state);
     check("target seat " + seat + ": restore highlights only live target; closed trick has none", () => {
       const marked = [...a.document.querySelectorAll(".is-target")];
       assert.equal(marked.length, state.trick.target ? 1 : 0);
@@ -305,14 +339,14 @@ function app() {
   {
     const a = app();
     const state = a.fixture([[5, 9, 13], [6, 10, 13], [7, 11, 13], [8, 12, 13]], 0);
-    const restore = () => {
+    const restore = async () => {
       if (a.$("homeOverlay").classList.contains("hidden")) {
         a.click("btnPause"); a.click("btnPauseHome");
       }
-      a.resume(state);
+      await a.resume(state);
     };
     for (let seat = 0; seat < 4; seat++) assert(a.GD.game.act(state, seat, [state.hands[seat][0]]).ok);
-    restore();
+    await restore();
     check("history shows the real ordered actions while central play has exactly one target", () => {
       const rows = [...a.$("historyList").children];
       assert.deepEqual(rows.map(row => Number(row.dataset.seat)), [0, 1, 2, 3]);
@@ -326,7 +360,7 @@ function app() {
     const nextOwnId = state.hands[0][0].id;
     assert(a.GD.game.act(state, 0, [state.hands[0][0]]).ok);
     assert(a.GD.game.act(state, 1, [state.hands[1][0]]).ok);
-    restore();
+    await restore();
     check("history preserves repeated actions from the same player and latest central target", () => {
       const rows = [...a.$("historyList").children];
       assert.deepEqual(rows.map(row => Number(row.dataset.seat)), [0, 1, 2, 3, 0, 1]);
@@ -335,7 +369,7 @@ function app() {
     });
     const start = state.trick.startLogIndex;
     delete state.trick.startLogIndex;
-    restore();
+    await restore();
     check("legacy saves without a trick boundary keep the genuine log and the actual target", () => {
       assert.equal(a.$("historyList").children.length, 6);
       assert.equal(a.$("activePlay").dataset.seat, "1");
@@ -343,7 +377,7 @@ function app() {
     });
     state.trick.startLogIndex = start;
     while (state.trick.target) assert(a.GD.game.act(state, state.awaiting.seat, null).ok);
-    restore();
+    await restore();
     check("trick close clears the active play while history retains the actual passes", () => {
       assert.equal(a.$("historyList").children.length, 9);
       assert.equal(a.$("tableCenter").querySelectorAll(".mini-card").length, 0);
@@ -358,7 +392,7 @@ function app() {
     let release;
     a.GD.wait = () => new Promise(resolve => { release = resolve; });
     a.GD.ai.decideAsync = async (s, seat) => ({ cards: [s.hands[seat][0]] });
-    a.resume(state);
+    await a.resume(state);
     a.$("handCards").lastElementChild.click(); a.click("btnPlay");
     for (let seat = 0; seat < 4; seat++) {
       if (seat) { release(); await a.advance(0); }
@@ -417,7 +451,7 @@ function app() {
       assert(a.GD.game.act(state, 0, [state.hands[0][0]]).ok);
       while (state.trick.target) assert(a.GD.game.act(state, state.awaiting.seat, null).ok);
     }
-    a.resume(state);
+    await a.resume(state);
     check("history caps at twelve actual events and keeps original sequence numbers across tricks", () => {
       const rows = [...a.$("historyList").children];
       assert.equal(rows.length, 12);
@@ -436,7 +470,7 @@ function app() {
   {
     const a = app();
     const state = a.fixture([[5, 6], [8, 9], [10, 11], [12, 13]], 0);
-    a.resume(state);
+    await a.resume(state);
     check("empty or illegal selections keep the primary Play action disabled", () => {
       assert(a.$("btnPlay").disabled);
       a.$("handCards").firstElementChild.click();
@@ -517,7 +551,7 @@ function app() {
     const a = app();
     a.GD.wait = () => new Promise(() => {}); // 保持电脑回合，单独验证展示时钟。
     const state = a.fixture([[3, 4, 5], [6, 7], [8, 9], [10, 11]]);
-    a.resume(state);
+    await a.resume(state);
     const clock = a.$("turn-clock-0"), seconds = () => clock.querySelector(".clock-value").textContent;
     const visibleClocks = () => [...a.document.querySelectorAll(".turn-clock:not(.hidden)")];
     check("only the current player starts with a 30-second clock", () => {
@@ -561,7 +595,7 @@ function app() {
   }
   for (const seat of [1, 2, 3]) {
     const a = app(); a.GD.wait = () => new Promise(() => {});
-    a.resume(a.fixture([[3, 4], [6, 7], [8, 9], [10, 11]], seat));
+    await a.resume(a.fixture([[3, 4], [6, 7], [8, 9], [10, 11]], seat));
     await a.advance(1000);
     check("seat " + seat + ": thinking computer owns the only running countdown", () => {
       const visible = [...a.document.querySelectorAll(".turn-clock:not(.hidden)")];
@@ -572,7 +606,7 @@ function app() {
   }
   {
     const a = app(); a.GD.wait = () => Promise.resolve(); a.GD.ai.decideAsync = async () => ({ cards: null });
-    a.resume(a.fixture([[3, 4, 5], [6, 7], [8, 9], [10, 11]]));
+    await a.resume(a.fixture([[3, 4, 5], [6, 7], [8, 9], [10, 11]]));
     await a.advance(12000);
     a.$("handCards").firstElementChild.click(); a.click("btnPlay");
     for (let i = 0; i < 4; i++) await a.advance(0);
@@ -584,28 +618,35 @@ function app() {
   }
   {
     const a = app(); a.click("btnHomeSettings");
-    check("voice controls default to enabled role voices with preview available", () => {
-      assert(a.$("setVoice").checked); assert.equal(a.$("setVoiceStyle").value, "roles"); assert(!a.$("btnVoicePreview").disabled);
-      assert.equal(a.$("btnVoicePreview").textContent, "试听四家");
-      assert(!a.$("voiceRoleHint").classList.contains("hidden"));
-      assert.equal(a.GD.VOICE_SEATS.length, 4); assert.equal(new Set(a.GD.VOICE_SEATS).size, 4);
+    check("settings panel keeps only sound and music controls", () => {
+      for (const id of ["setVoice", "setVoiceStyle", "seatVoiceSettings", "btnVoicePreview", "voiceRoleHint", "setMotion"])
+        assert.equal(a.$("" + id), null, id + " should be gone");
+      const s = a.GD.store.loadSettings();
+      assert.equal(s.voice, true);            // 报牌始终开启
+      assert.equal(s.reduceMotion, false);    // 动效全显示
+      assert.equal(s.voiceStyle, 'random');
+      const genders = s.seatVoices.map(v => v.gender);
+      assert.equal(genders.filter(g => g === 'female').length, 2);
+      assert.equal(new Set(genders).size, 2);
+      assert(!a.document.body.classList.contains('reduce-motion'));
     });
-    check("sound master disables voice controls and persists mute", () => {
+    check("sound master disables music controls and persists mute", () => {
       a.$("setSound").checked = false; a.$("setSound").onchange();
-      assert(!a.GD.store.loadSettings().sound); assert(a.$("setVoice").disabled); assert(a.$("btnVoicePreview").disabled);
+      assert(!a.GD.store.loadSettings().sound); assert(a.$("setMusic").disabled); assert(a.$("setMusicVolume").disabled);
     });
-    check("speech can be disabled independently while effects remain audible", () => {
+    check("sound can be re-enabled while speech stays on and motion stays full", () => {
       a.$("setSound").checked = true; a.$("setSound").onchange();
-      a.$("setVoice").checked = false; a.$("setVoice").onchange();
-      const s = a.GD.store.loadSettings(); assert(s.sound); assert(!s.voice); assert(a.$("setVoiceStyle").disabled);
-    });
-    check("selected voice style persists through the actual settings handler", () => {
-      a.$("setVoice").checked = true; a.$("setVoice").onchange();
-      for (const option of a.$("setVoiceStyle").querySelectorAll("option")) option.selected = option.value === "calm";
-      a.$("setVoiceStyle").onchange(); assert.equal(a.GD.store.loadSettings().voiceStyle, "calm");
-      assert.equal(a.$("btnVoicePreview").textContent, "试听四家"); assert(!a.$("voiceRoleHint").classList.contains("hidden"));
-      assert(a.GD.store.loadSettings().seatVoices.every(v=>v.gender==='male'));
+      const s = a.GD.store.loadSettings();
+      assert(s.sound); assert.equal(s.voice, true); assert.equal(s.reduceMotion, false);
+      assert.equal(s.voiceStyle, 'random'); assert.equal(s.seatVoices.filter(v => v.gender === 'female').length, 2);
       a.click("btnSettingsClose"); assert(!a.GD.sound.getVoiceState().active);
+    });
+    check("legacy voice-off and reduced-motion preferences are retired on load", () => {
+      const b = app();
+      b.GD.store.saveSettings({ voice: false, reduceMotion: true, sound: false, volume: .35 });
+      const s = b.GD.store.loadSettings();
+      assert.equal(s.sound, false); assert.equal(s.volume, .35);
+      assert.equal(s.voice, true); assert.equal(s.reduceMotion, false);
     });
   }
   for (const scene of [
@@ -631,7 +672,7 @@ function app() {
       return findBeats(hand, target, level);
     };
     a.GD.sound.announce = (result, options) => { received = { result, options }; return true; };
-    a.resume(state); a.click("btnPass");
+    await a.resume(state); a.click("btnPass");
     check("actual pass audio context handles " + scene.name, () => {
       assert(received); assert.equal(received.result.followed.seat, scene.leader);
       assert.equal(received.result.followed.play.value, 7);

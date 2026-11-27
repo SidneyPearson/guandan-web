@@ -169,7 +169,7 @@ function check(name, ok, extra) {
     await cdp.send("Page.navigate", { url: URL });
     await waitFor(() => cdp.eval("document.readyState").then((s) => s === "complete"));
     await sleep(600);
-    await cdp.click("#btnContinue");
+    await cdp.click("#btnStart");await cdp.click("#btnConfirmYes");
     await sleep(700);
     const resumedEnd = await cdp.eval(
       "!document.getElementById('matchEndOverlay').classList.contains('hidden')");

@@ -30,7 +30,7 @@ function fixture(seat, count) {
   }
   if (!GD.game.validateState(s)) throw Error('Invalid return-turn state');
   GD.store.save(s);
-  document.getElementById('btnContinue').click();
+  document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();
 }
 
 function geometry(seat) {
@@ -48,7 +48,7 @@ function advance() {
     throw Error('Cannot return turn to earlier player');
   }
   GD.store.save(s);
-  document.getElementById('btnContinue').click();
+  document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();
 }
 
 function inspect(seat, count) {

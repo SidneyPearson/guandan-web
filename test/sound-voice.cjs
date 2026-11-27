@@ -261,8 +261,14 @@ async function check(name,fn){await fn(fixture());n++;console.log('✓ '+name);}
   await check('all calls including straights use the selected character with natural timing',({context})=>{
     const m=JSON.parse(fs.readFileSync(path.join(root,'audio/voice/manifest.json'),'utf8'));
     const characters=JSON.parse(fs.readFileSync(path.join(root,'tools/voice-characters.json'),'utf8'));
-    assert.equal(m.engine,'Qwen3-TTS-12Hz-1.7B-CustomVoice');
+    assert.equal(m.engine,'Microsoft stock neural speech');
+    assert.equal(m.delivery,'standard-mandarin');
+    const seatGenders=context.GD.VOICE_PROFILES.map(p=>m.profiles[p].gender);
+    assert.equal(seatGenders.filter(g=>g==='female').length,2,'two female seats');
+    assert.equal(seatGenders.filter(g=>g==='male').length,2,'two male seats');
     for(const profile of context.GD.VOICE_PROFILES){
+      assert.equal(m.profiles[profile].locale,'zh-CN',profile+' standard Mandarin locale');
+      assert.match(m.profiles[profile].voice,/^zh-CN-[A-Za-z]+Neural$/,profile+' no dialect speaker');
       assert(m.clips[profile+'/steel'].durationMs>=250);
       assert(m.clips[profile+'/jokers'].durationMs>=450);
       assert(m.clips[profile+'/bomb-8'].durationMs>=450);

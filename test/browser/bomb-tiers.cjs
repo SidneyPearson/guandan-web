@@ -19,7 +19,7 @@ const fixture = `(size) => {
   const rest=GD.shuffle(pool,GD.mulberry32(182)),s=GD.game.newMatch('easy',{leader:0});
   s.hands=[bomb.concat(rest.splice(0,27-bomb.length)),rest.splice(0,27),rest.splice(0,27),rest];s.organize=true;
   if(!GD.game.validateState(s))throw Error('invalid bomb fixture');
-  window.__bombIds=bomb.map(c=>c.id);GD.store.save(s);document.getElementById('btnContinue').click();
+  window.__bombIds=bomb.map(c=>c.id);GD.store.save(s);document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();
   const original=GD.fx.act;GD.fx.act=req=>{window.__lastFX={...req,started:performance.now()};return original(req);};
 }`;
 const snapshot = `() => {

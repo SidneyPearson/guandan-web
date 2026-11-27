@@ -22,25 +22,25 @@ const out=path.resolve(__dirname,'../combo-evidence');fs.mkdirSync(out,{recursiv
     checks.offlinePageWorks=await cdp.eval('!!navigator.serviceWorker.controller&&GD.VOICE_PROFILES.length===4');
     await cdp.click('#btnHomeSettings');
     await cdp.eval('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))',true);
-    await cdp.eval('document.getElementById("setVoiceStyle").value="calm";document.getElementById("setVoiceStyle").dispatchEvent(new Event("change",{bubbles:true}));window.__media=null;const nativePlay=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__media=this;return nativePlay.apply(this,arguments);};document.getElementById("btnVoicePreview0").scrollIntoView({block:"center"});');
-    await cdp.click('#btnVoicePreview0');
+    await cdp.eval('GD.sound.setVoice(true,"calm",null);window.__media=null;const nativePlay=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__media=this;return nativePlay.apply(this,arguments);};document.getElementById("setSound").scrollIntoView({block:"center"});');
+    await cdp.eval('GD.sound.preview("calm")',true);
     await waitFor(()=>cdp.eval('window.__media&&new URL(__media.src).pathname.endsWith("/calm/preview.mp3")&&Number.isFinite(__media.duration)&&__media.currentTime>.02'),8000,20);
     checks.offlinePreviewDecoded=true;
     await cdp.screenshot(path.join(out,'voice-settings.png'));
     await cdp.eval('document.getElementById("setSound").scrollIntoView({block:"center"})');
     await cdp.click('#setSound');
-    checks.muteStopsAndDisables=await cdp.eval('!GD.sound.getVoiceState().active&&!GD.store.loadSettings().sound&&document.getElementById("btnVoicePreview").disabled');
+    checks.muteStopsAndDisables=await cdp.eval('!GD.sound.getVoiceState().active&&!GD.store.loadSettings().sound&&document.getElementById("setMusic").disabled');
     target.searchParams.set('offline-voices','2');
     await cdp.send('Page.navigate',{url:target.href});
     await waitFor(()=>cdp.eval('location.href==='+JSON.stringify(target.href)+'&&document.readyState==="complete"&&!!window.GD?.sound'));
-    checks.settingsPersist=await cdp.eval('!GD.store.loadSettings().sound&&GD.store.loadSettings().voiceStyle==="calm"&&!GD.sound.getVoiceState().active');
+    checks.settingsPersist=await cdp.eval('!GD.store.loadSettings().sound&&GD.store.loadSettings().voiceStyle==="random"&&!GD.sound.getVoiceState().active');
     const report={checks,exceptions:cdp.exceptions,consoleErrors:cdp.consoleErrors};
     fs.writeFileSync(path.join(out,'offline-report.json'),JSON.stringify(report,null,2)+'\n');
     console.log(JSON.stringify(checks));
     if(Object.values(checks).some(v=>!v)||cdp.exceptions.length)process.exitCode=1;
   }catch(error){
     await cdp.screenshot(path.join(out,'voice-offline-failure.png'));
-    console.log(await cdp.eval('JSON.stringify({url:location.href,secure:isSecureContext,voice:GD.sound.getVoiceState(),settings:GD.store.loadSettings(),media:window.__media&&{src:__media.src,time:__media.currentTime,duration:__media.duration,paused:__media.paused,error:__media.error&&{code:__media.error.code,message:__media.error.message}},button:document.getElementById("btnVoicePreview").getBoundingClientRect().toJSON(),disabled:document.getElementById("btnVoicePreview").disabled})'));
+    console.log(await cdp.eval('JSON.stringify({url:location.href,secure:isSecureContext,voice:GD.sound.getVoiceState(),settings:GD.store.loadSettings(),media:window.__media&&{src:__media.src,time:__media.currentTime,duration:__media.duration,paused:__media.paused,error:__media.error&&{code:__media.error.code,message:__media.error.message}},voiceToggle:document.getElementById("setSound").disabled})'));
     console.log(JSON.stringify({exceptions:cdp.exceptions,consoleErrors:cdp.consoleErrors}));
     throw error;
   }finally{cdp.close();await cdp.shutdown();}

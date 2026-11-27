@@ -18,7 +18,7 @@ const fixture = `(seat) => {
   GD.game.beginHandPlay(s, previous);
   const result = GD.game.act(s, previous, bomb);
   if (!result.ok || !GD.game.validateState(s)) throw Error('invalid clock fixture');
-  GD.store.save(s); document.getElementById('btnContinue').click();
+  GD.store.save(s); document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();
 }`;
 const inspect = `(seat) => {
   const $ = s => document.querySelector(s);

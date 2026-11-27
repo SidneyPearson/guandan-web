@@ -20,7 +20,7 @@ function fixture(tier,bomb){
   const original=GD.ai.decide;GD.ai.decide=(state,seat,opts)=>{
     const r=original(state,seat,opts);__calls.push({seat,tier:r.metrics.tier,override:opts?.tier,pass:!!r.pass});return r;
   };
-  GD.store.save(s);const button=document.getElementById('btnContinue');button.classList.remove('hidden');button.click();
+  GD.store.save(s);document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();
 }
 async function edition(url,width,height){
   const cdp=await launch(url,{width,height,autoplay:false}),cases=[];

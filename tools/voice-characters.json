@@ -1,22 +1,22 @@
 {
   "bright": {
-    "voice": "Vivian", "gender": "female", "character": "清亮女声",
-    "instruct": "自信俏皮的年轻女声，兴奋得意，有明亮锋芒。",
+    "voice": "zh-CN-XiaoxiaoNeural", "gender": "female", "character": "温和女声", "locale": "zh-CN",
+    "instruct": "标准普通话，吐字清晰自然，语气温和有精神，不带任何地方口音。",
     "lines": { "pass-0": "不要！", "pass-1": "过！", "pass-2": "先让一手！", "pass-3": "你们先出！", "pass-4": "这轮我过！", "pass-5": "先等等看！", "pass-unable-0": "要不起！", "pass-unable-1": "这牌跟不上！", "last1": "剩一张！", "last2": "剩两张！", "jiefeng-handoff": "交给你！", "jiefeng-reply": "接风，我来！" }
   },
   "bold": {
-    "voice": "Dylan", "gender": "male", "character": "有力男声",
-    "instruct": "豪爽有力的年轻男声，像真人牌友亮出绝招，兴奋得意。",
+    "voice": "zh-CN-YunjianNeural", "gender": "male", "character": "有力男声", "locale": "zh-CN",
+    "instruct": "标准普通话，声音厚实有力、节奏利落，不带任何地方口音。",
     "lines": { "pass-0": "不出！", "pass-1": "过牌！", "pass-2": "这手先过！", "pass-3": "你先来！", "pass-4": "先让你一手！", "pass-5": "这轮不跟！", "pass-unable-0": "这手要不起！", "pass-unable-1": "这牌要不起！", "last1": "报单！", "last2": "还剩两张！", "jiefeng-handoff": "队友，接风！", "jiefeng-reply": "收到，继续！" }
   },
   "spark": {
-    "voice": "Serena", "gender": "female", "character": "俏皮女声",
-    "instruct": "开朗活泼的年轻女声，聪明俏皮，亮牌时带着胜券在握的兴奋。",
-    "lines": { "pass-0": "我不要！", "pass-1": "过！", "pass-2": "先让你出！", "pass-3": "你们接着来！", "pass-4": "这手我先过！", "pass-5": "先歇一手！", "pass-unable-0": "哎，要不起！", "pass-unable-1": "跟不上啦！", "last1": "就一张！", "last2": "就两张！", "jiefeng-handoff": "靠你了！", "jiefeng-reply": "好嘞，我接！" }
+    "voice": "zh-CN-XiaoyiNeural", "gender": "female", "character": "轻快女声", "locale": "zh-CN",
+    "instruct": "标准普通话，清亮轻快、吐字利落，不带任何地方口音。",
+    "lines": { "pass-0": "我不要！", "pass-1": "过！", "pass-2": "先让你出！", "pass-3": "你们接着来！", "pass-4": "这手我先过！", "pass-5": "先歇一手！", "pass-unable-0": "要不起！", "pass-unable-1": "跟不上啦！", "last1": "就一张！", "last2": "就两张！", "jiefeng-handoff": "靠你了！", "jiefeng-reply": "好，我接！" }
   },
   "calm": {
-    "voice": "Uncle_Fu", "gender": "male", "character": "沉稳普通话男声", "locale": "zh-CN",
-    "instruct": "沉稳自然的成年男声，音色厚实，使用清晰的标准普通话报牌，语气有精神，收尾干脆。",
+    "voice": "zh-CN-YunyangNeural", "gender": "male", "character": "沉稳男声", "locale": "zh-CN",
+    "instruct": "标准普通话，沉稳清晰、收尾干脆，不带任何地方口音。",
     "lines": { "pass-0": "这手过！", "pass-1": "我过！", "pass-2": "先不跟了！", "pass-3": "你先出！", "pass-4": "这轮先过！", "pass-5": "我等下一手！", "pass-unable-0": "要不起！", "pass-unable-1": "这牌管不了！", "last1": "最后一张！", "last2": "还有两张！", "jiefeng-handoff": "接好了！", "jiefeng-reply": "好，我接！" }
   }
 }

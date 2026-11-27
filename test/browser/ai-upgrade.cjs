@@ -20,7 +20,7 @@ async function edition(url,width,height){
       };
       GD.wait=()=>new Promise(resolve=>__waiters.push(resolve));
       const s=GD.game.newMatch('hard',{leader:0,rand:GD.mulberry32(422),stratSeed:422});
-      GD.store.save(s);document.getElementById('btnContinue').classList.remove('hidden');document.getElementById('btnContinue').click();
+      GD.store.save(s);document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();
     })()`);
     await c.click('#btnAuto');await waitFor(()=>c.eval('__waiters.length===1'));
     await c.eval('__waiters.shift()()');await waitFor(()=>c.eval('__calls.length>=1'));

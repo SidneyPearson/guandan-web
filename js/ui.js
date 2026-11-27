@@ -4,6 +4,7 @@
   const $ = (id) => document.getElementById(id);
 
   const NAMES = GD.tableTools.seats.map((s) => s.name);
+  const LOCAL_NAMES = NAMES.slice();
   const RANK_WORDS = ["头游", "二游", "三游", "四游"];
   const CARD_BY_ID = new Map(GD.buildDeck().map((c) => [c.id, c]));
 
@@ -71,20 +72,65 @@
       renderCard: cardEl, cardsById: CARD_BY_ID, names: NAMES });
     turnClock = GD.createTurnClock({ roots: [0, 1, 2, 3].map((seat) => $("turn-clock-" + seat)), names: NAMES });
     bindStatic();
+    installModalClosers();
     applyUISettings();
     $("homeVersion").textContent = GD.VERSION;
     renderRules();
-    const s = GD.store.loadSettings();
-    document.querySelectorAll('input[name="homeDiff"]').forEach(
-      (r) => (r.checked = r.value === s.difficulty));
-    refreshContinueEntry();
+    show("homeOverlay");
+    if (GD.online) GD.online.mount({ receive: receiveOnline, leave: leaveOnline,
+      connection: () => { if (state?.online) { renderSeats(); updateButtons(); } },
+      refresh: () => { if (state?.online) updateButtons(); }, toast });
+  }
+
+  function receiveOnline(snapshot) {
+    const previous = state, room = snapshot.room;
+    const first = !previous?.online || previous.roomCode !== room.code || previous.onlineMode !== room.mode;
+    const newHand = first || previous.handId !== snapshot.game.handId;
+    state = GD.onlineView.hydrate(snapshot.game, room);
+    // 联机新一场：同样每局随机 2 男 2 女（由服务端新 matchId 触发，不依赖本地按钮）。
+    if (first || previous.matchId !== state.matchId) shuffleSeatGenders();
+    state.serverClockOffset = snapshot.serverTime - Date.now();
+    state.organize = !newHand && !!previous.organize;
+    if (state.phase === "handEnd" || state.phase === "matchEnd") GD.stats.recordHand(state);
+    if (state.phase === "matchEnd") GD.stats.recordMatch(state);
+    NAMES[0] = "你";
+    for (let seat = 1; seat < 4; seat++) {
+      const p = room.seats[(seat + room.ownSeat) % 4];
+      NAMES[seat] = p.nickname;
+      $("seat-" + seat).querySelector(".seat-name").textContent = p.nickname + (seat === 2 ? " · 队友" : " · 对手") +
+        (p.bot ? " · 电脑" : !p.connected ? " · 掉线" : "");
+    }
+    if (newHand) {
+      hide("settleOverlay"); hide("matchEndOverlay");
+      seatPlayView.clear(); historyView.close(); turnClock.clear(); GD.fx?.cancel();
+    }
+    resetTemp();
+    const actor = state.awaiting?.seat;
+    if (actor != null) {
+      const p = room.seats[(actor + room.ownSeat) % 4];
+      thinkingSeat = p.bot || p.autoPilot ? actor : -1;
+    }
+    if (!first && !newHand && snapshot.action) afterAct(snapshot.action);
+    if (first) enterGame();
+    else { renderAll(); kick(); if (newHand) dealSound(); }
+    GD.online.updateNextButtons();
+  }
+
+  function leaveOnline() {
+    if (!state?.online) return;
+    state = null;
+    NAMES.splice(0, 4, ...LOCAL_NAMES);
+    for (let seat = 1; seat < 4; seat++) $("seat-" + seat).querySelector(".seat-name").textContent =
+      seat === 2 ? "对家 · 队友" : (seat === 1 ? "东家" : "西家") + " · 电脑";
+    resetTemp(); hideAllOverlays(); seatPlayView.clear(); turnClock.clear(); GD.fx?.cancel();     GD.sound.cancel();
+    $("btnNew").classList.remove("hidden");
+    for (const name of ["btnSettleNext", "btnPracticeAgain", "btnMatchRestart"]) $(name).disabled = false;
+    $("btnPauseHome").textContent = "回首页";
     show("homeOverlay");
   }
 
-  function homeDiff() {
-    const el = document.querySelector('input[name="homeDiff"]:checked');
-    return el ? el.value : "normal";
-  }
+  /* 电脑难度固定为最高档：首页不再提供选择。 */
+  const LOCAL_DIFFICULTY = "hard";
   function saveDiff(diff) {
     const s = GD.store.loadSettings();
     s.difficulty = diff;
@@ -92,11 +138,15 @@
     settings = s;
   }
 
-  function refreshContinueEntry() {
-    // 有存档（含损坏/旧版）就显示入口；点击后再按具体情况处理，
-    // 否则坏档会把玩家困在首页无法重开
-    $("btnContinue").classList.toggle("hidden", !GD.store.hasRaw());
-    $("btnPracticeContinue").classList.toggle("hidden", !GD.store.hasPractice());
+  /* 从存档恢复对局；返回是否成功。坏档/旧档由调用方决定后续。 */
+  function resumeSaved(mode) {
+    const res = mode === "practice" ? GD.store.loadPractice() : GD.store.load();
+    if (!res || res.error) return false;
+    state = res;
+    state.paused = false; // 从首页回来时解除暂停
+    noteSaveResult(GD.store.save(state));
+    enterGame(); // 恢复对局：不触发发牌音
+    return true;
   }
 
   function resetTemp() {
@@ -148,84 +198,46 @@
     });
 
     $("btnStart").onclick = () => {
-      const diff = homeDiff();
-      const go = () => {
-        saveDiff(diff);
+      const startNew = () => {
+        saveDiff(LOCAL_DIFFICULTY);
         GD.store.clearLegacy(); // 已确认覆盖：旧规则存档不再保留
-        state = GD.game.newMatch(diff);
+        shuffleSeatGenders();
+        state = GD.game.newMatch(LOCAL_DIFFICULTY);
         noteSaveResult(GD.store.lastSave);
         enterGame();
         dealSound();
       };
-      if (GD.store.hasRaw()) {
-        askConfirm("开始新游戏", "已有整场进度，开始新游戏将覆盖当前存档，确定吗？").then((yes) => {
-          if (yes) go();
-        });
-      } else go();
+      if (!GD.store.hasRaw()) { startNew(); return; }
+      const res = GD.store.load();
+      if (res && !res.error) {
+        // 有未完成的完整对局：先问继续还是重开
+        askConfirm("继续上次的对局？", "上次的完整对局还没打完。点「确定」接着打，点「取消」重新开一局（会覆盖上次进度）。")
+          .then((v) => { if (v === true) resumeSaved("match"); else if (v === false) startNew(); });
+        return;
+      }
+      toast("旧存档无法继续，已为你开新的一局");
+      startNew();
     };
 
     $("btnPractice").onclick = () => {
-      const diff = homeDiff();
-      const go = () => {
-        saveDiff(diff);
-        state = GD.game.newPractice(diff);
+      const startNew = () => {
+        saveDiff(LOCAL_DIFFICULTY);
+        shuffleSeatGenders();
+        state = GD.game.newPractice(LOCAL_DIFFICULTY);
         noteSaveResult(GD.store.lastSave);
         enterGame();
         dealSound();
       };
-      // 练习与整场存档相互独立：覆盖确认只针对练习存档
-      if (GD.store.hasPractice()) {
-        askConfirm("快速一局", "已有快速一局进度，新开将覆盖它（完整对局存档不受影响），确定吗？")
-          .then((yes) => { if (yes) go(); });
-      } else go();
-    };
-
-    $("btnContinue").onclick = () => {
-      const res = GD.store.load();
-      if (res && res.error) {
-        const text = res.error === "oldversion"
-          ? "检测到旧版本的存档，规则已更新无法继续，是否开始新游戏？"
-          : "存档已损坏无法读取，是否开始新游戏？";
-        askConfirm("无法继续", text).then((yes) => {
-          if (yes) {
-            const diff = homeDiff();
-            saveDiff(diff);
-            GD.store.clearLegacy(); // 玩家确认重开：旧档此刻才删除
-            state = GD.game.newMatch(diff);
-            noteSaveResult(GD.store.lastSave);
-            enterGame();
-            dealSound();
-          }
-        });
-        return;
-      }
-      if (!res) return;
-      state = res;
-      state.paused = false; // 从首页回来时解除暂停
-      noteSaveResult(GD.store.save(state));
-      enterGame(); // 恢复对局：不触发发牌音
-    };
-
-    $("btnPracticeContinue").onclick = () => {
+      // 练习与整场存档相互独立：只询问快速一局自己的存档
+      if (!GD.store.hasPractice()) { startNew(); return; }
       const res = GD.store.loadPractice();
-      if (res && res.error) {
-        askConfirm("无法继续", "快速一局存档已损坏，是否重新开始？").then((yes) => {
-          if (!yes) return;
-          const diff = homeDiff();
-          saveDiff(diff);
-          GD.store.clearPractice();
-          state = GD.game.newPractice(diff);
-          noteSaveResult(GD.store.lastSave);
-          enterGame();
-          dealSound();
-        });
+      if (res && !res.error) {
+        askConfirm("继续上次的快速一局？", "上次的快速一局还没打完。点「确定」接着打，点「取消」重新开一局（完整对局存档不受影响）。")
+          .then((v) => { if (v === true) resumeSaved("practice"); else if (v === false) startNew(); });
         return;
       }
-      if (!res) return;
-      state = res;
-      state.paused = false;
-      noteSaveResult(GD.store.save(state));
-      enterGame();
+      toast("旧的快速一局存档无法继续，已为你开新的一局");
+      startNew();
     };
 
     $("btnHomeRules").onclick = () => openRules();
@@ -252,6 +264,7 @@
       toggleRecorder(false);
       historyView.close();
       if (!state) return;
+      if (state.online) { show("pauseOverlay"); $("btnResume").focus(); return; }
       state.paused = true;
       noteSaveResult(GD.store.save(state));
       thinkingSeat = -1;
@@ -271,17 +284,18 @@
       $("btnPause").focus();
     };
     $("btnPauseHome").onclick = () => {
+      if (state?.online) { hide("pauseOverlay"); GD.online.open(state.onlineMode); return; }
       hide("pauseOverlay");
       state.paused = true; // 回首页期间暂停一切
       noteSaveResult(GD.store.save(state));
       if (GD.fx) GD.fx.cancel();
       GD.sound.cancel();
       show("homeOverlay");
-      refreshContinueEntry();
     };
 
     $("btnNew").onclick = () => {
       if (!state) return;
+      if (state.online) return;
       const practice = state.mode === "practice";
       const title = practice ? "重开快速一局" : "重开完整对局";
       const text = practice
@@ -290,6 +304,7 @@
       askConfirm(title, text).then((yes) => {
         if (!yes) return;
         const diff = state.difficulty;
+        shuffleSeatGenders();
         if (practice) state = GD.game.newPractice(diff);
         else {
           GD.store.clearLegacy();
@@ -302,7 +317,8 @@
     };
 
     $("btnMatchRestart").onclick = () => {
-      const diff = state ? state.difficulty : "normal";
+      if (state?.online) { GD.online.action("next"); return; } // 联机在 receiveOnline 里按新 matchId 随机
+      const diff = state ? state.difficulty : LOCAL_DIFFICULTY;
       GD.store.clearLegacy();
       state = GD.game.newMatch(diff);
       noteSaveResult(GD.store.lastSave);
@@ -310,23 +326,23 @@
       dealSound();
     };
     $("btnMatchHome").onclick = () => {
+      if (state?.online) { GD.online.leave(); return; }
       hide("matchEndOverlay");
       state.paused = true;
       noteSaveResult(GD.store.save(state));
       if (GD.fx) GD.fx.cancel();
       GD.sound.cancel();
       show("homeOverlay");
-      refreshContinueEntry();
     };
 
     $("btnSettleNext").onclick = () => {
+      if (state?.online) { GD.online.action("next"); return; } // 同一场的下一副不换声线
       hide("settleOverlay");
       if (state.mode === "practice") {
         // 快速一局结束回首页（存档保留，可从继续入口回看结果）
         state.paused = true;
         noteSaveResult(GD.store.save(state));
         show("homeOverlay");
-        refreshContinueEntry();
         return;
       }
       noteSaveResult(GD.game.continueAfterHand(state));
@@ -344,7 +360,9 @@
     };
 
     $("btnPracticeAgain").onclick = () => {
+      if (state?.online) { GD.online.action("next"); return; }
       hide("settleOverlay");
+      shuffleSeatGenders();
       state = GD.game.newPractice(state.difficulty);
       noteSaveResult(GD.store.lastSave);
       enterGame();
@@ -357,6 +375,7 @@
     $("btnClear").onclick = () => { selected = new Set(); clearHint(); renderHand(); updateButtons(); };
     $("btnAuto").onclick = () => {
       if (!state || $("btnAuto").disabled) return;
+      if (state.online) { GD.online.action("autopilot"); return; }
       state.autoPilot = !state.autoPilot;
       noteSaveResult(GD.store.save(state));
       selected = new Set();
@@ -407,65 +426,38 @@
     GD.sound.setVolume(settings.volume);
     GD.sound.setVoice(settings.voice, settings.voiceStyle,settings.seatVoices);
     GD.music.configure(settings.music, settings.musicVolume);
-    document.body.classList.toggle("reduce-motion", !!settings.reduceMotion);
     if (state) renderAutoTag();
   }
 
+  /* 每局开始时重新洗声线：仅默认偏好下（未手动调整过四家）随机 2 男 2 女、四个普通话音色各不相同。 */
+  function shuffleSeatGenders() {
+    const cur = GD.store.loadSettings();
+    if (cur.voiceStyle !== "random") return; // 每家分别设置 / 旧版全体男声女声：固定不洗
+    cur.seatVoices = GD.voicePreferences.randomBalanced();
+    GD.store.saveSettings(cur);
+    settings = cur;
+    GD.sound.setVoice(cur.voice !== false, cur.voiceStyle, cur.seatVoices);
+  }
+
   function bindSettingsInputs() {
-    const list=$('seatVoiceSettings');
-    for(let seat=0;seat<4;seat++){
-      const row=GD.el('div','voice-seat-row');row.setAttribute('role','group');row.setAttribute('aria-label',NAMES[seat]+'的报牌声线');
-      const name=GD.el('strong','voice-seat-name',NAMES[seat]);
-      const language=GD.el('select','voice-seat-language');language.id='setVoiceLanguage'+seat;language.setAttribute('aria-label',NAMES[seat]+'的语言');
-      for(const item of GD.voicePreferences.languages){const option=GD.el('option','',item.name);option.value=item.id;language.appendChild(option);}
-      const gender=GD.el('select','voice-seat-gender');gender.id='setVoiceGender'+seat;gender.setAttribute('aria-label',NAMES[seat]+'的性别');
-      for(const [value,label]of [['female','女声'],['male','男声']]){const option=GD.el('option','',label);option.value=value;gender.appendChild(option);}
-      const preview=GD.el('button','btn','试听');preview.id='btnVoicePreview'+seat;preview.type='button';preview.setAttribute('aria-label','试听'+NAMES[seat]+'的声线');
-      const status=GD.el('span','voice-seat-status');status.id='voiceStatus'+seat;status.setAttribute('role','status');
-      for(const el of [name,language,gender,preview,status])row.appendChild(el);
-      list.appendChild(row);
-    }
-    const handler = function(event) {
-      const target=event?.target||this;
+    const handler = function() {
       const cur = GD.store.loadSettings();
       cur.sound = $("setSound").checked;
-      cur.voice = $("setVoice").checked;
-      cur.voiceStyle = $("setVoiceStyle").value;
-      cur.seatVoices=GD.voicePreferences.normalize([0,1,2,3].map(seat=>({
-        language:$('setVoiceLanguage'+seat).value,gender:$('setVoiceGender'+seat).value,
-      })));
-      if(target?.id==='setVoiceStyle'&&cur.voiceStyle!=='roles'){
-        cur.seatVoices=cur.seatVoices.map(v=>({...v,gender:cur.voiceStyle==='bright'?'female':'male'}));
-      }else if(target?.classList?.contains('voice-seat-language')||target?.classList?.contains('voice-seat-gender')){
-        cur.voiceStyle='roles';$('setVoiceStyle').value='roles';
-      }
       cur.volume = Number($("setVolume").value);
       cur.music = $("setMusic").checked;
       cur.musicVolume = Number($("setMusicVolume").value);
-      cur.reduceMotion = $("setMotion").checked;
       GD.store.saveSettings(cur);
       settings = cur;
       GD.sound.setMuted(!cur.sound);
       GD.sound.setVolume(cur.volume);
-      GD.sound.setVoice(cur.voice, cur.voiceStyle,cur.seatVoices);
+      GD.sound.setVoice(cur.voice, cur.voiceStyle, cur.seatVoices);
       GD.music.configure(cur.music, cur.musicVolume);
       updateVoiceControls(cur);
       if (cur.sound) GD.sound.play("click");
-      document.body.classList.toggle("reduce-motion", cur.reduceMotion);
       if (state) renderAutoTag();
     };
     $("setSound").onchange = handler;
-    $("setVoice").onchange = handler;
-    $("setVoiceStyle").onchange = handler;
     $("setMusic").onchange = handler;
-    $("btnVoicePreview").onclick = () => GD.sound.preview($("setVoiceStyle").value);
-    for(let seat=0;seat<4;seat++){
-      $('setVoiceLanguage'+seat).onchange=handler;$('setVoiceGender'+seat).onchange=handler;
-      $('btnVoicePreview'+seat).onclick=()=>{
-        if(!GD.sound.previewSeat(seat))toast('这组声线的语音素材尚未就绪');
-      };
-    }
-    $("setMotion").onchange = handler;
     $("setVolume").oninput = handler;
     $("setMusicVolume").oninput = handler;
   }
@@ -473,39 +465,15 @@
   function fillSettings() {
     const s = GD.store.loadSettings();
     $("setSound").checked = !!s.sound;
-    $("setVoice").checked = s.voice !== false;
-    $("setVoiceStyle").value = s.voiceStyle || "roles";
-    GD.voicePreferences.normalize(s.seatVoices,s.voiceStyle).forEach((v,seat)=>{
-      $('setVoiceLanguage'+seat).value=v.language;$('setVoiceGender'+seat).value=v.gender;
-    });
     $("setVolume").value = s.volume;
     $("setMusic").checked = s.music;
     $("setMusicVolume").value = s.musicVolume;
-    $("setMotion").checked = !!s.reduceMotion;
     updateVoiceControls(s);
   }
 
   function updateVoiceControls(s) {
     $("setMusic").disabled = !s.sound;
     $("setMusicVolume").disabled = !s.sound || !s.music;
-    $("setVoice").disabled = !s.sound;
-    $("setVoiceStyle").disabled = !s.sound || s.voice === false;
-    let ready=0;
-    GD.voicePreferences.normalize(s.seatVoices,s.voiceStyle).forEach((v,seat)=>{
-      const route=GD.voicePreferences.resolve(seat,v),disabled=!s.sound||s.voice===false;
-      const language=$('setVoiceLanguage'+seat),gender=$('setVoiceGender'+seat);
-      language.value=v.language;gender.value=v.gender;language.disabled=disabled;gender.disabled=disabled;
-      $('btnVoicePreview'+seat).disabled=disabled||!s.volume||!route.ready;
-      const pack=GD.VOICE_PACKS?.[route.profile];
-      const status=$('voiceStatus'+seat);status.textContent=route.ready?(pack?.reviewStatus==='unreviewed'?'新试音，待试听':'已内置，可离线播放'):
-        (pack?.reviewStatus==='rejected'?'待补充（旧素材未通过试听）':'待补充该语言的'+route.genderName+'素材');
-      status.dataset.ready=String(route.ready);if(route.ready)ready++;
-    });
-    $("btnVoicePreview").disabled = !s.sound || s.voice === false || !s.volume || !ready;
-    $("btnVoicePreview").textContent = "试听四家";
-    $("voiceRoleHint").textContent=ready===4?'各家语言和性别分别保存，试听与实际报牌一致。':
-      '已就绪 '+ready+'/4 家。待补充的声线暂不报牌，选择会保留，不会自动换成普通话。';
-    $("voiceRoleHint").classList.remove('hidden');
   }
 
   function openPanel(which) {
@@ -540,7 +508,7 @@
     settingsFrom = null;
     applyUISettings();
     if (from === "pause") show("pauseOverlay");
-    else if (from === "home") { show("homeOverlay"); refreshContinueEntry(); }
+    else if (from === "home") { show("homeOverlay"); }
     else modalResume();
     restoreFocus();
   }
@@ -577,7 +545,7 @@
     const from = statsFrom;
     statsFrom = null;
     if (from === "pause") show("pauseOverlay");
-    else if (from === "home") { show("homeOverlay"); refreshContinueEntry(); }
+    else if (from === "home") { show("homeOverlay"); }
     else modalResume();
     restoreFocus();
   }
@@ -603,6 +571,7 @@
   }
   /* ================= 弹窗暂停 ================= */
   function modalPauseGame() {
+    if (state?.online) return;
     if (state && !state.paused) {
       state.paused = true;
       modalPause = true;
@@ -646,12 +615,13 @@
     rulesFrom = null;
     // 关闭后精确回到来源层
     if (from === "pause") show("pauseOverlay");
-    else if (from === "home") { show("homeOverlay"); refreshContinueEntry(); }
+    else if (from === "home") { show("homeOverlay"); }
     else modalResume(); // 对局中打开：恢复打开前的运行状态
     restoreFocus();
   }
 
   function onKeydown(e) {
+    if (GD.online?.dialogOpen) return;
     if (e.key === "Escape" && !$("recorderPanel").classList.contains("hidden")) {
       e.preventDefault(); toggleRecorder(false); $("btnRecorder").focus(); return;
     }
@@ -727,7 +697,7 @@
   function playActionSound(r) {
     if (!settings.sound) return;
     let canBeat;
-    if (settings.voice && r.kind === "pass" && r.followed &&
+    if (settings.voice && (!state.online || r.seat === 0) && r.kind === "pass" && r.followed &&
         r.followed.seat % 2 !== r.seat % 2 && !(r.event && r.event.type === "jiefeng")) {
       // 区分真的“要不起”和主动过牌；仅用当前说话者自己的手牌判断。
       try { canBeat = GD.rules.findBeats(state.hands[r.seat], r.followed.play, state.currentLevel).length > 0; }
@@ -791,8 +761,8 @@
       mode: settings.fx || "full",
       // 快速档缩短，慢速略放宽，标准 1
       speedMul: settings.speed === "fast" ? 0.62 : settings.speed === "slow" ? 1.15 : 1,
-      reduceMotion: !!settings.reduceMotion,
-      ending: state.phase === "handEnd",
+      reduceMotion: false, // 设置里已移除「减少动效」，默认动效全显示
+      ending: state.phase === "handEnd" || (state.online && state.phase === "matchEnd"),
       jiefeng: jie,
     });
   }
@@ -801,6 +771,7 @@
     if (!isHumanTurn()) return;
     const cards = state.hands[0].filter((c) => selected.has(c.id));
     if (!cards.length) return toast("请先选择要出的牌");
+    if (state.online) { GD.online.action("play", { ids: cards.map(c => c.id) }); return; }
     const r = GD.game.act(state, 0, cards);
     if (!r.ok) return toast(r.reason);
     afterAct(r);
@@ -811,6 +782,7 @@
 
   function humanPass() {
     if (!isHumanTurn() || state.awaiting.kind !== "follow") return;
+    if (state.online) { GD.online.action("pass"); return; }
     const r = GD.game.act(state, 0, null);
     if (!r.ok) return toast(r.reason);
     afterAct(r);
@@ -875,13 +847,20 @@
   }
 
   function isHumanTurn() {
-    return state && state.phase === "play" && state.awaiting && state.awaiting.seat === 0;
+    return state && state.phase === "play" && state.awaiting && state.awaiting.seat === 0 &&
+      (!state.online || (GD.online.connected && !GD.online.busy && !GD.online.dialogOpen));
   }
 
   /* ================= 节奏驱动 ================= */
   function kick() {
     if (unloading || !$("table")) return; // 卸载中或牌桌节点尚/已不存在：不推进不渲染
     if (!state || state.paused) return;
+    if (state.online) {
+      if (state.phase === "handEnd") showSettle();
+      else if (state.phase === "matchEnd") state.mode === "practice" ? showPracticeEnd() : showMatchEnd();
+      GD.online.updateNextButtons();
+      return;
+    }
     if (state.phase === "handEnd") {
       if (state.mode === "practice") {
         // 练习：一副即终局（此处完成战绩计数，刷新恢复同样幂等）
@@ -1039,6 +1018,14 @@
   }
 
   function handClickInTribute(card) {
+    if (state.online) {
+      if (!GD.online.connected || GD.online.busy || state.autoPilot) return;
+      const t = state.tribute, pair = t.pairs[t.idx];
+      if (!pair || t.anti) return;
+      if (t.stage === "give" && pair.from === 0) GD.online.action("give", { ids: [card.id] });
+      else if (t.stage === "return" && pair.to === 0) GD.online.action("return", { ids: [card.id] });
+      return;
+    }
     const t = state.tribute;
     let rr = null;
     if (t.stage === "give") {
@@ -1087,6 +1074,10 @@
     if (unloading || !$("table")) return;
     $("table").dataset.phase = state.phase;
     $("btnNew").textContent = state.mode === "practice" ? "重开快速一局" : "重开完整对局";
+    $("btnNew").classList.toggle("hidden", !!state.online);
+    $("btnPauseHome").textContent = state.online ? "返回房间" : "回首页";
+    document.querySelector("#pauseOverlay .menu-note").textContent = state.online ? "联机牌局继续进行，菜单仅影响当前页面" : "对局已暂停，进度已自动保存";
+    $("btnPause").title = state.online ? "打开菜单，联机牌局继续进行" : "打开菜单并暂停";
     kickKey = "";
     renderLevels();
     renderSeats();
@@ -1210,7 +1201,8 @@
     el.classList.toggle("your-turn", !paused && seat === 0);
     el.classList.toggle("is-thinking", !paused && thinkingSeat === seat && seat >= 0);
     el.classList.toggle("is-paused", !!paused);
-    if (paused) el.textContent = "对局已暂停";
+    if (state.online && !GD.online.connected) el.textContent = "正在恢复连接 · 暂不可操作";
+    else if (paused) el.textContent = "对局已暂停";
     else if (state.phase === "tribute") {
       el.textContent = state.tribute.anti ? "抗贡 · 等待开局"
         : `${NAMES[seat]}正在${state.tribute.stage === "give" ? "进贡" : "还贡"}`;
@@ -1273,7 +1265,8 @@
   // 手牌操作可用：玩家回合出牌阶段，非托管/暂停/弹窗
   function canHandPick() {
     return !!state && state.phase === "play" && !!state.awaiting &&
-      state.awaiting.seat === 0 && !state.autoPilot && !state.paused && !activeModal;
+      state.awaiting.seat === 0 && !state.autoPilot && !state.paused && !activeModal &&
+      (!state.online || (GD.online.connected && !GD.online.busy && !GD.online.dialogOpen));
   }
 
   // 当前屏幕上的手牌顺序（含理牌顺序），身份一律以 id 保持
@@ -1544,7 +1537,7 @@
 
   function scrollHand(direction) {
     const box = $("handCards");
-    const reduced = settings.reduceMotion || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     box.scrollBy({ left: direction * box.clientWidth * .75, behavior: reduced ? "auto" : "smooth" });
   }
 
@@ -1640,6 +1633,7 @@
     $("btnAuto").classList.toggle("btn-primary", !!state.autoPilot);
     // 出完后不能开启托管；此前已开启的仍可取消，避免下一副继续代打。
     $("btnAuto").disabled = state.phase === "play" && state.finished.includes(0) && !state.autoPilot;
+    if (state.online && (!GD.online.connected || GD.online.busy)) $("btnAuto").disabled = true;
     if (humanPlayTurn) {
       const cards = state.hands[0].filter((c) => selected.has(c.id));
       if (cards.length) {
@@ -1893,6 +1887,37 @@
   }
 
   /* ================= 通用部件 ================= */
+  /* 所有弹窗右上角的关闭按钮：外观统一。
+   * 纯信息类弹窗（规则/设置/战绩）直接复用原有关闭动作；
+   * 确认弹窗的 × 是「只关掉，不做选择」，由 askConfirm 单独接管，
+   * 绝不能等同于「取消」——首页的取消语义是「重新开一局」。 */
+  const MODAL_CLOSERS = [
+    { overlay: "rulesOverlay", action: "btnRulesClose", label: "关闭规则" },
+    { overlay: "settingsOverlay", action: "btnSettingsClose", label: "关闭设置" },
+    { overlay: "statsOverlay", action: "btnStatsClose", label: "关闭战绩" },
+    { overlay: "pauseOverlay", action: "btnResume", label: "关闭菜单，继续游戏" },
+    { overlay: "settleOverlay", action: "btnSettleNext", label: "关闭结算" },
+    { overlay: "matchEndOverlay", action: "btnMatchHome", label: "关闭结算" },
+    { overlay: "confirmOverlay", label: "关闭（不做选择）", dismiss: true },
+  ];
+  function installModalClosers() {
+    for (const { overlay, action, label, dismiss } of MODAL_CLOSERS) {
+      const panel = $(overlay)?.querySelector(".panel");
+      if (!panel || panel.querySelector(".modal-close")) continue;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "modal-close";
+      btn.dataset.closeFor = overlay;
+      /* 不进 Tab 循环：弹窗内已有等价按钮（取消/完成/继续），键盘用户用 Esc 关闭，
+       * 关闭键主要服务于鼠标与触屏，避免打乱既有的焦点顺序。 */
+      btn.tabIndex = -1;
+      btn.setAttribute("aria-label", label);
+      btn.title = label;
+      btn.textContent = "\u00d7";
+      if (!dismiss) btn.addEventListener("click", () => { const target = $(action); if (target) target.click(); });
+      panel.appendChild(btn);
+    }
+  }
   let toastTimer = null;
   function toast(msg) {
     const t = $("toast");
@@ -1921,15 +1946,19 @@
       show("confirmOverlay");
       const yes = $("btnConfirmYes");
       const no = $("btnConfirmNo");
+      const closeBtn = $("confirmOverlay").querySelector(".modal-close");
+      // v: true=确定, false=取消, null=仅关闭弹窗（×，不替用户做选择）
       const done = (v) => {
         hide("confirmOverlay");
         yes.onclick = null; no.onclick = null;
+        if (closeBtn) closeBtn.onclick = null;
         if (!v && pausedHere) modalResume();
         if (returnFocus && document.contains(returnFocus)) returnFocus.focus();
         resolve(v);
       };
       yes.onclick = () => done(true);
       no.onclick = () => done(false);
+      if (closeBtn) closeBtn.onclick = () => done(null);
       no.focus();
     });
   }

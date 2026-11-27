@@ -18,7 +18,7 @@ function setup(kind){
   window.__captured=[];const original=GD.ai.decideAsync;GD.ai.decideAsync=async(...args)=>{
     const r=await original(...args);__captured.push({seat:args[1],type:r.play?.type,cards:r.cards,metrics:r.metrics});return r;
   };
-  GD.store.save(s);document.getElementById('btnContinue').classList.remove('hidden');document.getElementById('btnContinue').click();
+  GD.store.save(s);document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();
 }
 async function edition(url,width,height){
   const c=await launch(url,{width,height,autoplay:false}),cases=[];

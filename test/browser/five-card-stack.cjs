@@ -36,7 +36,7 @@ const fixture = `(count, organized, straightFlush) => {
   act(2,partner);act(3,null);
   s.organize=organized;
   if(!GD.game.validateState(s))throw Error('invalid engine fixture');
-  GD.store.save(s); document.getElementById('btnContinue').click();
+  GD.store.save(s); document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();
 }`;
 const inspect = `() => {
   const $=s=>document.querySelector(s), rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,w:r.width,h:r.height};};

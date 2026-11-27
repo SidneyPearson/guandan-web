@@ -14,10 +14,15 @@ const plain=value=>JSON.parse(JSON.stringify(value));
 check('requested languages retain Yangzhou and add the newly prioritized Funing choice',()=>{
   const {GD}=fixture();assert.deepEqual(Array.from(GD.voicePreferences.languages,v=>v.name),['普通话','四川话','沪语','扬州话','盐城阜宁话','粤语','河南话','东北话']);
 });
-for(const style of ['roles','bright','calm'])check('legacy '+style+' settings migrate without changing language or gender',()=>{
+for(const style of ['roles','bright','calm'])check('legacy '+style+' settings retire into per-round random mode',()=>{
   const {GD}=fixture(JSON.stringify({voiceStyle:style,sound:false,volume:.35})),s=GD.store.loadSettings();
   assert.equal(s.sound,false);assert.equal(s.volume,.35);assert(s.seatVoices.every(v=>v.language==='mandarin'));
-  assert.deepEqual(Array.from(s.seatVoices,v=>v.gender),style==='bright'?['female','female','female','female']:style==='calm'?['male','male','male','male']:['female','male','female','male']);
+  assert.equal(s.voiceStyle,'random');assert.equal(s.seatVoiceCustom,false);
+});
+check('default settings start in the per-round random mode with 2 female 2 male seats',()=>{
+  const {GD}=fixture(),s=GD.store.loadSettings();
+  assert.equal(s.voiceStyle,'random');assert.equal(s.seatVoiceCustom,false);
+  assert.equal(s.seatVoices.filter(v=>v.gender==='female').length,2);
 });
 check('four independent choices survive save and repeated loads',()=>{
   const {GD}=fixture(),s=GD.store.loadSettings();
@@ -37,6 +42,25 @@ for(const raw of ['{broken','null','[]','17','"text"',JSON.stringify({seatVoices
 check('normalized arrays and entries never share mutable defaults',()=>{
   const {GD}=fixture(),a=GD.voicePreferences.normalize(null),b=GD.voicePreferences.normalize(null);
   a[0].language='henan';a[1].gender='female';assert.equal(b[0].language,'mandarin');assert.equal(b[1].gender,'male');
+});
+for(const pick of [0,1,2,3])check('randomBalanced arrangement '+pick+' is mandarin 2-female 2-male with four distinct voices',()=>{
+  const {GD}=fixture();let calls=0;
+  const arrangement=GD.voicePreferences.randomBalanced(()=>{calls++;return pick*0.25;});
+  assert.equal(calls,1);
+  assert.equal(arrangement.length,4);assert(arrangement.every(v=>v.language==='mandarin'));
+  assert.equal(arrangement.filter(v=>v.gender==='female').length,2);
+  assert.equal(arrangement.filter(v=>v.gender==='male').length,2);
+  const profiles=arrangement.map((v,seat)=>GD.voicePreferences.resolve(seat,v).profile);
+  assert.equal(new Set(profiles).size,4,'four seats must use four distinct Mandarin voices');
+});
+check('randomBalanced covers all four valid arrangements and stays normalized',()=>{
+  const {GD}=fixture(),seen=new Set();
+  for(let i=0;i<200;i++)seen.add(GD.voicePreferences.randomBalanced().map(v=>v.gender).join(','));
+  assert.equal(seen.size,4);
+  for(const genders of seen){
+    const seats=genders.split(',').map((g,seat)=>GD.voicePreferences.resolve(seat,{language:'mandarin',gender:g}).profile);
+    assert.equal(new Set(seats).size,4);
+  }
 });
 for(let seat=0;seat<4;seat++)check('seat '+seat+' respects every language/gender combination and actual availability',()=>{
   const {GD}=fixture();
@@ -104,7 +128,16 @@ check('every Mandarin male seat uses a separate speaker and recording from Sichu
     assert.notEqual(manifest.profiles[ordinary.profile].voice,'Eric');
     for(const id of Object.keys(GD.VOICE_LINES))assert.notEqual(manifest.clips[ordinary.profile+'/'+id].sha256,dialect.clips[regional.profile+'/'+id].sha256);
   }
-  assert.equal(manifest.profiles.calm.voice,'Uncle_Fu');
+  assert.equal(manifest.profiles.calm.voice,'zh-CN-YunyangNeural');
+  const seats=GD.VOICE_PROFILES;
+  assert.equal(seats.filter(p=>manifest.profiles[p].gender==='female').length,2,'two female Mandarin seats');
+  assert.equal(seats.filter(p=>manifest.profiles[p].gender==='male').length,2,'two male Mandarin seats');
+  assert.equal(new Set(seats.map(p=>manifest.profiles[p].voice)).size,4,'four distinct speakers');
+  for(const p of seats){
+    assert.equal(manifest.profiles[p].locale,'zh-CN',p+' no dialect locale');
+    assert.match(manifest.profiles[p].voice,/^zh-CN-[A-Za-z]+Neural$/,p+' standard Mandarin speaker');
+    assert.equal(manifest.profileSources[p].engine,'Microsoft stock neural speech',p+' source recorded');
+  }
 });
 check('rejected generations cannot be restored by changing their metadata',()=>{
   const shared=require('../tools/voice-pack-utils.cjs'),manifest=JSON.parse(fs.readFileSync(path.join(root,'audio/voice/dialect-manifest.json')));
@@ -119,13 +152,22 @@ check('rejected regional sources stay disabled; only the approved replacement be
   for(const language of ['henan','dongbei'])for(const gender of ['male','female']){
     const profile=language+'-'+gender,pack=manifest.packs[profile];
     assert.equal((local[profile]||stock[profile]).enabled,false);
-    const replaced=profile==='henan-female';
+    const replaced=profile!=='dongbei-female';
     assert.equal(pack.ready,replaced);
     if(replaced){
-      const source=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/voice-auditions/henan-dongbei-2026-10-27/samples.json'))).samples.find(s=>s.language==='henan');
-      assert.equal(pack.voice,'zh-CN-XiaoxiaoDialectsNeural');assert.equal(pack.locale,'zh-CN-henan');
-      assert.equal(source.reviewStatus,'accepted');assert.equal(pack.reviewStatus,'sample-approved');
-      assert.equal(pack.reviewEvidence.sampleSha256,source.sha256);
+      if(profile==='henan-female'){
+        const source=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/voice-auditions/henan-dongbei-2026-10-27/samples.json'))).samples.find(s=>s.language==='henan');
+        assert.equal(pack.voice,'zh-CN-XiaoxiaoDialectsNeural');assert.equal(pack.locale,'zh-CN-henan');
+        assert.equal(source.reviewStatus,'accepted');assert.equal(pack.reviewStatus,'sample-approved');
+        assert.equal(pack.reviewEvidence.sampleSha256,source.sha256);
+      }else{
+        const voice=profile==='henan-male'?'zh-CN-henan-YundengNeural':'zh-CN-liaoning-YunbiaoNeural';
+        const locale=profile==='henan-male'?'zh-CN-henan':'zh-CN-liaoning';
+        const source=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/voice-auditions/2026-11-14/samples.json'))).samples.find(s=>s.language===language);
+        assert.equal(pack.voice,voice);assert.equal(pack.locale,locale);
+        assert.equal(source.reviewStatus,'accepted');assert.equal(pack.reviewStatus,'sample-approved');
+        assert.equal(pack.reviewEvidence.sampleSha256,source.sha256);
+      }
       assert(manifest.rejectedPacks[profile].every(review=>review.clipSetSha256!==pack.clipSetSha256));
     }else{
       assert.equal(pack.reviewStatus,'rejected');

@@ -26,11 +26,13 @@ async function edition(url,width,height,offline=false){
   const time=await c.eval('__musicMedia.currentTime');await c.eval('new Promise(r=>setTimeout(r,300))',true);
   report.checks.clockAdvances=await c.eval('__musicMedia.currentTime')>time+.15;
   const normal=await c.eval('GD.music.getState().level');
-  await click(c,'#btnVoicePreview');await waitFor(()=>c.eval('GD.sound.getVoiceState().active'),3000,25);
+  await c.eval('GD.sound.preview()');await waitFor(()=>c.eval('GD.sound.getVoiceState().active'),3000,25);
   report.checks.voiceDucksWithoutStopping=await c.eval('GD.music.getState().ducked&&GD.music.getState().level<'+normal+'*.5&&!__musicMedia.paused');
   await waitFor(()=>c.eval('!GD.sound.getVoiceState().active'),15000,25);
   report.checks.musicRecoversAfterVoice=await c.eval('!GD.music.getState().ducked&&GD.music.getState().level==='+normal);
-  await click(c,'#setVoice');report.checks.voiceSwitchKeepsMusic=await c.eval('!GD.store.loadSettings().voice&&!__musicMedia.paused');await click(c,'#setVoice');
+  // 报牌开关已从设置面板移除，改由 API 关闭/恢复，验证音乐不受影响。
+  await c.eval('GD.sound.setVoice(false)');report.checks.voiceSwitchKeepsMusic=await c.eval('!__musicMedia.paused');
+  await c.eval('GD.sound.setVoice(true,GD.store.loadSettings().voiceStyle,GD.store.loadSettings().seatVoices)');
   const beforeGame=await c.eval('__musicMedia.currentTime');
   await click(c,'#btnSettingsClose');await c.eval('GD.wait=()=>new Promise(()=>{})');await click(c,'#btnStart');
   report.checks.newGameKeepsSameLoop=await c.eval('__musicStarts===1&&__musicMedia.currentTime>='+beforeGame+'&&!__musicMedia.paused');

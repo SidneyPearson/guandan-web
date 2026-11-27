@@ -8,3 +8,6 @@ test/improve-1-patch-evidence/
 *.log
 .env
 .env.*
+!.env.example
+.online-data/
+.workbuddy/

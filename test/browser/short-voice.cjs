@@ -17,7 +17,7 @@ function fixture(remaining) {
   s.hands=[own,east,pool.splice(0,27),target.concat(pool.splice(0,25))];s.pile=pool;
   GD.game.beginHandPlay(s,3);if(!GD.game.act(s,3,target).ok||!GD.game.validateState(s))throw Error('Invalid voice fixture');
   GD.ai.decide=(state,seat)=>({cards:state.hands[seat].filter(c=>c.rank===14)});
-  GD.store.save(s);document.getElementById('btnContinue').click();
+  GD.store.save(s);document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();
 }
 async function waitForVoice(c) {
   await waitFor(()=>c.eval('window.__lastVoiceMedia&&Number.isFinite(__lastVoiceMedia.duration)&&__lastVoiceMedia.currentTime>.01'),15000,20);

@@ -1,0 +1,62 @@
+{
+ "schema": 1,
+ "date": "2026-11-14",
+ "status": "New sources only; four previous Henan/Dongbei game packs rejected. Auditions are not installed game voices.",
+ "samples": [
+  {
+   "id": "henan-male-yundeng",
+   "file": "henan-male-yundeng.mp3",
+   "language": "henan",
+   "gender": "male",
+   "voice": "zh-CN-henan-YundengNeural",
+   "locale": "zh-CN-henan",
+   "uiLabel": "云登 / 中文（河南话，简体）",
+   "sourceUrl": "https://fuym.cn/",
+   "usageStatementUrl": "https://fuym.cn/faq.html",
+   "masterSourceUrl": "https://fuym.cn/storage/generated/mp3/2044996864_1794671216.mp3",
+   "text": "不要。三带二。四张炸弹。我还剩两张。队友，交给你。",
+   "rate": 1,
+   "pitch": 0,
+   "volume": 75,
+   "reviewStatus": "accepted",
+   "installed": false,
+   "durationSeconds": 9.9,
+   "sha256": "f4e1aa21b315443d0cf21885de9215726b7647f2b32039c2000b9b6ebae5865c",
+   "generatedOn": "2026-11-14",
+   "reviewedOn": "2026-11-14",
+   "userFeedback": "试听通过，补齐完整包",
+   "generationNote": "Generated through the public fuym.cn web flow (GET homepage for session + nonce, POST /api/get_speek.php), same channel as the accepted Shanghai packs. Server-side daily quota was respected; no login or quota bypass."
+  },
+  {
+   "id": "dongbei-male-yunbiao",
+   "file": "dongbei-male-yunbiao.mp3",
+   "language": "dongbei",
+   "gender": "male",
+   "voice": "zh-CN-liaoning-YunbiaoNeural",
+   "locale": "zh-CN-liaoning",
+   "uiLabel": "云彪 / 中文（东北话，简体）",
+   "sourceUrl": "https://fuym.cn/",
+   "usageStatementUrl": "https://fuym.cn/faq.html",
+   "masterSourceUrl": "https://fuym.cn/storage/generated/mp3/959036135_1794671230.mp3",
+   "text": "不要。三带二。四张炸弹。我还剩两张。队友，交给你。",
+   "rate": 1,
+   "pitch": 0,
+   "volume": 75,
+   "reviewStatus": "accepted",
+   "installed": false,
+   "durationSeconds": 6.228,
+   "sha256": "41ca14413bf839a2090b930792801977759193c594a88f73a8c11a86435004e6",
+   "generatedOn": "2026-11-14",
+   "reviewedOn": "2026-11-14",
+   "userFeedback": "试听通过，补齐完整包",
+   "generationNote": "Generated through the public fuym.cn web flow (GET homepage for session + nonce, POST /api/get_speek.php), same channel as the accepted Shanghai packs. Server-side daily quota was respected; no login or quota bypass."
+  }
+ ],
+ "waveformCheck": {
+  "checkedOn": "2026-11-14",
+  "method": "afconvert to 24kHz mono s16le, zero-lag correlation over overlapping prefix",
+  "henanMaleVsDongbeiMaleCorrelation": 0.0267,
+  "reference": "2026-10-27 excluded sample had 0.9994 aligned correlation; these two differ clearly",
+  "conclusion": "Two distinct voices; the dialect-mode-not-switching trap from 2026-10-27 is not present."
+ }
+}

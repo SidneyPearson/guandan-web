@@ -101,7 +101,7 @@ const settings = JSON.stringify({
       localStorage.setItem("gd-settings-v1", ${JSON.stringify(settings)});
       location.reload();`);
     await sleep(400);
-    await cdp.click("#btnPracticeContinue");
+    await cdp.click("#btnPractice");await cdp.click("#btnConfirmYes");
     await sleep(300);
 
     // 工具：手牌屏幕序

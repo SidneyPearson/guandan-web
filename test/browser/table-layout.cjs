@@ -60,7 +60,7 @@ const fixture = `(name) => {
   s.organize = true;
   if (!GD.game.validateState(s)) throw new Error('invalid fixture');
   GD.store.save(s);
-  document.getElementById('btnContinue').click();
+  document.getElementById("btnStart").click();document.getElementById("btnConfirmYes").click();
   return { turn: s.awaiting.seat, cards: s.hands[0].length };
 }`;
 

@@ -33,7 +33,7 @@ async function recordOne(cdp, name) {
         speed: "std", fx: "full", reduceMotion: false }))});
     location.reload();`);
   await sleep(400);
-  await cdp.click("#btnPracticeContinue");
+  await cdp.click("#btnPractice");await cdp.click("#btnConfirmYes");
   await sleep(300);
 
   const ids = JSON.parse(meta).human.ids;

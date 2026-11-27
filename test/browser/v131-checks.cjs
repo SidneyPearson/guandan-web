@@ -48,7 +48,7 @@ const loadFixture = (name) => fs.readFileSync(path.join(FIX, name + ".json"), "u
     await openHome();
     await reset(loadFixture("history"));
     await sleep(300);
-    await cdp.click("#btnContinue");
+    await cdp.click("#btnStart");await cdp.click("#btnConfirmYes");
     await sleep(300);
     const aInfo = await cdp.eval(`JSON.stringify((() => {
       const box = document.getElementById("lastTrick");
@@ -83,7 +83,7 @@ const loadFixture = (name) => fs.readFileSync(path.join(FIX, name + ".json"), "u
     delete oldSave.trick.startLogIndex;
     await reset(JSON.stringify(oldSave));
     await sleep(300);
-    await cdp.click("#btnContinue");
+    await cdp.click("#btnStart");await cdp.click("#btnConfirmYes");
     await sleep(300);
     const bInfo = await cdp.eval(`JSON.stringify((() => {
       const box = document.getElementById("lastTrick");
@@ -108,7 +108,7 @@ const loadFixture = (name) => fs.readFileSync(path.join(FIX, name + ".json"), "u
     await openHome();
     await reset(loadFixture("pair"));
     await sleep(300);
-    await cdp.click("#btnContinue");
+    await cdp.click("#btnStart");await cdp.click("#btnConfirmYes");
     await sleep(200);
     await cdp.click("#btnHint");
     await sleep(100);
@@ -120,7 +120,7 @@ const loadFixture = (name) => fs.readFileSync(path.join(FIX, name + ".json"), "u
     await openHome();
     await reset(loadFixture("no-beat"));
     await sleep(300);
-    await cdp.click("#btnContinue");
+    await cdp.click("#btnStart");await cdp.click("#btnConfirmYes");
     await sleep(200);
     await cdp.click("#btnHint");
     await sleep(100);
@@ -136,7 +136,7 @@ const loadFixture = (name) => fs.readFileSync(path.join(FIX, name + ".json"), "u
     await openHome();
     await reset(JSON.stringify(evil));
     await sleep(300);
-    await cdp.click("#btnContinue");
+    await cdp.click("#btnStart");await cdp.click("#btnConfirmYes");
     await sleep(200);
     const eInfo = await cdp.eval(`JSON.stringify({
       overlayShown: !document.getElementById("confirmOverlay").classList.contains("hidden"),

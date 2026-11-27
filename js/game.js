@@ -10,17 +10,18 @@
   const PRACTICE_KEY = "gd-practice-v1";
 
   const DEFAULT_SETTINGS = {
-    difficulty: "normal",   // 电脑对手难度：easy/normal/hard
+    difficulty: "hard",     // 电脑对手难度固定为最高档：easy/normal/hard（首页不再可选）
     sound: true,
     voice: true,            // 中文报牌（随声音总开关静音）
-    voiceStyle: "roles",   // roles / bright / calm
+    voiceStyle: "random",  // random（每局随机 2 女 2 男） / roles（每家分别设置，固定）
     seatVoices: null,       // Normalized by voice-config when the speech UI is present.
+    seatVoiceCustom: false, // voiceStyle 为 roles 时为 true；random 模式下每局重新随机。
     volume: 0.6,
     music: true,            // 常驻背景音乐，独立于中文报牌开关。
     musicVolume: 0.35,
     speed: "std",           // 出牌节奏固定为标准。
     fx: "full",             // 对战特效固定为完整。
-    reduceMotion: false,
+    reduceMotion: false,    // 固定为 false：动效全显示，设置里已无开关。
   };
 
   /* ---------- 存档 ---------- */
@@ -44,6 +45,7 @@
     lastSave: null,
     // 按模式分别存档：整场与练习互不覆盖
     save(state) {
+      if (state && state.online) return { ok: true }; // 房间进度由服务端保存，保留原单机存档。
       const result = writeKey(state.mode === "practice" ? PRACTICE_KEY : SAVE_KEY, JSON.stringify(state));
       store.lastSave = result;
       return result;
@@ -86,6 +88,12 @@
         settings.musicVolume = typeof saved.musicVolume === "number" && Number.isFinite(saved.musicVolume)
           ? Math.max(0, Math.min(1, saved.musicVolume)) : DEFAULT_SETTINGS.musicVolume;
         settings.seatVoices=GD.voicePreferences?GD.voicePreferences.normalize(saved.seatVoices,saved.voiceStyle):null;
+        // 设置面板已精简：报牌始终开启、声线固定为「四家普通话、每局随机 2 女 2 男」，动效全显示，电脑难度固定为困难。
+        settings.voice = true;
+        settings.voiceStyle = "random";
+        settings.seatVoiceCustom = false;
+        settings.reduceMotion = false;
+        settings.difficulty = "hard";
         return settings;
       } catch (e) { return Object.assign({}, DEFAULT_SETTINGS,{seatVoices:GD.voicePreferences?GD.voicePreferences.normalize(null):null}); }
     },
@@ -606,7 +614,7 @@
       version: 3,
       matchId: GD.uid(),
       handId: GD.uid(),
-      difficulty: difficulty || "normal",
+      difficulty: difficulty || "hard",
       mode: mode || "match",
       stratSeed: GD.hashSeed(),
       phase: "play",

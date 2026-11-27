@@ -142,7 +142,7 @@ const DUR = { bomb: 620, "bomb-lg": 760, sflush: 700, jokers: 920 };
       await sleep(300);
       await E(INSTALL);
       await E(`window.__installMeta(JSON.parse(localStorage.getItem("gd-fx-test-meta"))); true`);
-      await cdp.click("#btnPracticeContinue");
+      await cdp.click("#btnPractice");await cdp.click("#btnConfirmYes");
       await sleep(200);
       return meta;
     };
@@ -622,7 +622,7 @@ const DUR = { bomb: 620, "bomb-lg": 760, sflush: 700, jokers: 920 };
       await sleep(300);
       await E(INSTALL);
       await E(`window.__installMeta(JSON.parse(localStorage.getItem('gd-fx-test-meta'))); true`);
-      await cdp.click("#btnPracticeContinue");
+      await cdp.click("#btnPractice");await cdp.click("#btnConfirmYes");
       // 4 个脚本动作全部落盘即停（脚本耗尽后两侧走同一确定性兜底，无需等终局）
       // 密轮询：第 4 动作落盘后立即读（快档 AI 等待≥200ms，40ms 轮询窗内第 5 手不可能发生）
       await waitUntil(

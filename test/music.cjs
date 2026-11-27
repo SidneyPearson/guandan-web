@@ -80,10 +80,10 @@ async function check(name,fn){await fn(fixture());passed++;console.log('PASS '+n
    reject(Error('cancelled download'));await Promise.resolve();await Promise.resolve();
    assert(!p.paused);assert.equal(GD.music.getState().lastError,null);
  });
- await check('old settings gain music defaults while existing sound preferences survive',({GD,memory})=>{
+ await check('old settings gain music defaults; voice-off preference is retired',({GD,memory})=>{
    memory.set('gd-settings-v1',JSON.stringify({sound:false,volume:.25,voice:false}));
    const s=GD.store.loadSettings();assert.equal(s.music,true);assert.equal(s.musicVolume,.35);
-   assert.equal(s.sound,false);assert.equal(s.voice,false);assert.equal(s.volume,.25);
+   assert.equal(s.sound,false);assert.equal(s.voice,true);assert.equal(s.volume,.25);
  });
  await check('music settings persist and invalid volumes are repaired',({GD,memory})=>{
    GD.store.saveSettings({...GD.store.loadSettings(),music:false,musicVolume:.55});

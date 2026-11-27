@@ -256,7 +256,7 @@
     previewSeat(seat){return speak(['preview'],seat,{preview:true});},
     setVoice(enabled, style, preferences) {
       const before=[0,1,2,3].map(seat=>profileFor(seat,voiceStyle));
-      voiceEnabled=enabled!==false;voiceStyle=["roles","bright","calm"].includes(style)?style:'roles';
+      voiceEnabled=enabled!==false;voiceStyle=["random","roles","bright","calm"].includes(style)?style:'random';
       seatVoices=Array.isArray(preferences)&&GD.voicePreferences?GD.voicePreferences.normalize(preferences):null;
       let changed=false;
       for(let seat=0;seat<4;seat++)if(before[seat]!==profileFor(seat,voiceStyle)){stopChannel(channels[seat]);changed=true;}
