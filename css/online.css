@@ -1,14 +1,13 @@
-.online-entry-row { display:flex; gap:10px; width:100%; margin:6px 0; }
-.online-entry-row .btn { flex:1; min-width:0; padding:12px 8px; border-color:#b7d9c04d; background:#ffffff0c; }
-.online-entry-row .mode-desc { font-size:11px; opacity:.75; }
+/* 首页「线上对局」与上面两个主按钮同为 .btn.big，宽度/对齐由 css/style.css 统一 */
 .online-overlay { z-index:65; position:fixed; padding:20px; }
 .online-panel { width:min(620px,94vw); max-height:92dvh; overflow-y:auto; padding:25px 28px; background:linear-gradient(155deg,#174533,#102e23); }
 .online-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
 .online-eyebrow { margin:0 0 5px; color:#c8dcd0; font-size:11px; letter-spacing:3px; }
 .online-panel h2 { margin:0; font-size:25px; }
-.online-tabs { display:flex; gap:8px; margin:20px 0 10px; }
-.online-tabs .btn { flex:1; }
-.online-tabs .is-selected { background:#e8cd83; border-color:#e8cd83; color:#183b2c; font-weight:700; }
+/* 同一 Wi-Fi 不再占首页：收进面板里，作为切换到另一模式的小按钮 */
+.online-tabs { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:18px 0 10px; }
+.online-mode-current { font-size:12px; color:#c8dcd0; letter-spacing:.5px; }
+.online-mode-mini { flex:0 0 auto; padding:6px 12px; font-size:12px; line-height:1.3; }
 .online-description { font-size:13px; color:#d5e4da; margin:12px 0 18px; line-height:1.6; }
 .online-connect-form { display:grid; gap:13px; }
 .online-panel label { display:grid; gap:7px; color:#e3eee5; text-align:left; font-size:13px; }
@@ -68,12 +67,172 @@
   .online-actions { grid-column:1/-1; margin:0; position:sticky; bottom:-16px; padding:8px 0; background:#123728; z-index:2; }
   .online-actions .btn { padding:8px; font-size:12px; }
   #onlineStatus { margin-top:8px; }
-  .mobile-landscape .home-panel .online-entry-row { grid-column:2; margin:2px 0; gap:7px; }
-  .mobile-landscape .home-panel .online-entry-row .btn { min-height:40px; padding:6px; font-size:13px; }
-  .mobile-landscape .home-panel .online-entry-row .mode-desc { font-size:9px; }
+  .mobile-landscape .online-tabs { margin:10px 0 6px; }
+  .mobile-landscape .online-mode-mini { padding:5px 10px; font-size:11px; }
 }
 @media (max-width:480px) {
   .online-panel { padding:20px 16px; }
   .online-options { gap:7px; }
   .online-code-row strong { font-size:28px; }
 }
+
+/* 房号优先：记住昵称、收起地址、六位数字格 */
+.online-name-row { display:grid; gap:7px; }
+.online-panel .online-name-row > label { display:none; }
+.online-name-row .online-name-saved { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 12px; border:1px solid #adccb652; border-radius:8px; background:#092e24; font-size:13px; color:#f2f7ee; }
+.online-name-row .online-name-saved span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.online-name-row .online-name-saved .btn { padding:4px 10px; font-size:12px; flex:none; }
+.online-panel .online-name-row.is-editing > label { display:grid; }
+.online-name-row.is-editing .online-name-saved { display:none; }
+.online-more > summary { list-style:none; cursor:pointer; color:#b9d0c1; font-size:12px; padding:2px 0; }
+.online-more > summary::-webkit-details-marker { display:none; }
+.online-more > summary::before { content:'\25b8'; margin-right:6px; }
+.online-more[open] > summary::before { content:'\25be'; }
+.online-more > label, .online-more > .online-help { margin-top:9px; }
+.online-code-wrap { position:relative; display:block; }
+.online-code-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
+.online-code-cell { display:flex; align-items:center; justify-content:center; height:46px; border:1px solid #adccb652; border-radius:8px; background:#092e24; color:#f3d68c; font:700 20px/1 ui-monospace,monospace; }
+.online-code-cell.is-empty { color:#9bb2a5; }
+.online-code-cell.is-active { border-color:#f6da8f; }
+.online-panel .online-code-input { position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:0; opacity:0; font-size:16px; }
+.online-panel .online-code-input:focus-visible { outline:none; }
+
+/* 房号卡：暗号是助记，机器键仍是六位数字 */
+.room-card { margin:16px 0 12px; padding:14px 16px; border:1px solid #c4ad6059; border-radius:12px; background:#0b3327; }
+.room-card-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.room-card-head span { color:#bdd1c4; font-size:12px; }
+.room-card-head .btn { padding:4px 10px; font-size:12px; }
+.room-card-code { display:block; width:100%; margin:8px 0 12px; padding:8px 4px; border:0; background:transparent; color:inherit; text-align:center; cursor:pointer; }
+.room-card-code:hover .room-card-digits { color:#ffe6a3; }
+.room-card-code.is-static { cursor:default; }
+.room-card-word { display:block; font-family:serif; font-size:18px; color:#e8cd83; letter-spacing:3px; }
+.room-card-digits { display:block; margin-top:4px; font:700 34px/1.3 ui-monospace,monospace; letter-spacing:6px; color:#f3d68c; }
+.room-card-actions { display:flex; gap:8px; }
+.room-card-actions .btn { flex:1; }
+
+/* 活牌桌：入座翻牌、准备亮边、人齐亮牌 */
+.online-seat { position:relative; }
+.online-seat.is-new { animation:seat-flip .5s ease-out both; }
+@keyframes seat-flip { from { transform:rotateY(85deg); opacity:.25; } to { transform:rotateY(0); opacity:1; } }
+.online-seat.is-ready { border-color:#e5cb8a; box-shadow:inset 0 0 0 1px #e5cb8a55; }
+.online-seat.is-ready::after { content:'\2713'; position:absolute; top:4px; right:7px; font-size:11px; color:#e8cd83; }
+.start-celebration { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; gap:18px; pointer-events:none; z-index:90; }
+.start-celebration span, .start-celebration b { font:700 46px/1 ui-monospace,monospace; color:#f3d68c; opacity:0; animation:count-pop .4s ease-out both; }
+.start-celebration span:nth-child(2) { animation-delay:.32s; }
+.start-celebration span:nth-child(3) { animation-delay:.64s; }
+.start-celebration b { font-size:26px; color:#e8cd83; animation-delay:.96s; }
+@keyframes count-pop { 0% { opacity:0; transform:scale(.6); } 45% { opacity:1; transform:scale(1.12); } 100% { opacity:0; transform:scale(1); } }
+
+/* 情绪化状态：等待点、一键动作、读屏播报 */
+.online-status-action { margin-left:10px; padding:3px 9px; border:1px solid #dbdfb477; border-radius:6px; background:transparent; color:#dbdfb4; font-size:12px; cursor:pointer; }
+.online-status-action:hover { background:#ffffff12; }
+#onlineStatus.is-waiting::after { content:'\00b7\00b7\00b7'; display:inline-block; margin-left:4px; animation:wait-dots 1.2s steps(4,end) infinite; }
+@keyframes wait-dots { 0%,100% { opacity:.25; } 50% { opacity:1; } }
+.online-announcer { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* 微信里只给房号卡，不进牌桌 */
+.wechat-invite-overlay { z-index:110; position:fixed; padding:20px; }
+.wechat-invite-open .rotate-overlay { display:none !important; }
+.wechat-invite-panel { width:min(420px,94vw); max-height:92dvh; overflow-y:auto; padding:24px 22px; border:1px solid #c4ad6059; border-radius:14px; background:#123728; text-align:center; }
+.wechat-invite-panel h2 { margin:0 0 10px; font-size:20px; color:#f3d68c; }
+.wechat-invite-lead { font-size:13px; line-height:1.6; color:#d5e4da; margin:0 0 14px; }
+.wechat-invite-panel .room-card-code { margin:6px 0 14px; }
+.wechat-invite-panel .online-help { margin-top:14px; color:#b9d0c1; font-size:12px; line-height:1.6; }
+
+@media (max-height:500px) and (orientation:landscape) {
+  .room-card { grid-column:1/-1; margin:8px 0 6px; padding:8px 12px; }
+  .room-card-digits { font-size:24px; }
+  .room-card-word { font-size:14px; }
+  .room-card-actions .btn { padding:6px; font-size:12px; }
+  .online-code-cell { height:36px; font-size:16px; }
+}
+@media (max-width:480px) {
+  .online-code-cell { height:42px; font-size:18px; }
+  .room-card-digits { font-size:28px; letter-spacing:4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .online-seat.is-new, .start-celebration span, .start-celebration b, #onlineStatus.is-waiting::after { animation:none; }
+  .start-celebration { display:none; }
+  .online-seat.is-new { opacity:1; transform:none; }
+}
+
+/* ===== 配色层 v1.25.16 =====
+ * 放在最后加载的样式表里，并用 html[data-theme="new"] body 抬高特异性，
+ * 以压过 table-theme.css 的复合选择器。classic 时整层完全不生效。
+ * 职能：朱砂=行动，鎏金=荣耀，薄荷=提示，湖蓝=信息，绛紫=奇观，珊瑚=警示。
+ * 身份色只作色块/边框，文字一律象牙或提亮版，方位文字始终在场（色盲双编码）。 */
+html[data-theme="new"] body .game-title { color:var(--gd-ivory); text-shadow:0 0 1px var(--gd-glory), 0 4px 16px rgba(0,0,0,.5); }
+html[data-theme="new"] body .btn-primary,
+html[data-theme="new"] body .btn-mini { background:linear-gradient(180deg,#F2705C,#C43E2C); border-color:#F58A76; color:#241A10; }
+html[data-theme="new"] body .btn-warn { background:linear-gradient(180deg,#C4634A,#8E3B2A); border-color:var(--gd-coral); }
+
+/* 弹窗按语义分色：规则=湖蓝，设置/战绩=薄荷，结算=鎏金，确认=朱砂，菜单=白虎 */
+html[data-theme="new"] body .panel h2 { color:var(--gd-ivory); }
+html[data-theme="new"] body #rulesOverlay .panel { border-color:rgba(143,208,255,.45); }
+html[data-theme="new"] body #rulesOverlay .panel h2,
+html[data-theme="new"] body .rules-body h3 { color:var(--gd-lake); }
+html[data-theme="new"] body #settingsOverlay .panel,
+html[data-theme="new"] body #statsOverlay .panel { border-color:rgba(143,230,176,.45); }
+html[data-theme="new"] body #settingsOverlay .panel h2,
+html[data-theme="new"] body #statsOverlay .panel h2,
+html[data-theme="new"] body .set-label,
+html[data-theme="new"] body .stats-title { color:var(--gd-mint); }
+html[data-theme="new"] body #settleOverlay .panel,
+html[data-theme="new"] body #matchEndOverlay .panel { border-color:rgba(242,198,109,.45); }
+html[data-theme="new"] body #settleOverlay .panel h2,
+html[data-theme="new"] body #matchEndOverlay .panel h2,
+html[data-theme="new"] body .upgrade-line b { color:var(--gd-glory); }
+html[data-theme="new"] body #confirmOverlay .panel { border-color:rgba(229,83,63,.5); }
+html[data-theme="new"] body #confirmOverlay .panel h2 { color:var(--gd-cinnabar-text); }
+html[data-theme="new"] body #pauseOverlay .panel { border-color:rgba(216,198,160,.4); }
+
+/* 首页主入口=湖蓝；面板内「同一 Wi-Fi / 切回线上对局」=薄荷小按钮，刻意压低存在感 */
+html[data-theme="new"] body #btnOnlinePublic { border-color:rgba(143,208,255,.6); color:var(--gd-lake); }
+html[data-theme="new"] body .online-panel #btnOnlineLan { border-color:rgba(143,230,176,.32); color:rgba(143,230,176,.85); }
+
+/* 四家身份色：头像纯色块 + 深色字，方位文字始终保留 */
+html[data-theme="new"] body .seat .avatar,
+html[data-theme="new"] body .self-status .avatar { background:var(--gd-seat, var(--gd-ivory)); color:#241A10; border-color:rgba(255,255,255,.45); }
+html[data-theme="new"] body .seat.is-turn .avatar,
+html[data-theme="new"] body .self-status.is-turn .avatar { border-color:var(--gd-cinnabar); box-shadow:0 0 0 3px rgba(229,83,63,.35), 0 4px 12px rgba(0,0,0,.45); }
+html[data-theme="new"] body .lvl-chip:not(.current-level) b { color:var(--gd-cinnabar-text); }
+html[data-theme="new"] body .lvl-chip.team1:not(.current-level) b { color:var(--gd-lake); }
+html[data-theme="new"] body .turn-clock.is-urgent { background:var(--gd-cinnabar); border-color:var(--gd-coral); color:#fff5e4; }
+
+/* 牌面状态：选中=朱砂，键盘焦点=湖蓝，进贡候选=绛紫，同花顺=绛紫 */
+html[data-theme="new"] body .card.selected,
+html[data-theme="new"] body .card.kb-focus.selected { border-color:var(--gd-cinnabar); }
+html[data-theme="new"] body .card.selected { box-shadow:0 0 0 2px rgba(229,83,63,.8), 0 8px 18px rgba(0,0,0,.5); }
+html[data-theme="new"] body .card.tribute-pick { outline-color:var(--gd-violet); box-shadow:0 0 0 3px rgba(179,139,255,.3), 0 4px 10px rgba(0,0,0,.4); }
+html[data-theme="new"] body .group-flag.g-sflush { background:var(--gd-violet); color:#1E1038; }
+html[data-theme="new"] body .select-info .si-wild { color:var(--gd-glory); }
+html[data-theme="new"] body .select-info .si-ok { color:var(--gd-mint); }
+html[data-theme="new"] body .select-info .si-bad { color:var(--gd-coral); }
+
+/* 结算：升级是唯一金色高光，名次按头游/二游/其余分层 */
+html[data-theme="new"] body .finish-row .place { color:var(--gd-ivory); }
+html[data-theme="new"] body .finish-row.rank-1 .place { color:var(--gd-glory); }
+html[data-theme="new"] body .finish-row.rank-2 .place { color:var(--gd-mint); }
+html[data-theme="new"] body .toast { color:var(--gd-coral); }
+html[data-theme="new"] body .modal-close { border-color:rgba(242,198,109,.35); color:var(--gd-glory); }
+html[data-theme="new"] body .modal-close:hover { background:rgba(242,198,109,.16); color:var(--gd-glory); border-color:rgba(242,198,109,.6); }
+html[data-theme="new"] body .modal-close:focus-visible { outline-color:var(--gd-glory); }
+
+/* 联机房号卡与座位：暗号保留鎏金仪式感，数字改象牙，复制按钮=朱砂 */
+html[data-theme="new"] body .room-card { border-color:rgba(242,198,109,.4); }
+html[data-theme="new"] body .room-card-word { color:var(--gd-glory); }
+html[data-theme="new"] body .room-card-digits { color:var(--gd-ivory); }
+html[data-theme="new"] body .room-card-code:hover .room-card-digits { color:var(--gd-glory); }
+html[data-theme="new"] body .online-code-cell { color:var(--gd-ivory); }
+html[data-theme="new"] body .online-code-cell.is-active { border-color:var(--gd-cinnabar); }
+html[data-theme="new"] body .online-seat { box-shadow:inset 0 3px 0 var(--gd-seat, rgba(255,255,255,.2)); }
+html[data-theme="new"] body .online-seat.is-mine { border-color:var(--gd-south); background:rgba(224,106,78,.14); }
+html[data-theme="new"] body .online-seat.is-ready { border-color:var(--gd-mint); box-shadow:inset 0 3px 0 var(--gd-seat, rgba(255,255,255,.2)), inset 0 0 0 1px rgba(143,230,176,.35); }
+html[data-theme="new"] body .online-seat.is-ready::after { color:var(--gd-mint); }
+html[data-theme="new"] body .online-hud { border-color:rgba(143,230,176,.5); color:var(--gd-mint); }
+html[data-theme="new"] body .online-hud.is-offline,
+html[data-theme="new"] body #onlineStatus.is-error { color:var(--gd-coral); }
+html[data-theme="new"] body .online-hud.is-offline { border-color:var(--gd-coral); }
+html[data-theme="new"] body .start-celebration span { color:var(--gd-glory); }
+html[data-theme="new"] body .start-celebration b { color:var(--gd-mint); }
+html[data-theme="new"] body .wechat-invite-panel h2 { color:var(--gd-glory); }

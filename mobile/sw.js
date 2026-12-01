@@ -1,5 +1,5 @@
 /* 同一版本的完整资源一起缓存；新版等待所有旧窗口关闭后启用。 */
-importScripts("../js/version.js?v=1.25.14");
+importScripts("../js/version.js?v=1.25.19");
 for (const file of ["voice-lines", "voice-config", "voice-packs"])
   importScripts(`../js/${file}.js?v=${self.GD.VERSION}`);
 const VERSION = self.GD.VERSION;

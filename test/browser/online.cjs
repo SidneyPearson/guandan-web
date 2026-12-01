@@ -21,19 +21,31 @@ async function screenshot(cdp, name) {
 }
 async function peer(base, code, mode) {
   const s = io(base, { transports: ['websocket'], forceNew: true }); peers.push(s);
-  await new Promise((resolve, reject) => { s.once('connect', resolve); s.once('connect_error', reject); });
+  await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('socket.io 连接超时')), 10000);
+    s.once('connect', () => { clearTimeout(timer); resolve(); });
+    s.once('connect_error', (e) => { clearTimeout(timer); reject(e); });
+  });
   const send = data => s.timeout(5000).emitWithAck('request', { protocol: PROTOCOL, version: GD.VERSION, requestId: crypto.randomUUID(), ...data });
   assert.equal((await send({ kind: 'room:join', code, mode, nickname: '朋友' + peers.length })).ok, true);
   await send({ kind: 'room:ready' }); return { s, send };
 }
 (async () => {
+  console.log('STEP 1/6 启动内置服务与桌面 Chrome');
   await app.listen(0, '127.0.0.1');
   const base = `http://127.0.0.1:${app.server.address().port}`;
-  const desktop = await launch(base, { port: 19561, width: 1366, height: 900 }); browsers.push(desktop);
+  // 固定视图：根路径会触发 environment.js 的自动视图检测/重定向，headless 下页面会话会挂住 CDP。
+  // 用随机调试端口，避免复用上次异常退出残留的 Chrome 实例（其 HTTP 接口活着但页面会话已僵死）。
+  const desktop = await launch(base + '/index.html?view=desktop', { width: 1366, height: 900 }); browsers.push(desktop);
   await waitFor(() => desktop.eval("!!GD.online && !!document.getElementById('onlineOverlay')"));
-  assert.equal(await desktop.eval("document.getElementById('btnOnlineLan').textContent.includes('同一 Wi-Fi')"), true);
+  assert.equal(await desktop.eval("document.getElementById('btnOnlinePublic').textContent.includes('线上对局')"), true);
+  assert.equal(await desktop.eval("document.querySelectorAll('.home-panel > .btn.big').length"), 3);
+  console.log('STEP 2/6 桌面首页 / 单按钮入口校验');
   await screenshot(desktop, 'desktop-home');
+  await desktop.click('#btnOnlinePublic');
+  await waitFor(() => desktop.eval("!document.getElementById('onlineOverlay').classList.contains('hidden')"));
   await desktop.click('#btnOnlineLan');
+  await waitFor(() => desktop.eval("document.getElementById('onlineTitle').textContent === '同一 Wi-Fi'"));
   await waitFor(() => desktop.eval(`document.getElementById('onlineServer').value === ${JSON.stringify(base)}`));
   await desktop.eval("document.getElementById('onlineNickname').value='桌面房主'");
   await desktop.click('#btnOnlineCreate');
@@ -41,6 +53,7 @@ async function peer(base, code, mode) {
   await desktop.click('.online-seat[data-seat="3"]');
   await waitFor(() => desktop.eval('GD.online.room.ownSeat === 3'));
   const code = await desktop.eval('GD.online.room.code');
+  console.log('STEP 3/6 LAN 房间已建 code=' + code);
   const room = app.rooms.rooms.get('lan-' + code);
   for (let i = 0; i < 3; i++) await peer(base, code, 'lan');
   await desktop.click('#btnOnlineReady');
@@ -52,14 +65,20 @@ async function peer(base, code, mode) {
   await waitFor(() => desktop.eval('GD.online.snapshot.game.awaiting.seat === 0'));
   assert.equal(await desktop.eval("document.querySelectorAll('#handCards .card').length"), 27);
   assert.equal(await desktop.eval("document.getElementById('homeOverlay').classList.contains('hidden')"), true);
+  // v1.25.17 起进桌有 0.95s 揭幕动画，clip-path/scale 期间点击坐标会偏，先等动画落定。
+  await new Promise(resolve => setTimeout(resolve, 1200));
   const selected = await desktop.eval('GD.online.snapshot.game.hand[0].id');
+  const cardRect = await desktop.rect(`#handCards .card[data-id="${selected}"]`);
+  console.log('DEBUG cardRect=' + JSON.stringify(cardRect) + ' body=' + await desktop.eval('document.body.className'));
   await desktop.click(`#handCards .card[data-id="${selected}"]`);
+  console.log('DEBUG playDisabled=' + await desktop.eval("document.getElementById('btnPlay').disabled"));
   await waitFor(() => desktop.eval("!document.getElementById('btnPlay').disabled"));
   await desktop.click('#btnPlay');
   await waitFor(() => desktop.eval('GD.online.snapshot.game.hand.length === 26'));
   assert.equal(room.state.hands[3].length, 26);
   assert.equal(GD.game.validateState(room.state), true);
   await screenshot(desktop, 'desktop-table');
+  console.log('STEP 4/6 桌面出牌 / 菜单 / 重连 / 离线练习');
   await desktop.click('#btnPause');
   assert.equal(room.state.paused, false);
   assert.equal(await desktop.eval("document.getElementById('menuNote').textContent.includes('继续进行')"), true);
@@ -80,7 +99,8 @@ async function peer(base, code, mode) {
   await waitFor(() => desktop.eval("document.getElementById('homeOverlay').classList.contains('hidden')"));
   assert.equal(await desktop.eval("!!localStorage.getItem('gd-practice-v1')"), true);
 
-  const mobile = await launch('about:blank', { port: 19562, width: 844, height: 390 }); browsers.push(mobile);
+  console.log('STEP 5/6 桌面端完成，启动手机 Chrome（public）');
+  const mobile = await launch('about:blank', { width: 844, height: 390 }); browsers.push(mobile);
   const allowRequest = app.io.engine.opts.allowRequest;
   let initialConnectionRejected = false;
   app.io.engine.opts.allowRequest = (req, callback) => {
@@ -88,8 +108,8 @@ async function peer(base, code, mode) {
     else allowRequest(req, callback);
   };
   await mobile.send('Page.addScriptToEvaluateOnNewDocument', { source: "if(navigator.serviceWorker) navigator.serviceWorker.register=()=>Promise.reject(new Error('browser test: SW covered separately'));" });
-  await mobile.send('Page.navigate', { url: base + '/mobile/?online=public' });
-  await waitFor(() => mobile.eval("!!GD.online && document.getElementById('onlineTitle').textContent === '公网联机'"));
+  await mobile.send('Page.navigate', { url: base + '/mobile/index.html?view=mobile&online=public' });
+  await waitFor(() => mobile.eval("!!GD.online && document.getElementById('onlineTitle').textContent === '线上对局'"));
   await mobile.eval("document.getElementById('onlineNickname').value='手机房主'");
   await mobile.click('#btnOnlineCreate');
   await waitFor(() => mobile.eval('!!GD.online.room'));
@@ -102,12 +122,17 @@ async function peer(base, code, mode) {
   await mobile.eval("document.getElementById('btnOnlineStart').scrollIntoView({block:'center'})");
   await mobile.click('#btnOnlineStart');
   await waitFor(() => mobile.eval('GD.online.inGame'));
+  // 与桌面端对称：进桌有 0.95s 揭幕动画（scale(1.05)），动画期间 document.scrollWidth 会临时溢出。
+  await new Promise(resolve => setTimeout(resolve, 1200));
   await screenshot(mobile, 'mobile-table');
   assert.equal(await mobile.eval("document.querySelectorAll('#handCards .card').length"), 27);
+  const layout = await mobile.eval("JSON.stringify({sw:document.documentElement.scrollWidth, iw:innerWidth, body:document.body.className, t:getComputedStyle(document.getElementById('table')).transform})");
+  console.log('DEBUG mobile layout=' + layout);
   assert.equal(await mobile.eval("document.documentElement.scrollWidth <= innerWidth"), true);
   await mobile.click('#onlineHud');
   assert.equal(await mobile.eval('GD.online.dialogOpen'), true);
   assert.equal(await mobile.eval("document.getElementById('btnOnlineBack').textContent"), '回牌桌');
+  console.log('STEP 6/6 手机端完成，汇总运行时异常');
   const uiErrors = [...desktop.exceptions, ...mobile.exceptions];
   assert.equal(uiErrors.length, 0, JSON.stringify(uiErrors));
   console.log('PASS browser: desktop LAN room / seat 3 perspective / play / menu / reload / reconnect / offline practice');

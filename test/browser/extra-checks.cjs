@@ -42,7 +42,7 @@ function check(name, ok, extra) {
       await sleep(150);
       const home = await cdp.eval(`JSON.stringify([
         (${visCheck})("#btnStart"), (${visCheck})("#btnPractice"),
-        (${visCheck})("#btnOnlineLan")])`);
+        (${visCheck})("#btnOnlinePublic")])`);
       const arr = JSON.parse(home);
       check(`首页控件可见可点 @${w}x${h}`, arr.every((x) => x.ok), home);
       // 开局后牌桌控件

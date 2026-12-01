@@ -119,3 +119,26 @@ test('lobby readiness remains usable after joining and reconnecting', async () =
   assert.equal(app.input('btnOnlineStart').disabled,false);
   await app.online.leave();
 });
+
+test('a new arrival flips the seat once and is announced to screen readers', async () => {
+  const version = fs.readFileSync(path.join(ROOT, 'js/version.js'), 'utf8').match(/GD.VERSION = "([^"]+)"/)[1];
+  let revision = 0, guest = null;
+  const snapshot = () => ({ protocol: 1, version, game: null, room: {
+    code: '123456', mode: 'public', revision: ++revision, ownSeat: 0, hostId: 'host', started: false,
+    storage: 'ephemeral', options: { gameMode: 'match', difficulty: 'normal', turnSeconds: 30, partnerView: true },
+    seats: [0, 1, 2, 3].map(seat => ({ seat, id: seat === 0 ? 'host' : seat === 1 ? guest : null,
+      nickname: seat === 0 ? '房主' : seat === 1 ? '搭子' : '空位',
+      connected: true, ready: false, isHost: seat === 0, autoPilot: false }))
+  } });
+  const app = frontend({ reply: message => ({ ok: true, snapshot: snapshot(),
+    ...(message.kind === 'room:join' ? { session: { mode: 'public', code: '123456', token: 'test-only-token' } } : {}) }) });
+  await app.online.open('public');
+  app.input('onlineNickname').value = '房主'; app.input('onlineRoomCode').value = '123456';
+  await app.input('btnOnlineJoin').onclick();
+  assert.equal(app.input('onlineSeats').querySelectorAll('.is-new').length, 0);
+  guest = 'new-guest';
+  app.sockets[0].emit('view', snapshot());
+  assert.match(app.input('onlineAnnouncer').textContent, /有人入座/);
+  assert.equal(app.input('onlineSeats').querySelectorAll('.is-new').length, 1);
+  await app.online.leave();
+});

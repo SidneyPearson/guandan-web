@@ -62,9 +62,10 @@ function worker(scope = "https://example.test/guandan/mobile/", networkText = ur
   await check("电脑版和手机版有各自入口，电脑版保留原首页及牌桌", () => {
     const desktop = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     assert(desktop.includes("四人掼蛋 · 单机畅玩 · 好友联机"));
-    for (const entry of ['btnOnlineLan', 'btnOnlinePublic']) {
+    for (const entry of ['btnOnlinePublic']) {
       assert(desktop.includes(entry)); assert(html.includes(entry));
     }
+    assert(!desktop.includes('btnOnlineLan')); assert(!html.includes('btnOnlineLan'));
     assert(desktop.includes('href="mobile/index.html?view=mobile"'));
     assert(!desktop.includes("rotateOverlay"));
     assert(!desktop.includes("css/mobile.css"));
@@ -139,7 +140,7 @@ function worker(scope = "https://example.test/guandan/mobile/", networkText = ur
     const stale = worker(scope, value => {
       const url = new URL(value);
       if (url.pathname === '/guandan/mobile/' || url.pathname === '/guandan/mobile/index.html')
-        return url.searchParams.get('v') === w.version ? '<button id="btnOnlinePublic">公网联机</button>' : '<h1>旧单机首页</h1>';
+        return url.searchParams.get('v') === w.version ? '<button id="btnOnlinePublic">线上对局</button>' : '<h1>旧单机首页</h1>';
       return value;
     });
     await stale.dispatch('install');

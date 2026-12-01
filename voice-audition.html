@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>四家标准普通话语音试听 · v1.25.14</title>
+<title>四家标准普通话语音试听 · v1.25.19</title>
 <style>
-  :root { color-scheme: dark; }
+  :root { color-scheme: dark; --gd-gold: #FFD968; --gd-gold-rgb: 255,217,104; }
   * { box-sizing: border-box; }
   body { margin: 0; padding: 28px 20px 40px; background: #081a12; color: #e9f0ea;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
-  h1 { font-size: 22px; color: #ffd968; margin: 0 0 6px; letter-spacing: 1px; }
+  h1 { font-size: 22px; color: var(--gd-gold); margin: 0 0 6px; letter-spacing: 1px; }
   .sub { color: #a9cabb; font-size: 13px; margin: 0 0 22px; line-height: 1.7; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; max-width: 1080px; }
-  .card { background: linear-gradient(170deg, #174332, #0e2c20); border: 1px solid rgba(255,217,104,.22);
+  .card { background: linear-gradient(170deg, #174332, #0e2c20); border: 1px solid rgba(var(--gd-gold-rgb),.22);
     border-radius: 14px; padding: 18px; }
   .card.female { border-color: rgba(255,160,190,.35); }
   .card.male { border-color: rgba(120,190,255,.35); }
-  .name { font-size: 18px; color: #ffd968; margin: 0 0 4px; }
+  .name { font-size: 18px; color: var(--gd-gold); margin: 0 0 4px; }
   .tag { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 10px; margin-bottom: 8px; }
   .tag.f { background: rgba(255,160,190,.18); color: #ffc2d5; }
   .tag.m { background: rgba(120,190,255,.18); color: #bfe0ff; }
@@ -26,20 +26,20 @@
     background: #29342f; color: #f1ecdd; font-size: 13px; padding: 7px 14px; cursor: pointer; }
   button.primary { background: linear-gradient(180deg, #e3b64d, #b7832a); border-color: #f3d488; color: #3a2600; font-weight: 700; }
   button.playing { background: #4c785f; border-color: #9fd7b6; }
-  button:focus-visible { outline: 2px solid #ffd968; outline-offset: 2px; }
+  button:focus-visible { outline: 2px solid var(--gd-gold); outline-offset: 2px; }
   .status { max-width: 1080px; margin: 22px 0 0; font-size: 13px; color: #a9cabb; line-height: 1.8; }
-  .status b { color: #ffd968; font-weight: 600; }
+  .status b { color: var(--gd-gold); font-weight: 600; }
   .err { color: #ff9c8a; }
 </style>
 </head>
 <body>
   <h1>四家标准普通话语音试听</h1>
-  <p class="sub">v1.25.14 · 全部为微软 zh-CN 标准普通话声线，无方言口音；两女两男、四个说话人各不相同。每局随机把四个声线排到「你 / 东家 / 对家 / 西家」。</p>
+  <p class="sub">v1.25.19 · 全部为微软 zh-CN 标准普通话声线，无方言口音；两女两男、四个说话人各不相同。每局随机把四个声线排到「你 / 东家 / 对家 / 西家」。</p>
   <div class="grid" id="grid"></div>
   <p class="status" id="status">点任意按钮试听。四个「完整试听」由该声线实际游戏中的四句报牌拼接而成。</p>
 
 <script>
-  const VERSION = "1.25.14";
+  const VERSION = "1.25.19";
   const seats = [
     { profile: "bright", name: "温和女声", gender: "female", label: "女声", voice: "zh-CN-XiaoxiaoNeural", character: "晓晓" },
     { profile: "spark",  name: "轻快女声", gender: "female", label: "女声", voice: "zh-CN-XiaoyiNeural",   character: "晓伊" },

@@ -73,6 +73,11 @@
     turnClock = GD.createTurnClock({ roots: [0, 1, 2, 3].map((seat) => $("turn-clock-" + seat)), names: NAMES });
     bindStatic();
     installModalClosers();
+    /* 封面装饰在初始化时无条件注入一次，不依赖 show("homeOverlay")：
+     * 带 ?online=public 等直连联机面板的路径也不会出现「有金框但四角空」的中间态。
+     * #homeOverlay 初始带 hidden，此时注入可保证首次显示前装饰已就绪；
+     * coverDecor() 自身幂等，classic 主题由 .cover-decor{display:none} 兜底隐藏。 */
+    coverDecor();
     applyUISettings();
     $("homeVersion").textContent = GD.VERSION;
     renderRules();
@@ -172,6 +177,7 @@
     if (GD.fx) GD.fx.cancel(); // 新开/恢复：清掉一切在途特效
     GD.sound.cancel();
     hideAllOverlays();
+    revealTable();
     renderAll();
     kick();
   }
@@ -1766,7 +1772,7 @@
   function finishRows(r) {
     const frag = document.createDocumentFragment();
     r.order.forEach((s, i) => {
-      const row = GD.el("div", "finish-row");
+      const row = GD.el("div", "finish-row rank-" + (i + 1));
       row.appendChild(GD.el("span", "place", RANK_WORDS[i]));
       row.appendChild(GD.el("span", "", NAMES[s] + (s % 2 === 0 ? "（我方）" : "（对方）")));
       frag.appendChild(row);
@@ -1927,8 +1933,38 @@
     toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
   }
 
-  function show(id) { $(id).classList.remove("hidden"); refreshActiveModal(); }
-  function hide(id) { $(id).classList.add("hidden"); refreshActiveModal(); }
+  /* 封面态：首页是一张独立的封面，牌桌完全不显示；进入牌桌时才揭幕。 */
+  function coverDecor() {
+    const host = $("homeOverlay");
+    if (host.querySelector(".cover-decor")) return;
+    const decor = document.createElement("div");
+    decor.className = "cover-decor";
+    decor.setAttribute("aria-hidden", "true");
+    decor.innerHTML = '<i class="cd-card cd-a"></i><i class="cd-card cd-b"></i>' +
+      '<i class="cd-card cd-c"></i><i class="cd-card cd-d"></i><span class="cd-seal">掼</span>';
+    host.appendChild(decor);
+  }
+  function revealTable() {
+    const body = document.body;
+    body.classList.remove("table-reveal");
+    void body.offsetWidth; // 强制重排，确保连续开局时动画能重新播放
+    body.classList.add("table-reveal");
+    setTimeout(() => body.classList.remove("table-reveal"), 1200);
+  }
+  function show(id) {
+    $(id).classList.remove("hidden");
+    if (id === "homeOverlay") {
+      document.body.classList.remove("table-reveal");
+      document.body.classList.add("cover");
+      coverDecor();
+    }
+    refreshActiveModal();
+  }
+  function hide(id) {
+    $(id).classList.add("hidden");
+    if (id === "homeOverlay") document.body.classList.remove("cover");
+    refreshActiveModal();
+  }
 
   function hideAllOverlays() {
     ["homeOverlay", "rulesOverlay", "settingsOverlay", "statsOverlay",

@@ -4,6 +4,12 @@
   const api = factory();
   if (typeof module === 'object' && module.exports) { module.exports = api; return; }
   const doc = root.document, script = doc.currentScript;
+  const themeNode = doc.documentElement;
+  if (themeNode?.setAttribute) {
+    let theme = 'new';
+    try { if (new URL(root.location.href).searchParams.get('theme') === 'classic') theme = 'classic'; } catch {}
+    themeNode.setAttribute('data-theme', theme);
+  }
   const entry = script?.getAttribute('data-entry');
   if (!['desktop', 'mobile'].includes(entry)) return;
   const environment = api.inspect(root);

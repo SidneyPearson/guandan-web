@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<script src="../js/environment.js?v=1.25.14" data-entry="mobile"></script>
+<script src="../js/environment.js?v=1.25.19" data-entry="mobile"></script>
 <meta name="theme-color" content="#155d4c" />
-<meta name="description" content="手机横屏掼蛋，支持单机离线、同一 Wi-Fi 和公网好友房间。" />
+<meta name="description" content="手机横屏掼蛋，支持单机离线、线上对局与同一 Wi-Fi 好友房间。" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -14,12 +14,12 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="manifest" href="manifest.webmanifest" />
-<link rel="stylesheet" href="../css/style.css?v=1.25.14" />
-<link rel="stylesheet" href="../css/table-theme.css?v=1.25.14" />
-<link rel="stylesheet" href="css/mobile.css?v=1.25.14" />
-<link rel="stylesheet" href="../css/online.css?v=1.25.14" />
+<link rel="stylesheet" href="../css/style.css?v=1.25.19" />
+<link rel="stylesheet" href="../css/table-theme.css?v=1.25.19" />
+<link rel="stylesheet" href="css/mobile.css?v=1.25.19" />
+<link rel="stylesheet" href="../css/online.css?v=1.25.19" />
 </head>
-<body>
+<body class="cover">
 <div id="app">
 
   <!-- 棋牌桌 -->
@@ -145,10 +145,7 @@
       <p class="subtitle">手机横屏版 · 单机畅玩 · 好友联机</p>
       <button class="btn btn-primary big" id="btnStart">完整对局<span class="mode-desc">升级、进贡，打到过 A</span></button>
       <button class="btn big" id="btnPractice">快速一局<span class="mode-desc">只打一副，结束即结算</span></button>
-      <div class="online-entry-row" aria-label="在线游玩">
-        <button class="btn" id="btnOnlineLan">同一 Wi-Fi<span class="mode-desc">同一网络，面对面开桌</span></button>
-        <button class="btn" id="btnOnlinePublic">公网联机<span class="mode-desc">分享房间，异地一起玩</span></button>
-      </div>
+      <button class="btn big" id="btnOnlinePublic">线上对局<span class="mode-desc">分享房间，异地一起玩</span></button>
       <div class="home-sub-row">
         <button class="btn btn-ghost" id="btnHomeSettings">设置</button>
         <button class="btn btn-ghost" id="btnHomeStats">战绩</button>
@@ -157,7 +154,7 @@
       <p class="foot-tip">单机无需联网 · 联机通过房间服务同步</p>
       <div class="offline-tools">
         <p class="offline-status" data-offline-status role="status">正在准备离线资源…</p>
-        <p class="browser-hint hidden" data-browser-hint>微信内可在线游玩；离线安装请点右上角「···」→「在浏览器打开」，再用 Safari 或 Chrome 添加到桌面。</p>
+        <p class="browser-hint hidden" data-browser-hint>微信里画面会被挤，建议点右上角「···」→「在浏览器打开」，或直接打开手机版输入房号；离线安装请用 Safari 或 Chrome 添加到桌面。</p>
         <button class="btn hidden" id="btnInstall">添加到手机桌面</button>
         <details class="install-guide">
           <summary>安装到手机 / 离线说明</summary>
@@ -243,7 +240,7 @@
       <h2 id="menuTitle">游戏菜单</h2>
       <p class="menu-note" id="menuNote">对局已暂停</p>
       <p class="offline-status menu-offline-status" data-offline-status role="status">正在准备离线资源…</p>
-      <p class="browser-hint hidden" data-browser-hint>微信内可在线游玩；离线安装请点右上角「···」→「在浏览器打开」，再用 Safari 或 Chrome 添加到桌面。</p>
+      <p class="browser-hint hidden" data-browser-hint>微信里画面会被挤，建议点右上角「···」→「在浏览器打开」，或直接打开手机版输入房号；离线安装请用 Safari 或 Chrome 添加到桌面。</p>
       <button class="btn big mobile-fullscreen hidden" id="btnFullscreen">横屏全屏</button>
       <button class="btn btn-primary big" id="btnResume">继续游戏</button>
       <div class="menu-grid">
@@ -284,34 +281,34 @@
   <div class="toast" id="toast"></div>
 </div>
 
-<script src="../js/version.js?v=1.25.14"></script>
-<script src="../js/util.js?v=1.25.14"></script>
-<script src="../js/cards.js?v=1.25.14"></script>
-<script src="../js/rules.js?v=1.25.14"></script>
-<script src="../js/flow.js?v=1.25.14"></script>
-<script src="../js/ai.js?v=1.25.14"></script>
-<script src="../js/ai-memory.js?v=1.25.14"></script>
-<script src="../js/ai-search.js?v=1.25.14"></script>
-<script src="../js/ai-worker-source.js?v=1.25.14"></script>
-<script src="../js/ai-client.js?v=1.25.14"></script>
-<script src="../js/fx.js?v=1.25.14"></script>
-<script src="../js/voice-lines.js?v=1.25.14"></script>
-<script src="../js/voice-config.js?v=1.25.14"></script>
-<script src="../js/voice-packs.js?v=1.25.14"></script>
-<script src="../js/music.js?v=1.25.14"></script>
-<script src="../js/sound.js?v=1.25.14"></script>
-<script src="../js/stats.js?v=1.25.14"></script>
-<script src="../js/game.js?v=1.25.14"></script>
-<script src="../js/table-tools.js?v=1.25.14"></script>
-<script src="../js/table-view.js?v=1.25.14"></script>
-<script src="../js/turn-clock.js?v=1.25.14"></script>
-<script src="../js/active-play.js?v=1.25.14"></script>
-<script src="../js/seat-play.js?v=1.25.14"></script>
-<script src="../js/play-history.js?v=1.25.14"></script>
-<script src="../js/vendor/socket.io.min.js?v=1.25.14"></script>
-<script src="../js/online-view.js?v=1.25.14"></script>
-<script src="../js/online.js?v=1.25.14"></script>
-<script src="../js/ui.js?v=1.25.14"></script>
-<script src="js/offline.js?v=1.25.14"></script>
+<script src="../js/version.js?v=1.25.19"></script>
+<script src="../js/util.js?v=1.25.19"></script>
+<script src="../js/cards.js?v=1.25.19"></script>
+<script src="../js/rules.js?v=1.25.19"></script>
+<script src="../js/flow.js?v=1.25.19"></script>
+<script src="../js/ai.js?v=1.25.19"></script>
+<script src="../js/ai-memory.js?v=1.25.19"></script>
+<script src="../js/ai-search.js?v=1.25.19"></script>
+<script src="../js/ai-worker-source.js?v=1.25.19"></script>
+<script src="../js/ai-client.js?v=1.25.19"></script>
+<script src="../js/fx.js?v=1.25.19"></script>
+<script src="../js/voice-lines.js?v=1.25.19"></script>
+<script src="../js/voice-config.js?v=1.25.19"></script>
+<script src="../js/voice-packs.js?v=1.25.19"></script>
+<script src="../js/music.js?v=1.25.19"></script>
+<script src="../js/sound.js?v=1.25.19"></script>
+<script src="../js/stats.js?v=1.25.19"></script>
+<script src="../js/game.js?v=1.25.19"></script>
+<script src="../js/table-tools.js?v=1.25.19"></script>
+<script src="../js/table-view.js?v=1.25.19"></script>
+<script src="../js/turn-clock.js?v=1.25.19"></script>
+<script src="../js/active-play.js?v=1.25.19"></script>
+<script src="../js/seat-play.js?v=1.25.19"></script>
+<script src="../js/play-history.js?v=1.25.19"></script>
+<script src="../js/vendor/socket.io.min.js?v=1.25.19"></script>
+<script src="../js/online-view.js?v=1.25.19"></script>
+<script src="../js/online.js?v=1.25.19"></script>
+<script src="../js/ui.js?v=1.25.19"></script>
+<script src="js/offline.js?v=1.25.19"></script>
 </body>
 </html>
